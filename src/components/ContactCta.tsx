@@ -15,12 +15,12 @@ export function ContactCta({
         className="pointer-events-none absolute -bottom-40 left-1/2 h-[30rem] w-[50rem] -translate-x-1/2 rounded-full bg-copper/15 blur-3xl"
         aria-hidden="true"
       />
-      <div className="container-x relative flex flex-col items-center py-24 text-center md:py-32">
+      <div className="container-x relative flex flex-col items-center py-16 text-center md:py-32">
         <LogoMark className="h-12 w-12 text-paper" />
         <p className="eyebrow mt-8 text-copper-light">Work with Alice</p>
-        <h2 className="mt-4 max-w-3xl font-serif text-4xl leading-tight md:text-6xl">{title}</h2>
+        <h2 className="mt-4 max-w-3xl font-serif text-[2.25rem] leading-tight md:text-6xl">{title}</h2>
         <p className="mt-6 max-w-xl leading-relaxed text-paper/70">{text}</p>
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
+        <div className="mt-8 flex w-full max-w-sm flex-col gap-3 sm:mt-10 sm:w-auto sm:max-w-none sm:flex-row sm:justify-center sm:gap-4">
           <Link href="/contact" className="btn-primary">
             Book a free call
           </Link>

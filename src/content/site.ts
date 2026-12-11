@@ -6,6 +6,7 @@ export const site = {
   domain: "aliceblade.com",
   url: "https://aliceblade.com",
   role: "Content Creator · AI Agent Developer · Marketing Strategist",
+  roles: ["Content Creator", "AI Agent Developer", "Marketing Strategist"],
   tagline: "Content that gets seen. AI that does the work. Marketing that brings clients.",
   description:
     "Alice Blade creates content, builds AI agents and runs marketing for businesses that want more customers.",

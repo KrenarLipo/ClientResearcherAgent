@@ -32,23 +32,30 @@ export default function Home() {
           className="pointer-events-none absolute -right-40 top-20 h-[36rem] w-[36rem] rounded-full bg-copper/20 blur-3xl"
           aria-hidden="true"
         />
-        <div className="container-x relative grid min-h-[min(100svh,980px)] items-center gap-14 pb-20 pt-36 lg:grid-cols-[1.25fr_1fr] lg:pt-28">
+        <div className="container-x relative grid items-center gap-12 pb-16 pt-28 sm:pt-32 md:grid-cols-[1.2fr_1fr] md:gap-10 lg:min-h-[min(100svh,980px)] lg:grid-cols-[1.25fr_1fr] lg:gap-14 lg:pb-20 lg:pt-28">
           <div>
-            <p className="eyebrow text-copper-light">{site.role}</p>
-            <h1 className="mt-6 font-serif text-6xl leading-[0.98] sm:text-7xl xl:text-8xl">
+            <ul className="eyebrow flex flex-col gap-1.5 text-copper-light lg:flex-row lg:flex-wrap lg:items-center lg:gap-x-3 lg:gap-y-2">
+              {site.roles.map((r, i) => (
+                <li key={r} className="flex items-center gap-3">
+                  {i > 0 && <span className="hidden h-1 w-1 rounded-full bg-copper-light/60 lg:block" aria-hidden="true" />}
+                  {r}
+                </li>
+              ))}
+            </ul>
+            <h1 className="mt-5 font-serif text-[3.75rem] leading-[0.98] sm:mt-6 sm:text-7xl xl:text-8xl">
               Alice <span className="italic text-copper-light">Blade</span>
             </h1>
-            <p className="mt-8 max-w-xl text-xl leading-relaxed text-paper/80">{site.tagline}</p>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <Link href="/contact" className="btn-primary">
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-paper/80 sm:mt-8 sm:text-xl">{site.tagline}</p>
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:flex sm:flex-wrap sm:gap-4">
+              <Link href="/contact" className="btn-primary px-4 sm:px-7">
                 Book a free call
               </Link>
-              <a href="#work" className="btn-outline-light">
+              <a href="#work" className="btn-outline-light px-4 sm:px-7">
                 See my work
               </a>
             </div>
 
-            <ul className="mt-16 grid max-w-xl grid-cols-3 gap-6 border-t border-paper/15 pt-8">
+            <ul className="mt-10 grid max-w-xl grid-cols-3 gap-4 border-t border-paper/15 pt-6 sm:mt-16 sm:gap-6 sm:pt-8">
               {pillars.map((p) => (
                 <li key={p.slug}>
                   <Link href={`/work/${p.slug}`} className="group block">
@@ -62,12 +69,15 @@ export default function Home() {
             </ul>
           </div>
 
-          <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-            <div className="absolute -inset-4 translate-x-8 translate-y-8 border border-copper/40" aria-hidden="true" />
+          <div className="relative w-full">
+            <div
+              className="absolute -inset-4 hidden translate-x-8 translate-y-8 border border-copper/40 lg:block"
+              aria-hidden="true"
+            />
             <HeroSlider />
-            <div className="absolute -bottom-6 -left-6 bg-paper px-6 py-4 text-ink shadow-xl">
+            <div className="absolute bottom-0 left-0 bg-paper px-5 py-3.5 text-ink shadow-xl lg:-bottom-6 lg:-left-6 lg:px-6 lg:py-4">
               <p className="eyebrow text-copper">Now building</p>
-              <p className="mt-1 font-serif text-xl">Client Researcher Agent</p>
+              <p className="mt-1 font-serif text-lg lg:text-xl">Client Researcher Agent</p>
             </div>
           </div>
         </div>
@@ -75,7 +85,7 @@ export default function Home() {
 
       {/* ───────── Three areas of work ───────── */}
       <section id="work" className="scroll-mt-16 bg-ink text-paper">
-        <div className="container-x flex flex-col justify-between gap-6 pb-14 pt-24 md:flex-row md:items-end md:pt-32">
+        <div className="container-x flex flex-col justify-between gap-6 pb-10 pt-16 md:flex-row md:items-end md:pb-14 md:pt-32">
           <div className="max-w-2xl">
             <p className="eyebrow text-copper-light">What I do</p>
             <h2 className="mt-4 font-serif text-4xl leading-tight md:text-6xl">
@@ -89,27 +99,27 @@ export default function Home() {
 
       {/* ───────── About teaser ───────── */}
       <section className="bg-ink-soft text-paper">
-        <div className="container-x grid items-center gap-14 py-24 md:grid-cols-[1fr_1.3fr] md:py-32">
-          <div className="relative mx-auto aspect-[3/5] w-full max-w-xs overflow-hidden md:max-w-sm">
+        <div className="container-x grid items-center gap-10 py-16 md:grid-cols-[1fr_1.3fr] md:gap-14 md:py-32">
+          <div className="relative aspect-[4/5] w-full overflow-hidden md:mx-auto md:aspect-[3/5] md:max-w-sm">
             <Image
               src="/images/alice-studio-full.jpg"
               alt="Alice Blade in a grey suit"
               fill
-              sizes="(min-width: 768px) 384px, 80vw"
+              sizes="(min-width: 768px) 384px, 100vw"
               className="object-cover object-top"
             />
           </div>
           <div>
             <p className="eyebrow text-copper-light">About Alice</p>
-            <h2 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">
+            <h2 className="mt-4 font-serif text-[2.1rem] leading-tight md:text-5xl">
               Creative enough to make people stop scrolling. Technical enough to automate what comes next.
             </h2>
-            <p className="mt-8 max-w-xl leading-relaxed text-paper/70">
+            <p className="mt-6 max-w-xl leading-relaxed text-paper/70 md:mt-8">
               Most businesses hire a content creator, a developer and a marketer, then spend their time making them work
               together. I do all three, so your content, your tools and your campaigns are built as one system with one
               purpose: bringing you customers.
             </p>
-            <Link href="/about" className="link-arrow mt-10 text-copper-light">
+            <Link href="/about" className="link-arrow mt-8 text-copper-light md:mt-10">
               More about me <span aria-hidden="true">→</span>
             </Link>
           </div>
@@ -117,7 +127,7 @@ export default function Home() {
       </section>
 
       {/* ───────── Services ───────── */}
-      <section className="py-24 md:py-32">
+      <section className="py-16 md:py-32">
         <div className="container-x">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
@@ -129,7 +139,7 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="mt-14 grid gap-px border border-line bg-line md:grid-cols-3">
+          <div className="mt-10 grid gap-px border border-line bg-line md:grid-cols-3 md:mt-14">
             {services.map((s, i) => (
               <div key={s.title} className="group flex flex-col bg-paper">
                 <div className="relative aspect-[16/10] overflow-hidden bg-ink">
@@ -141,7 +151,7 @@ export default function Home() {
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </div>
-                <div className="flex flex-1 flex-col p-8 md:p-10">
+                <div className="flex flex-1 flex-col p-6 sm:p-8 md:p-10">
                   <span className="font-serif text-2xl text-copper">0{i + 1}</span>
                   <h3 className="mt-6 font-serif text-3xl">{s.title}</h3>
                   <p className="mt-4 flex-1 leading-relaxed text-ink/70">{s.summary}</p>
@@ -153,7 +163,7 @@ export default function Home() {
             ))}
           </div>
 
-          <ol className="mt-20 grid gap-10 md:grid-cols-4">
+          <ol className="mt-14 grid gap-8 sm:grid-cols-2 md:mt-20 md:gap-10 lg:grid-cols-4">
             {process.map((p) => (
               <li key={p.step} className="border-t-2 border-ink pt-6">
                 <span className="eyebrow text-copper">Step {p.step}</span>

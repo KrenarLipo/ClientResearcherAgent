@@ -17,6 +17,8 @@
   code { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 9pt; background: #ebe4d8; padding: 0 3pt; border-radius: 2pt; }
   pre { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 8.8pt; background: #121110; color: #f5f1ea; padding: 9pt 11pt; border-radius: 3pt; white-space: pre-wrap; break-inside: avoid; margin: 0 0 9pt; }
   table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt; font-size: 9.5pt; break-inside: avoid; }
+  table.flow { break-inside: auto; }
+  tr { break-inside: avoid; }
   th, td { text-align: left; vertical-align: top; padding: 5pt 7pt; border-bottom: 0.75pt solid #d9d0c2; }
   th { background: #121110; color: #f5f1ea; font-weight: 600; }
   .cover { background: #121110; color: #f5f1ea; padding: 26pt 26pt 22pt; margin-bottom: 14pt; }
@@ -52,6 +54,7 @@
   <li>Domain: GoDaddy → Vercel</li>
   <li>Fixed: Vercel pnpm build error</li>
   <li>The website as built</li>
+  <li>Mobile and tablet version</li>
   <li>Images</li>
   <li>Where to edit content</li>
   <li>To fill in before launch</li>
@@ -142,9 +145,23 @@ allowBuilds:                # format used by newer pnpm
   <tr><td><code>/contact</code></td><td>Email, phone, social links, "what happens next" steps, what to include in a message, response time.</td></tr>
   <tr><td>Other</td><td>404 page, <code>sitemap.xml</code>, <code>robots.txt</code>, social-share preview tags, Google structured data (ProfessionalService).</td></tr>
 </table>
-<p><b>Menu:</b> fixed at the top, becomes solid on scroll, full-screen menu on mobile.</p>
+<p><b>Menu:</b> fixed at the top, becomes solid on scroll; on phones and tablets a full-screen menu (see section 7).</p>
 
-<h2>7. Images</h2>
+<h2>7. Mobile and tablet version</h2>
+<p>The site was reviewed page by page at <b>360 px</b> (small phone), <b>390 px</b> (standard phone) and <b>768 px</b> (tablet). No page scrolls sideways at any of these widths. Fixes made:</p>
+<table class="flow">
+  <tr><th>Area</th><th>Problem</th><th>Fix</th></tr>
+  <tr><td>Mobile menu</td><td>Opened with a panel 0 px tall, so the links were drawn over the page</td><td>The menu is now a separate full-screen panel: large numbered links, current page in copper, "Book a free call" button, email and phone at the bottom. Locks page scroll; closes on link tap, Escape, or when the window becomes desktop size. Larger tap area for the menu button.</td></tr>
+  <tr><td>Hero</td><td>Role line broke in the middle of "AI Agent Developer"; photo frame and "Now building" badge stuck out past the page margins; on tablets the photo was full-width and very tall</td><td>Roles stack on phones and tablets (dots only on desktop). Frame shown only on desktop; badge sits inside the photo. Two-column hero from tablet width up.</td></tr>
+  <tr><td>Three area panels</td><td>Text indented 32 px while the page uses 24 px; text hard to read over the images</td><td>Padding matches the page margins; images darker on phones.</td></tr>
+  <tr><td>About photo, project images</td><td>Centred and narrower than the text</td><td>Full content width on phones, edges aligned with the text.</td></tr>
+  <tr><td>Spacing and text</td><td>96 px gaps between sections, large card padding, desktop-size headings</td><td>64 px gaps on phones, tighter card padding, headings and body text sized for phones.</td></tr>
+  <tr><td>Buttons</td><td>Bottom banner buttons of different widths</td><td>Stack at equal width on phones; hero buttons side by side at equal width; social buttons in a 2×2 grid.</td></tr>
+  <tr><td>Footer</td><td>Half of a row left empty</td><td>"Explore" and "Get in touch" side by side on phones.</td></tr>
+</table>
+<p class="muted">Desktop layout is unchanged apart from spacing that now differs between phone and desktop.</p>
+
+<h2>8. Images</h2>
 <ul>
   <li><b>Alice's photos</b> were cut from the two supplied collages into 5 files in <code>public/images/</code>. Rule agreed: <b>her photos appear only in the home slider and the About sections</b>.</li>
   <li><b>Topic images</b> (no people) were generated with the Venice image tool in the same dark, copper-lit style, in <code>public/images/topics/</code>:
@@ -157,7 +174,7 @@ allowBuilds:                # format used by newer pnpm
   <li>Topic images are used in the full-width row, service cards, Services page and project-page headers.</li>
 </ul>
 
-<h2>8. Where to edit content</h2>
+<h2>9. Where to edit content</h2>
 <p>All text lives in <code>src/content/</code>, structured so it can move into the database later.</p>
 <table>
   <tr><th>What</th><th>File</th></tr>
@@ -170,7 +187,7 @@ allowBuilds:                # format used by newer pnpm
   <tr><td>Hover panels</td><td><code>src/components/PillarPanels.tsx</code></td></tr>
 </table>
 
-<h2>9. To fill in before launch</h2>
+<h2>10. To fill in before launch</h2>
 <div class="box todo">
 <ul>
   <li><b>Phone number</b> is a placeholder (<code>+00 000 000 000</code>); social links point to <code>#</code>. Confirm <code>hello@aliceblade.com</code> is a real mailbox. → <code>site.ts</code></li>
@@ -180,7 +197,7 @@ allowBuilds:                # format used by newer pnpm
 </ul>
 </div>
 
-<h2>10. Database plan</h2>
+<h2>11. Database plan</h2>
 <p><b>Recommendation: Postgres on Neon</b> (created from Vercel → Storage → Neon), with <b>Drizzle ORM</b> in the code.</p>
 <ul>
   <li>One click in Vercel; connection keys are added automatically.</li>
@@ -200,7 +217,7 @@ allowBuilds:                # format used by newer pnpm
 <p class="muted">Alternative considered: Supabase (database + login + storage in one dashboard, also Postgres). Neon preferred for the simpler Vercel integration and replaceable parts.</p>
 <p class="muted">The database used in the earlier Vercel project could not be found on this computer. To check: Vercel → that project → Storage tab, or the host in its <code>DATABASE_URL</code> (<code>neon.tech</code> = Neon, <code>supabase.co</code> = Supabase).</p>
 
-<h2>11. Database: what is built</h2>
+<h2>12. Database: what is built</h2>
 <p>The database layer is installed and committed. <b>No database exists yet</b>, so the tables have not been created anywhere. That happens after the Neon database is created in Vercel (steps below).</p>
 
 <h3>Installed packages</h3>
@@ -233,7 +250,7 @@ allowBuilds:                # format used by newer pnpm
   <tr><td><code>videos</code></td><td>slug, title, description, category (promo / content), area of work, linked tool, platform, video URL, thumbnail URL, duration, status (draft / scheduled / published / archived), publish date</td></tr>
   <tr><td><code>contact_messages</code></td><td>name, email, company, topic, message, status (new / read / replied / archived)</td></tr>
 </table>
-<p class="muted">Every table has <code>created_at</code> and <code>updated_at</code>. Deleting a tool run also deletes its leads and drafts. Users, login and payments are not included yet: they depend on the open decisions in section 12.</p>
+<p class="muted">Every table has <code>created_at</code> and <code>updated_at</code>. Deleting a tool run also deletes its leads and drafts. Users, login and payments are not included yet: they depend on the open decisions in section 13.</p>
 
 <h3>First-time setup (either computer)</h3>
 <pre># 1. In Vercel: project -> Storage -> Create -> Neon
@@ -255,7 +272,7 @@ pnpm db:seed</pre>
   <tr><td><code>pnpm db:seed</code></td><td>Inserts the starting data</td></tr>
 </table>
 
-<h2>12. Open decisions</h2>
+<h2>13. Open decisions</h2>
 <div class="box">
 <ol>
   <li><b>How people pay for the tools:</b> monthly subscription, credits (pay per search), or free trial then paid?</li>
@@ -264,32 +281,36 @@ pnpm db:seed</pre>
 </ol>
 </div>
 
-<h2>13. Next steps</h2>
+<h2>14. Next steps</h2>
 <ol>
   <li>Answer the open decisions above.</li>
-  <li><s>Install the database layer and write the schema</s> — done (section 11).</li>
+  <li><s>Install the database layer and write the schema</s> — done (section 12).</li>
   <li>Create the Neon database in Vercel, pull the keys locally, run <code>pnpm db:migrate</code> and <code>pnpm db:seed</code>.</li>
   <li>Add users, login and payments (after the decisions), and connect the contact form to <code>contact_messages</code>.</li>
   <li>Merge the <code>website-initial</code> branch into <code>main</code> so Vercel publishes the site.</li>
-  <li>Connect the domain (section 4) and replace the placeholders (section 9).</li>
+  <li>Connect the domain (section 4) and replace the placeholders (section 10).</li>
   <li>Build the Client Researcher Agent (AI provider suggested: Claude) as the first tool for sale.</li>
   <li>Later: the dashboard for promo and content videos.</li>
 </ol>
 
-<h2>14. Technical notes</h2>
+<h2>15. Technical notes</h2>
 <ul>
   <li><b>TypeScript is pinned to version 6</b> because the linter (typescript-eslint) does not yet support TypeScript 7.</li>
   <li>Tailwind 4: custom classes (<code>btn-primary</code>, <code>container-x</code>, …) are defined with <code>@utility</code> in <code>src/app/globals.css</code>, not <code>@layer components</code>.</li>
   <li>Tailwind 4 <code>hover:</code> styles only apply on devices with a mouse. The hover panels are therefore desktop-only by design; touch devices see the details always open.</li>
+  <li>The mobile menu must stay <b>outside</b> the <code>&lt;header&gt;</code> element. The header uses a blur effect (<code>backdrop-filter</code>), which traps fixed-position children inside it; that was the cause of the broken menu.</li>
+  <li>Breakpoints used: phones below 640 px (<code>sm</code>), tablets from 768 px (<code>md</code>), desktop from 1024 px (<code>lg</code>).</li>
   <li>Node.js 24, pnpm 12.16.1, Next.js 16.5.</li>
 </ul>
 
-<h2>15. Git history</h2>
+<h2>16. Git history</h2>
 <table>
   <tr><th>Commit</th><th>Content</th></tr>
   <tr><td><code>3e21829</code></td><td>Initial commit (README) — on <code>main</code></td></tr>
   <tr><td><code>43d9120</code></td><td>The website and the first version of this backup — branch <code>website-initial</code></td></tr>
   <tr><td><code>6eb6472</code></td><td>Database layer: Drizzle + Neon, schema, migration, seed — branch <code>website-initial</code></td></tr>
+  <tr><td><code>19d0f42</code></td><td>Backup PDF updated with the database work — branch <code>website-initial</code></td></tr>
+  <tr><td>latest</td><td>Mobile and tablet fixes, and this version of the backup — branch <code>website-initial</code></td></tr>
 </table>
 <p class="muted">This PDF is generated from <code>docs/project-backup.html</code>. To update it, edit that file and print it to PDF from a browser (or headless Chrome).</p>
 

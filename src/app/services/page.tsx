@@ -41,7 +41,7 @@ export default function ServicesPage() {
         Pick one service or combine them. Every engagement starts with a free call and a fixed proposal.
       </PageHero>
 
-      <section className="py-24 md:py-32">
+      <section className="py-16 md:py-32">
         <div className="container-x space-y-6">
           {services.map((s, i) => (
             <article
@@ -54,9 +54,9 @@ export default function ServicesPage() {
                   0{i + 1}
                 </span>
               </div>
-              <div className="grid gap-8 p-8 md:grid-cols-[1.2fr_1fr_auto] md:items-start md:p-12">
+              <div className="grid gap-6 p-6 sm:gap-8 sm:p-8 md:grid-cols-[1.2fr_1fr_auto] md:items-start md:p-12">
               <div>
-                <h2 className="font-serif text-4xl">{s.title}</h2>
+                <h2 className="font-serif text-[2rem] leading-tight sm:text-4xl">{s.title}</h2>
                 <p className="mt-4 leading-relaxed text-ink/70">{s.summary}</p>
                 <Link href={`/work/${s.pillar}`} className="link-arrow mt-6">
                   See examples <span aria-hidden="true">→</span>
@@ -84,7 +84,7 @@ export default function ServicesPage() {
         <div className="container-x">
           <p className="eyebrow text-copper-light">Process</p>
           <h2 className="mt-4 font-serif text-4xl md:text-5xl">How a project runs</h2>
-          <ol className="mt-14 grid gap-10 md:grid-cols-4">
+          <ol className="mt-10 grid gap-8 sm:grid-cols-2 md:mt-14 md:gap-10 lg:grid-cols-4">
             {process.map((p) => (
               <li key={p.step} className="border-t border-paper/20 pt-6">
                 <span className="font-serif text-4xl text-copper-light">{p.step}</span>
@@ -96,16 +96,16 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="py-24 md:py-32">
-        <div className="container-x grid gap-12 md:grid-cols-[1fr_2fr]">
+      <section className="py-16 md:py-32">
+        <div className="container-x grid gap-8 md:grid-cols-[1fr_2fr] md:gap-12">
           <div>
             <p className="eyebrow text-copper">FAQ</p>
             <h2 className="mt-4 font-serif text-4xl md:text-5xl">Common questions</h2>
           </div>
           <div className="divide-y divide-line border-y border-line">
             {faqs.map((f) => (
-              <details key={f.q} className="group py-6">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold">
+              <details key={f.q} className="group py-5 sm:py-6">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-semibold sm:text-lg">
                   {f.q}
                   <span className="text-2xl text-copper transition-transform group-open:rotate-45" aria-hidden="true">
                     +

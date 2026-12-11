@@ -5,8 +5,8 @@ import { nav, site } from "@/content/site";
 export function Footer() {
   return (
     <footer className="bg-ink text-paper">
-      <div className="container-x grid gap-12 py-16 md:grid-cols-4">
-        <div className="md:col-span-2">
+      <div className="container-x grid grid-cols-2 gap-x-6 gap-y-10 py-14 md:grid-cols-4 md:gap-12 md:py-16">
+        <div className="col-span-2">
           <Logo tone="light" />
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-paper/60">{site.description}</p>
         </div>
@@ -29,11 +29,11 @@ export function Footer() {
           </ul>
         </div>
 
-        <div>
+        <div className="min-w-0">
           <h3 className="eyebrow text-paper/50">Get in touch</h3>
           <ul className="mt-5 space-y-3 text-sm">
             <li>
-              <a href={`mailto:${site.email}`} className="text-paper/80 hover:text-copper-light">
+              <a href={`mailto:${site.email}`} className="break-words text-paper/80 hover:text-copper-light">
                 {site.email}
               </a>
             </li>

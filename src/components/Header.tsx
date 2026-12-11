@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
-import { nav } from "@/content/site";
+import { nav, site } from "@/content/site";
 
 export function Header() {
   const pathname = usePathname();
@@ -18,78 +18,132 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Lock page scroll while the mobile menu is open.
+  // While the mobile menu is open: lock page scroll, close on Escape,
+  // and close if the window grows to desktop width.
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const onResize = () => desktop.matches && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    desktop.addEventListener("change", onResize);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", onResize);
     };
   }, [open]);
 
+  const close = () => setOpen(false);
+
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled || open ? "bg-ink/95 py-3 shadow-lg backdrop-blur" : "bg-transparent py-5"
-      }`}
-    >
-      <div className="container-x flex items-center justify-between">
-        <Logo tone="light" />
-
-        <nav className="hidden items-center gap-8 lg:flex" aria-label="Main">
-          {nav.map((item) => {
-            const active = pathname === item.href;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`relative text-sm font-medium tracking-wide transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-px after:bg-copper after:transition-all ${
-                  active ? "text-paper after:w-full" : "text-paper/70 after:w-0 hover:text-paper hover:after:w-full"
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-          <Link href="/contact" className="btn-primary px-5! py-2.5!">
-            Contact
-          </Link>
-        </nav>
-
-        <button
-          type="button"
-          className="relative h-10 w-10 text-paper lg:hidden"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span className={`absolute left-2 h-0.5 w-6 bg-current transition-all ${open ? "top-5 rotate-45" : "top-3"}`} />
-          <span className={`absolute left-2 top-5 h-0.5 w-6 bg-current transition-opacity ${open ? "opacity-0" : ""}`} />
-          <span className={`absolute left-2 h-0.5 w-6 bg-current transition-all ${open ? "top-5 -rotate-45" : "top-7"}`} />
-        </button>
-      </div>
-
-      {/* Mobile menu */}
-      <div
-        className={`fixed inset-x-0 bottom-0 top-[64px] bg-ink transition-opacity duration-300 lg:hidden ${
-          open ? "opacity-100" : "pointer-events-none opacity-0"
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,padding,box-shadow] duration-300 ${
+          open
+            ? "bg-ink py-3"
+            : scrolled
+              ? "bg-ink/95 py-3 shadow-lg backdrop-blur"
+              : "bg-transparent py-4 lg:py-5"
         }`}
       >
-        <nav className="container-x flex flex-col gap-1 pt-8" aria-label="Mobile">
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              className="border-b border-paper/10 py-4 font-serif text-3xl text-paper"
-            >
-              {item.label}
+        <div className="container-x flex items-center justify-between">
+          <Logo tone="light" />
+
+          <nav className="hidden items-center gap-8 lg:flex" aria-label="Main">
+            {nav.map((item) => {
+              const active = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`relative text-sm font-medium tracking-wide transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-px after:bg-copper after:transition-all ${
+                    active ? "text-paper after:w-full" : "text-paper/70 after:w-0 hover:text-paper hover:after:w-full"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+            <Link href="/contact" className="btn-primary px-5! py-2.5!">
+              Contact
             </Link>
-          ))}
-          <Link href="/contact" onClick={() => setOpen(false)} className="btn-primary mt-8">
-            Book a free call
-          </Link>
+          </nav>
+
+          <button
+            type="button"
+            className="relative -mr-2 h-11 w-11 text-paper lg:hidden"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span
+              className={`absolute left-2.5 h-0.5 w-6 bg-current transition-all duration-300 ${open ? "top-[21px] rotate-45" : "top-[14px]"}`}
+            />
+            <span
+              className={`absolute left-2.5 top-[21px] h-0.5 w-6 bg-current transition-opacity duration-300 ${open ? "opacity-0" : ""}`}
+            />
+            <span
+              className={`absolute left-2.5 h-0.5 w-6 bg-current transition-all duration-300 ${open ? "top-[21px] -rotate-45" : "top-[28px]"}`}
+            />
+          </button>
+        </div>
+      </header>
+
+      {/* Mobile menu: a sibling of the header (not inside it) so it always covers the full screen. */}
+      <div
+        id="mobile-menu"
+        className={`fixed inset-0 z-40 overflow-hidden bg-ink transition-[opacity,visibility] duration-300 lg:hidden ${
+          open ? "visible opacity-100" : "invisible opacity-0"
+        }`}
+      >
+        <div
+          className="pointer-events-none absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-copper/20 blur-3xl"
+          aria-hidden="true"
+        />
+        <nav className="container-x relative flex h-full flex-col overflow-y-auto pb-10 pt-24" aria-label="Mobile">
+          <ul>
+            {nav.map((item, i) => {
+              const active = pathname === item.href;
+              return (
+                <li key={item.href} className="border-b border-paper/10">
+                  <Link
+                    href={item.href}
+                    onClick={close}
+                    aria-current={active ? "page" : undefined}
+                    className={`flex items-baseline gap-4 py-4 transition-colors ${active ? "text-copper-light" : "text-paper"}`}
+                  >
+                    <span className="w-6 text-xs font-semibold tracking-widest text-paper/40">0{i + 1}</span>
+                    <span className="font-serif text-[2rem] leading-none">{item.label}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className="mt-auto pt-10">
+            <Link href="/contact" onClick={close} className="btn-primary w-full">
+              Book a free call
+            </Link>
+            <div className="mt-8 grid grid-cols-2 gap-4 text-sm">
+              <div>
+                <p className="eyebrow text-paper/40">Email</p>
+                <a href={`mailto:${site.email}`} className="mt-2 block break-all text-paper/80">
+                  {site.email}
+                </a>
+              </div>
+              <div>
+                <p className="eyebrow text-paper/40">Phone</p>
+                <a href={site.phoneHref} className="mt-2 block text-paper/80">
+                  {site.phone}
+                </a>
+              </div>
+            </div>
+          </div>
         </nav>
       </div>
-    </header>
+    </>
   );
 }

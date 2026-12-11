@@ -14,16 +14,16 @@ function Stars({ rating }: { rating: number }) {
 
 export function Reviews() {
   return (
-    <section className="bg-paper-deep py-24 md:py-32">
+    <section className="bg-paper-deep py-16 md:py-32">
       <div className="container-x">
         <div className="max-w-2xl">
           <p className="eyebrow text-copper">Client reviews</p>
           <h2 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">What clients say</h2>
         </div>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
+        <div className="mt-10 grid gap-6 md:grid-cols-3 md:mt-14">
           {reviews.map((r, i) => (
-            <figure key={i} className="relative flex flex-col border border-line bg-paper p-8">
+            <figure key={i} className="relative flex flex-col border border-line bg-paper p-6 sm:p-8">
               {r.sample && (
                 <span className="absolute right-4 top-4 bg-ink px-2 py-1 text-[0.6rem] font-semibold uppercase tracking-widest text-paper">
                   Sample review

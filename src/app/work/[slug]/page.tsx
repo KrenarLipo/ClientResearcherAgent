@@ -29,25 +29,25 @@ export default async function WorkPage({ params }: Props) {
     <>
       {/* Hero */}
       <section className="bg-ink text-paper">
-        <div className="container-x grid items-end gap-12 pb-20 pt-36 md:grid-cols-[1.4fr_1fr] md:pt-44">
+        <div className="container-x grid items-end gap-10 pb-14 pt-28 md:grid-cols-[1.4fr_1fr] md:gap-12 md:pb-20 md:pt-44">
           <div>
             <Link href="/#work" className="text-sm text-paper/50 hover:text-paper">
               ← All work
             </Link>
-            <p className="eyebrow mt-8 text-copper-light">
+            <p className="eyebrow mt-6 text-copper-light md:mt-8">
               {pillar.number} · {pillar.kicker}
             </p>
-            <h1 className="mt-5 font-serif text-5xl leading-[1.02] md:text-7xl">{pillar.title}</h1>
-            <p className="mt-8 max-w-2xl text-lg leading-relaxed text-paper/75">{pillar.description}</p>
+            <h1 className="mt-4 font-serif text-[2.75rem] leading-[1.02] sm:text-5xl md:mt-5 md:text-7xl">{pillar.title}</h1>
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-paper/75 sm:text-lg md:mt-8">{pillar.description}</p>
           </div>
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-xs overflow-hidden md:max-w-none">
+          <div className="relative aspect-[4/3] w-full overflow-hidden md:aspect-[4/5]">
             <Image
               src={pillar.image}
               alt={pillar.imageAlt}
               fill
               priority
-              sizes="(min-width: 768px) 35vw, 80vw"
-              className="object-cover object-top"
+              sizes="(min-width: 768px) 35vw, 100vw"
+              className="object-cover"
             />
           </div>
         </div>
@@ -55,10 +55,10 @@ export default async function WorkPage({ params }: Props) {
 
       {/* Capabilities */}
       <section className="border-b border-line">
-        <div className="container-x py-10">
-          <ul className="flex flex-wrap gap-3">
+        <div className="container-x py-8 md:py-10">
+          <ul className="flex flex-wrap gap-2 md:gap-3">
             {pillar.capabilities.map((c) => (
-              <li key={c} className="border border-line px-4 py-2 text-sm text-ink/75">
+              <li key={c} className="border border-line px-3 py-1.5 text-[0.8rem] text-ink/75 md:px-4 md:py-2 md:text-sm">
                 {c}
               </li>
             ))}
@@ -67,15 +67,15 @@ export default async function WorkPage({ params }: Props) {
       </section>
 
       {/* Projects */}
-      <section className="py-24 md:py-28">
+      <section className="py-16 md:py-28">
         <div className="container-x">
           <p className="eyebrow text-copper">Selected projects</p>
           <h2 className="mt-4 font-serif text-4xl md:text-5xl">Recent work</h2>
 
-          <div className="mt-14 grid gap-6 lg:grid-cols-3">
+          <div className="mt-10 grid gap-6 lg:grid-cols-3 md:mt-14">
             {pillar.projects.map((project) => (
-              <article key={project.title} className="relative flex flex-col border border-line bg-paper p-8">
-                <div className="flex items-center justify-between gap-3">
+              <article key={project.title} className="relative flex flex-col border border-line bg-paper p-6 sm:p-8">
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                   <p className="eyebrow text-stone">{project.client}</p>
                   {project.status && (
                     <span className="flex shrink-0 items-center gap-2 text-xs font-semibold text-copper">
@@ -89,7 +89,7 @@ export default async function WorkPage({ params }: Props) {
                     </span>
                   )}
                 </div>
-                <h3 className="mt-5 font-serif text-3xl leading-tight">{project.title}</h3>
+                <h3 className="mt-4 font-serif text-[1.75rem] leading-tight sm:mt-5 sm:text-3xl">{project.title}</h3>
                 <p className="mt-4 flex-1 leading-relaxed text-ink/75">{project.summary}</p>
                 <div className="mt-6 border-l-2 border-copper bg-paper-deep px-4 py-3 text-sm text-ink/80">
                   <span className="font-semibold">Result: </span>
@@ -109,15 +109,15 @@ export default async function WorkPage({ params }: Props) {
       </section>
 
       {/* Other areas */}
-      <section className="bg-paper-deep py-20">
+      <section className="bg-paper-deep py-14 md:py-20">
         <div className="container-x">
           <p className="eyebrow text-copper">Explore more</p>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <div className="mt-6 grid gap-4 md:mt-8 md:grid-cols-2 md:gap-6">
             {others.map((p) => (
               <Link
                 key={p.slug}
                 href={`/work/${p.slug}`}
-                className="group flex items-center justify-between border border-line bg-paper p-8 transition-colors hover:border-ink"
+                className="group flex items-center justify-between gap-4 border border-line bg-paper p-6 transition-colors hover:border-ink sm:p-8"
               >
                 <div>
                   <span className="font-serif text-xl text-copper">{p.number}</span>

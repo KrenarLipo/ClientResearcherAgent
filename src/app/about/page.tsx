@@ -37,8 +37,8 @@ export default function AboutPage() {
         }
       />
 
-      <section className="py-24 md:py-32">
-        <div className="container-x grid gap-16 md:grid-cols-[1fr_1.3fr]">
+      <section className="py-16 md:py-32">
+        <div className="container-x grid gap-10 md:grid-cols-[1fr_1.3fr] md:gap-16">
           <div className="grid grid-cols-2 gap-4 self-start">
             <div className="relative col-span-2 aspect-[4/5] overflow-hidden">
               <Image
@@ -63,8 +63,8 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="space-y-6 text-lg leading-relaxed text-ink/80">
-            <p className="font-serif text-3xl leading-snug text-ink">
+          <div className="space-y-6 text-base leading-relaxed text-ink/80 sm:text-lg">
+            <p className="font-serif text-[1.75rem] leading-snug text-ink sm:text-3xl">
               I work where creativity meets technology: making content people want to watch, and building AI that turns
               that attention into real conversations with customers.
             </p>
