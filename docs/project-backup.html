@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alice Blade Website — Project Backup</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color: #121110; font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: normal; line-height: 1.2; }
+  h1 { font-size: 30pt; margin: 0 0 6pt; }
+  h2 { font-size: 17pt; margin: 22pt 0 8pt; padding-bottom: 4pt; border-bottom: 1.5pt solid #b4472a; break-after: avoid; }
+  h3 { font-size: 12.5pt; margin: 14pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 16pt; }
+  li { margin-bottom: 3pt; }
+  code { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 9pt; background: #ebe4d8; padding: 0 3pt; border-radius: 2pt; }
+  pre { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 8.8pt; background: #121110; color: #f5f1ea; padding: 9pt 11pt; border-radius: 3pt; white-space: pre-wrap; break-inside: avoid; margin: 0 0 9pt; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt; font-size: 9.5pt; break-inside: avoid; }
+  th, td { text-align: left; vertical-align: top; padding: 5pt 7pt; border-bottom: 0.75pt solid #d9d0c2; }
+  th { background: #121110; color: #f5f1ea; font-weight: 600; }
+  .cover { background: #121110; color: #f5f1ea; padding: 26pt 26pt 22pt; margin-bottom: 14pt; }
+  .cover .eyebrow { color: #d9734f; letter-spacing: 2.5pt; font-size: 8pt; font-weight: 700; text-transform: uppercase; }
+  .cover p { color: #c9c2b8; margin: 0; }
+  .meta { display: flex; gap: 22pt; margin-top: 14pt; font-size: 9pt; }
+  .meta b { color: #d9734f; font-weight: 600; display: block; font-size: 7.5pt; letter-spacing: 1.5pt; text-transform: uppercase; }
+  .box { border-left: 3pt solid #b4472a; background: #f3eee6; padding: 8pt 11pt; margin: 6pt 0 10pt; break-inside: avoid; }
+  .box.todo { border-color: #121110; }
+  .toc { columns: 2; font-size: 9.5pt; }
+  .toc li { margin-bottom: 2pt; }
+  .muted { color: #6f675f; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="eyebrow">Project backup · Status &amp; decisions</div>
+  <h1>aliceblade.com</h1>
+  <p>Website for Alice Blade (content creator, AI agent developer, marketing), plus the Client Researcher Agent plan and the database layer.</p>
+  <div class="meta">
+    <div><b>Updated</b>11 December 2026</div>
+    <div><b>Repository</b>github.com/KrenarLipo/ClientResearcherAgent</div>
+    <div><b>Branch</b>website-initial</div>
+  </div>
+</div>
+
+<h3>Contents</h3>
+<ol class="toc">
+  <li>Project goal</li>
+  <li>Continue on another computer</li>
+  <li>Hosting decision: Vercel</li>
+  <li>Domain: GoDaddy → Vercel</li>
+  <li>Fixed: Vercel pnpm build error</li>
+  <li>The website as built</li>
+  <li>Images</li>
+  <li>Where to edit content</li>
+  <li>To fill in before launch</li>
+  <li>Database plan</li>
+  <li>Database: what is built</li>
+  <li>Open decisions</li>
+  <li>Next steps</li>
+  <li>Technical notes</li>
+  <li>Git history</li>
+</ol>
+
+<h2>1. Project goal</h2>
+<p><b>aliceblade.com</b> is the promotional website for Alice Blade: content creator, AI agent developer and marketing strategist. The site will also <b>sell AI tools</b> that visitors can use directly on the website.</p>
+<ul>
+  <li><b>First tool to promote:</b> the <b>Client Researcher Agent</b>. It finds potential customers by business type, studies their website and social media, and prepares personalised emails and contact messages ready to send. It is part of the <b>Appamora business suite</b>.</li>
+  <li><b>Later:</b> more tools, and a <b>dashboard</b> to manage promo videos and content-creation videos.</li>
+  <li><b>Order agreed:</b> first finish the website and the database, then build the Client Researcher Agent.</li>
+</ul>
+
+<h2>2. Continue on another computer</h2>
+<p>Everything is in the GitHub repository. On the new computer:</p>
+<pre># 1. Install Node.js 24+ and pnpm (the project pins pnpm 12.16.1)
+npm install -g pnpm@12.16.1
+
+# 2. Get the code
+git clone https://github.com/KrenarLipo/ClientResearcherAgent.git
+cd ClientResearcherAgent
+git checkout website-initial   # the work is on this branch (not yet merged into main)
+
+# 3. Install and run
+pnpm install
+pnpm dev          # open http://localhost:3000
+
+# Optional checks
+pnpm build        # production build
+pnpm lint         # code checks</pre>
+<p class="muted">Secrets (API keys, database URL) are never committed. When the database exists, copy them from Vercel with <code>vercel env pull .env.local</code> or paste them into a local <code>.env.local</code> file.</p>
+
+<h2>3. Hosting decision: Vercel</h2>
+<p>We chose <b>Vercel + Next.js</b> over PHP:</p>
+<ul>
+  <li>Connected to GitHub: every push to <code>main</code> deploys automatically; pull requests get preview links.</li>
+  <li>HTTPS certificates are issued and renewed automatically.</li>
+  <li>Best tooling for AI features (LLM calls, streaming, web search); API keys stay on the server.</li>
+  <li>Limitation: one request can only run a few minutes. If a Client Researcher job runs longer, add a background job service (Inngest or Trigger.dev).</li>
+</ul>
+
+<h2>4. Domain: GoDaddy → Vercel</h2>
+<p>The domain <b>stays registered at GoDaddy</b>; we only point it to Vercel.</p>
+<ol>
+  <li><b>Vercel</b> → project → Settings → Domains → add <code>aliceblade.com</code> and <code>www.aliceblade.com</code> (redirect www → main domain).</li>
+  <li><b>GoDaddy</b> → My Products → aliceblade.com → DNS:
+    <ul>
+      <li><b>A</b> record, name <code>@</code> → the IP Vercel shows (usually <code>76.76.21.21</code>). Delete extra <code>@</code> A records.</li>
+      <li><b>CNAME</b> record, name <code>www</code> → value Vercel shows (usually <code>cname.vercel-dns.com</code>).</li>
+      <li>Turn off GoDaddy <b>Domain Forwarding</b> if enabled.</li>
+    </ul>
+  </li>
+  <li>Wait minutes to a few hours. When the domain is green in Vercel, HTTPS is automatic.</li>
+</ol>
+<div class="box"><b>Careful:</b> do not touch <b>MX</b> or <b>TXT</b> records if email runs on this domain. Always use the exact values Vercel displays.</div>
+
+<h2>5. Fixed: Vercel pnpm build error</h2>
+<p>Error: <code>ERR_PNPM_IGNORED_BUILDS — Ignored build scripts: esbuild</code>. Newer pnpm refuses to run package build scripts that have not been approved. Vercel has no terminal, so the approval must be committed in the repository. The fix (already in this project) is <code>pnpm-workspace.yaml</code>:</p>
+<pre>onlyBuiltDependencies:      # format used by pnpm 10
+  - esbuild
+  - sharp
+  - unrs-resolver
+
+allowBuilds:                # format used by newer pnpm
+  esbuild: true
+  sharp: true
+  unrs-resolver: true</pre>
+<p>The pnpm version is also pinned in <code>package.json</code> (<code>"packageManager": "pnpm@12.16.1"</code>) so Vercel uses the same version as local machines.</p>
+
+<h2>6. The website as built</h2>
+<p><b>Stack:</b> Next.js 16 (App Router), React 19, Tailwind CSS 4, TypeScript 6. All pages are static and fast.</p>
+<p><b>Design:</b> dark ink <code>#121110</code>, ivory <code>#f5f1ea</code>, copper accent <code>#b4472a</code> (taken from Alice's hair). Headings in Instrument Serif, text in Inter.</p>
+<p><b>Logo:</b> an "A" mark with a slanted copper "blade" as its crossbar, plus the wordmark ALICE BLADE / CONTENT · AI · MARKETING. Also used as the browser-tab icon.</p>
+
+<h3>Pages</h3>
+<table>
+  <tr><th>Page</th><th>What it contains</th></tr>
+  <tr><td><code>/</code> Home</td><td>Hero with a <b>photo slider of Alice</b> (4 photos, fades every 5 s, pauses on hover) · <b>full-width row of the 3 areas</b>: Content Creation, AI Agent Development, Marketing. On desktop, hovering a panel widens it and reveals the full description and capabilities; on mobile the details are always shown. Each panel links to its project page · About teaser (with Alice's photo) · Services cards with topic images + 4-step process · Reviews · Contact banner</td></tr>
+  <tr><td><code>/work/content-creation</code><br><code>/work/ai-agents</code><br><code>/work/marketing</code></td><td>One page per area: topic image, description, capabilities, project cards, links to the other two areas. The Client Researcher Agent is listed on the AI page as "In development".</td></tr>
+  <tr><td><code>/services</code></td><td>The 3 service packages with topic images, what is included, price ("On request"), process steps, FAQ, reviews.</td></tr>
+  <tr><td><code>/about</code></td><td>Bio, values, photos of Alice, reviews.</td></tr>
+  <tr><td><code>/contact</code></td><td>Email, phone, social links, "what happens next" steps, what to include in a message, response time.</td></tr>
+  <tr><td>Other</td><td>404 page, <code>sitemap.xml</code>, <code>robots.txt</code>, social-share preview tags, Google structured data (ProfessionalService).</td></tr>
+</table>
+<p><b>Menu:</b> fixed at the top, becomes solid on scroll, full-screen menu on mobile.</p>
+
+<h2>7. Images</h2>
+<ul>
+  <li><b>Alice's photos</b> were cut from the two supplied collages into 5 files in <code>public/images/</code>. Rule agreed: <b>her photos appear only in the home slider and the About sections</b>.</li>
+  <li><b>Topic images</b> (no people) were generated with the Venice image tool in the same dark, copper-lit style, in <code>public/images/topics/</code>:
+    <ul>
+      <li><code>content-creation.jpg</code> — camera, ring light, phone on a gimbal (has a made-up brand "SANOX" on the camera; can be regenerated)</li>
+      <li><code>ai-agents.jpg</code> — laptop with a glowing network</li>
+      <li><code>marketing.jpg</code> — tablet with growth chart, moodboard, funnel sketch</li>
+    </ul>
+  </li>
+  <li>Topic images are used in the full-width row, service cards, Services page and project-page headers.</li>
+</ul>
+
+<h2>8. Where to edit content</h2>
+<p>All text lives in <code>src/content/</code>, structured so it can move into the database later.</p>
+<table>
+  <tr><th>What</th><th>File</th></tr>
+  <tr><td>Name, email, phone, socials, menu</td><td><code>src/content/site.ts</code></td></tr>
+  <tr><td>The 3 areas and their projects</td><td><code>src/content/pillars.ts</code></td></tr>
+  <tr><td>Services, prices, process steps</td><td><code>src/content/services.ts</code></td></tr>
+  <tr><td>Client reviews</td><td><code>src/content/reviews.ts</code></td></tr>
+  <tr><td>Photos and topic images</td><td><code>public/images/</code></td></tr>
+  <tr><td>Hero slider photos</td><td><code>src/components/HeroSlider.tsx</code></td></tr>
+  <tr><td>Hover panels</td><td><code>src/components/PillarPanels.tsx</code></td></tr>
+</table>
+
+<h2>9. To fill in before launch</h2>
+<div class="box todo">
+<ul>
+  <li><b>Phone number</b> is a placeholder (<code>+00 000 000 000</code>); social links point to <code>#</code>. Confirm <code>hello@aliceblade.com</code> is a real mailbox. → <code>site.ts</code></li>
+  <li><b>Reviews</b> are samples and show a "Sample review" badge. Replace with real client quotes (with permission). Invented reviews are illegal in the EU, UK and US. → <code>reviews.ts</code></li>
+  <li><b>Projects</b>: all except the Client Researcher Agent are samples with a "Sample" badge. Replace with real work. → <code>pillars.ts</code></li>
+  <li><b>Prices</b> say "On request" until set. → <code>services.ts</code></li>
+</ul>
+</div>
+
+<h2>10. Database plan</h2>
+<p><b>Recommendation: Postgres on Neon</b> (created from Vercel → Storage → Neon), with <b>Drizzle ORM</b> in the code.</p>
+<ul>
+  <li>One click in Vercel; connection keys are added automatically.</li>
+  <li>Free tier to start; scales with usage.</li>
+  <li>Each preview deployment can get its own database branch, so tests never touch live data.</li>
+  <li>Standard Postgres: no lock-in.</li>
+</ul>
+<table>
+  <tr><th>Need</th><th>Solution</th></tr>
+  <tr><td>Users and login</td><td>Better Auth (open source), users stored in the database</td></tr>
+  <tr><td>Payments</td><td>Stripe; purchases / subscriptions / credits recorded in the database</td></tr>
+  <tr><td>Tool catalogue</td><td><code>tools</code> table: Client Researcher first; each new tool is a new row</td></tr>
+  <tr><td>Tool usage</td><td><code>tool_runs</code>; for the Client Researcher also <code>leads</code> and <code>outreach_drafts</code></td></tr>
+  <tr><td>Promo and content videos</td><td>Files on video hosting (Vercel Blob to start, or Mux for streaming); the <code>videos</code> table stores title, type (promo / content), platform, thumbnail, publish date, status</td></tr>
+  <tr><td>Contact form</td><td><code>contact_messages</code> table</td></tr>
+</table>
+<p class="muted">Alternative considered: Supabase (database + login + storage in one dashboard, also Postgres). Neon preferred for the simpler Vercel integration and replaceable parts.</p>
+<p class="muted">The database used in the earlier Vercel project could not be found on this computer. To check: Vercel → that project → Storage tab, or the host in its <code>DATABASE_URL</code> (<code>neon.tech</code> = Neon, <code>supabase.co</code> = Supabase).</p>
+
+<h2>11. Database: what is built</h2>
+<p>The database layer is installed and committed. <b>No database exists yet</b>, so the tables have not been created anywhere. That happens after the Neon database is created in Vercel (steps below).</p>
+
+<h3>Installed packages</h3>
+<table>
+  <tr><th>Package</th><th>Purpose</th></tr>
+  <tr><td><code>drizzle-orm</code></td><td>How the code reads and writes the database</td></tr>
+  <tr><td><code>@neondatabase/serverless</code></td><td>Neon Postgres driver (works in Vercel serverless functions)</td></tr>
+  <tr><td><code>drizzle-kit</code> (dev)</td><td>Creates and applies migrations, opens Drizzle Studio</td></tr>
+  <tr><td><code>tsx</code>, <code>dotenv</code> (dev)</td><td>Run the seed script; load <code>.env.local</code></td></tr>
+</table>
+
+<h3>Files</h3>
+<table>
+  <tr><th>File</th><th>What it is</th></tr>
+  <tr><td><code>src/db/schema.ts</code></td><td>All tables, statuses and relations</td></tr>
+  <tr><td><code>src/db/index.ts</code></td><td><code>getDb()</code>: connects on first use, so the site still builds without database settings</td></tr>
+  <tr><td><code>src/db/seed.ts</code></td><td>Adds the Client Researcher tool (status "coming soon"); safe to run more than once</td></tr>
+  <tr><td><code>drizzle/0000_init.sql</code></td><td>First migration: the SQL that creates all tables</td></tr>
+  <tr><td><code>drizzle.config.ts</code></td><td>drizzle-kit settings (reads <code>DATABASE_URL</code> from <code>.env.local</code>)</td></tr>
+  <tr><td><code>.env.example</code></td><td>Shows the one setting needed: <code>DATABASE_URL</code></td></tr>
+</table>
+
+<h3>Tables</h3>
+<table>
+  <tr><th>Table</th><th>Main fields</th></tr>
+  <tr><td><code>tools</code></td><td>slug, name, tagline, description, status (draft / coming_soon / live / retired), sort order</td></tr>
+  <tr><td><code>tool_runs</code></td><td>tool, user id (linked once login exists), status (queued / running / succeeded / failed), input, error, start and finish times</td></tr>
+  <tr><td><code>leads</code></td><td>run, business name and type, website, email, phone, location, socials, summary, fit score 0–100</td></tr>
+  <tr><td><code>outreach_drafts</code></td><td>lead, channel (email / linkedin / instagram / facebook / whatsapp / other), subject, body, status (draft / approved / sent)</td></tr>
+  <tr><td><code>videos</code></td><td>slug, title, description, category (promo / content), area of work, linked tool, platform, video URL, thumbnail URL, duration, status (draft / scheduled / published / archived), publish date</td></tr>
+  <tr><td><code>contact_messages</code></td><td>name, email, company, topic, message, status (new / read / replied / archived)</td></tr>
+</table>
+<p class="muted">Every table has <code>created_at</code> and <code>updated_at</code>. Deleting a tool run also deletes its leads and drafts. Users, login and payments are not included yet: they depend on the open decisions in section 12.</p>
+
+<h3>First-time setup (either computer)</h3>
+<pre># 1. In Vercel: project -> Storage -> Create -> Neon
+# 2. Copy the connection settings to this computer
+pnpm dlx vercel link
+pnpm dlx vercel env pull .env.local
+#    (or copy .env.example to .env.local and paste the Neon connection string)
+# 3. Create the tables, then add the Client Researcher tool
+pnpm db:migrate
+pnpm db:seed</pre>
+
+<h3>Commands</h3>
+<table>
+  <tr><th>Command</th><th>What it does</th></tr>
+  <tr><td><code>pnpm db:generate</code></td><td>After editing <code>schema.ts</code>: writes a new migration into <code>drizzle/</code></td></tr>
+  <tr><td><code>pnpm db:migrate</code></td><td>Applies pending migrations to the database</td></tr>
+  <tr><td><code>pnpm db:push</code></td><td>Pushes the schema directly without a migration (quick experiments only)</td></tr>
+  <tr><td><code>pnpm db:studio</code></td><td>Opens Drizzle Studio to browse the data</td></tr>
+  <tr><td><code>pnpm db:seed</code></td><td>Inserts the starting data</td></tr>
+</table>
+
+<h2>12. Open decisions</h2>
+<div class="box">
+<ol>
+  <li><b>How people pay for the tools:</b> monthly subscription, credits (pay per search), or free trial then paid?</li>
+  <li><b>Login:</b> must people create an account to use the Client Researcher, or can they try one search without signing up?</li>
+  <li>(Optional) Regenerate the content-creation topic image without the "SANOX" brand.</li>
+</ol>
+</div>
+
+<h2>13. Next steps</h2>
+<ol>
+  <li>Answer the open decisions above.</li>
+  <li><s>Install the database layer and write the schema</s> — done (section 11).</li>
+  <li>Create the Neon database in Vercel, pull the keys locally, run <code>pnpm db:migrate</code> and <code>pnpm db:seed</code>.</li>
+  <li>Add users, login and payments (after the decisions), and connect the contact form to <code>contact_messages</code>.</li>
+  <li>Merge the <code>website-initial</code> branch into <code>main</code> so Vercel publishes the site.</li>
+  <li>Connect the domain (section 4) and replace the placeholders (section 9).</li>
+  <li>Build the Client Researcher Agent (AI provider suggested: Claude) as the first tool for sale.</li>
+  <li>Later: the dashboard for promo and content videos.</li>
+</ol>
+
+<h2>14. Technical notes</h2>
+<ul>
+  <li><b>TypeScript is pinned to version 6</b> because the linter (typescript-eslint) does not yet support TypeScript 7.</li>
+  <li>Tailwind 4: custom classes (<code>btn-primary</code>, <code>container-x</code>, …) are defined with <code>@utility</code> in <code>src/app/globals.css</code>, not <code>@layer components</code>.</li>
+  <li>Tailwind 4 <code>hover:</code> styles only apply on devices with a mouse. The hover panels are therefore desktop-only by design; touch devices see the details always open.</li>
+  <li>Node.js 24, pnpm 12.16.1, Next.js 16.5.</li>
+</ul>
+
+<h2>15. Git history</h2>
+<table>
+  <tr><th>Commit</th><th>Content</th></tr>
+  <tr><td><code>3e21829</code></td><td>Initial commit (README) — on <code>main</code></td></tr>
+  <tr><td><code>43d9120</code></td><td>The website and the first version of this backup — branch <code>website-initial</code></td></tr>
+  <tr><td><code>6eb6472</code></td><td>Database layer: Drizzle + Neon, schema, migration, seed — branch <code>website-initial</code></td></tr>
+</table>
+<p class="muted">This PDF is generated from <code>docs/project-backup.html</code>. To update it, edit that file and print it to PDF from a browser (or headless Chrome).</p>
+
+</body>
+</html>
