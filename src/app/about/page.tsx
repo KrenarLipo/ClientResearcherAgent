@@ -1,0 +1,102 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { PageHero } from "@/components/PageHero";
+import { Reviews } from "@/components/Reviews";
+import { ContactCta } from "@/components/ContactCta";
+
+export const metadata: Metadata = {
+  title: "About",
+  description: "Alice Blade combines content creation, AI agent development and marketing to bring businesses more customers.",
+};
+
+const values = [
+  {
+    title: "Results over vanity",
+    text: "Likes are nice. Customers pay the bills. Every piece of work is measured on what it brings to your business.",
+  },
+  {
+    title: "Clear and honest",
+    text: "Plain language, fixed proposals and regular reports. You always know what is happening and why.",
+  },
+  {
+    title: "Built to last",
+    text: "Content systems, AI agents and campaigns that keep working after the launch, and that your team can run.",
+  },
+];
+
+export default function AboutPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="About"
+        title={
+          <>
+            Hi, I&apos;m Alice. I help businesses <span className="italic text-copper-light">get found</span> and{" "}
+            <span className="italic text-copper-light">get chosen</span>.
+          </>
+        }
+      />
+
+      <section className="py-24 md:py-32">
+        <div className="container-x grid gap-16 md:grid-cols-[1fr_1.3fr]">
+          <div className="grid grid-cols-2 gap-4 self-start">
+            <div className="relative col-span-2 aspect-[4/5] overflow-hidden">
+              <Image
+                src="/images/alice-portrait.jpg"
+                alt="Portrait of Alice Blade"
+                fill
+                sizes="(min-width: 768px) 40vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="relative aspect-[3/4] overflow-hidden">
+              <Image src="/images/alice-profile.jpg" alt="Alice Blade in profile" fill sizes="20vw" className="object-cover" />
+            </div>
+            <div className="relative aspect-[3/4] overflow-hidden">
+              <Image
+                src="/images/alice-studio-full.jpg"
+                alt="Alice Blade in a grey suit"
+                fill
+                sizes="20vw"
+                className="object-cover object-top"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-6 text-lg leading-relaxed text-ink/80">
+            <p className="font-serif text-3xl leading-snug text-ink">
+              I work where creativity meets technology: making content people want to watch, and building AI that turns
+              that attention into real conversations with customers.
+            </p>
+            <p>
+              As a content creator, I know what makes someone stop scrolling. As an AI agent developer, I build tools that
+              take repetitive work off your plate, from researching potential clients to drafting the first message. As a
+              marketer, I connect the two into campaigns that are measured on one thing: new customers.
+            </p>
+            <p>
+              Most businesses juggle a content creator, a developer and an agency, and spend their time making them work
+              together. With me, it is one person, one plan and one system, so nothing gets lost in between.
+            </p>
+            <p>
+              My current project is the <strong>Client Researcher Agent</strong>, part of the Appamora business suite. It
+              finds potential customers by business type, studies their online presence, and prepares personalised outreach
+              ready to send.
+            </p>
+
+            <div className="grid gap-8 border-t border-line pt-10 sm:grid-cols-3">
+              {values.map((v) => (
+                <div key={v.title}>
+                  <h3 className="text-base font-semibold text-ink">{v.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink/65">{v.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <Reviews />
+      <ContactCta />
+    </>
+  );
+}
