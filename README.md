@@ -21,3 +21,24 @@ pnpm build      # production build check
 | Photos | `public/images/` |
 
 Items marked `sample: true` show a "Sample" badge on the site. Replace them with real projects and reviews before launch.
+
+## Database (Postgres on Neon + Drizzle ORM)
+
+Schema: `src/db/schema.ts` · migrations: `drizzle/` · connection: `src/db/index.ts` (`getDb()`).
+
+Tables: `tools`, `tool_runs`, `leads`, `outreach_drafts`, `videos`, `contact_messages`.
+Users, login and payments come later (pending: pricing model and whether an account is required).
+
+### First-time setup
+1. Vercel → project → **Storage → Create → Neon** (connects and sets `DATABASE_URL`).
+2. Locally: `pnpm dlx vercel link` then `pnpm dlx vercel env pull .env.local`
+   (or copy `.env.example` to `.env.local` and paste the Neon connection string).
+3. `pnpm db:migrate` — create the tables.
+4. `pnpm db:seed` — add the Client Researcher tool.
+
+### Day to day
+| Command | What it does |
+| --- | --- |
+| `pnpm db:generate` | After editing `schema.ts`: write a new migration |
+| `pnpm db:migrate` | Apply pending migrations |
+| `pnpm db:studio` | Browse the data in the browser |
