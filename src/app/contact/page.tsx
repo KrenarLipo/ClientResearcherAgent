@@ -50,6 +50,17 @@ export default function ContactPage() {
               </a>
             </div>
 
+            {site.bookingUrl && (
+              <a
+                href={site.bookingUrl}
+                className="group mt-4 block border border-line bg-paper p-6 transition-colors hover:border-ink sm:mt-6 sm:p-8"
+              >
+                <p className="eyebrow text-copper">Book online</p>
+                <p className="mt-4 font-serif text-2xl">Pick a time for your free call</p>
+                <p className="mt-6 text-sm text-ink/60 group-hover:text-ink">Open the calendar →</p>
+              </a>
+            )}
+
             <div className="mt-4 border border-line bg-paper p-6 sm:mt-6 sm:p-8">
               {site.socials.length > 0 && (
                 <>
@@ -69,6 +80,16 @@ export default function ContactPage() {
               <p className="mt-4 font-serif text-2xl">{site.serviceArea}</p>
               <p className="mt-3 text-sm text-ink/60">
                 In-person meetings in Tirana. Remote projects welcome across Albania and abroad.
+              </p>
+            </div>
+
+            <div className="mt-12 md:mt-16">
+              <h2 className="font-serif text-3xl">What happens on the free call</h2>
+              <p className="mt-6 leading-relaxed text-ink/80">
+                The discovery call takes about 30 minutes, by phone or video, or in person in Tirana. We talk about your
+                business, your customers and what you want to achieve in the next few months. I ask what you have tried so
+                far and share first ideas on where content, an AI agent or marketing could help most. There is no sales
+                pitch and no obligation: you leave with clear next steps either way.
               </p>
             </div>
 

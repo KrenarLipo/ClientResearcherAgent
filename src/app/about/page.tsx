@@ -11,6 +11,24 @@ import { breadcrumbs, webPage } from "@/lib/schema";
 
 export const metadata: Metadata = pageMetadata({ path: "/about", ...meta.about });
 
+// TODO(bio): replace the introduction below with Alice's real bio when it is ready
+// (background, how she started, notable work). Keep the Tirana paragraph.
+
+const audiences = [
+  {
+    title: "Local businesses in Tirana",
+    text: "Shops, clinics, restaurants, studios and agencies that want to be found online and turn followers into paying customers. We can meet in person and film on location.",
+  },
+  {
+    title: "Founders & personal brands",
+    text: "Experts and business owners whose knowledge should bring in clients, through consistent content and a clear online presence.",
+  },
+  {
+    title: "Small teams elsewhere",
+    text: "Companies in the rest of Albania and abroad that need content, an AI agent or a campaign, run remotely with regular calls.",
+  },
+];
+
 const values = [
   {
     title: "Results over vanity",
@@ -98,6 +116,27 @@ export default function AboutPage() {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-paper-deep py-16 md:py-28">
+        <div className="container-x">
+          <p className="eyebrow text-copper">Who I work with</p>
+          <h2 className="mt-4 max-w-2xl font-serif text-4xl leading-tight md:text-5xl">
+            Businesses that want more customers, not more busywork
+          </h2>
+          <p className="mt-6 max-w-2xl leading-relaxed text-ink/70">
+            My clients are usually small and medium-sized businesses without a full marketing team. They need someone who
+            can plan the content, build the tools and run the campaigns, and explain every step in plain language.
+          </p>
+          <div className="mt-10 grid gap-6 md:mt-14 md:grid-cols-3">
+            {audiences.map((a) => (
+              <div key={a.title} className="border border-line bg-paper p-6 sm:p-8">
+                <h3 className="font-serif text-2xl">{a.title}</h3>
+                <p className="mt-3 leading-relaxed text-ink/70">{a.text}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

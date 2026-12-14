@@ -3,6 +3,9 @@
 //
 // Only list real projects. A pillar with no projects shows a short
 // "case studies coming soon" note instead of the project grid.
+//
+// TODO(projects): add real case studies to each pillar: the client's problem,
+// what was done and the result (with real numbers, and the client's permission).
 
 export type Project = {
   title: string;
@@ -26,6 +29,12 @@ export type Pillar = {
   image: string;
   imageAlt: string;
   capabilities: string[];
+  /** Who this area is for (one short paragraph). */
+  audience: string;
+  /** Common problems and how they are solved. */
+  problems: { problem: string; approach: string }[];
+  /** How a project in this area runs. */
+  steps: { title: string; text: string }[];
   projects: Project[];
 };
 
@@ -50,6 +59,44 @@ export const pillars: Pillar[] = [
       "Copywriting for social & web",
       "Personal brand building",
     ],
+    audience:
+      "For businesses and personal brands in Tirana and beyond that post irregularly, get little reach, or simply have no time to plan and film content themselves.",
+    problems: [
+      {
+        problem: "You post, but nobody engages.",
+        approach:
+          "Content starts from your customers: what they search for, what they ask you and what makes them buy. Every video and post answers one of those questions, so it attracts people who can become clients, not just views.",
+      },
+      {
+        problem: "There is no time to plan and film.",
+        approach:
+          "You get a monthly content plan, batch filming sessions and ready-to-publish videos with captions. One session with you produces weeks of content.",
+      },
+      {
+        problem: "Your brand looks different on every platform.",
+        approach:
+          "A clear visual style, tone of voice and set of formats for Reels, TikTok, YouTube Shorts and LinkedIn, so people recognise you wherever they see you.",
+      },
+      {
+        problem: "You never know what to post next.",
+        approach:
+          "A library of proven formats and a list of topics drawn from your customers' real questions, refreshed every month, so you never start from a blank page.",
+      },
+    ],
+    steps: [
+      {
+        title: "Audit & plan",
+        text: "A review of your current channels and competitors, then a content plan with themes, formats and a publishing calendar.",
+      },
+      {
+        title: "Film & write",
+        text: "Batch filming in Tirana, or remote production from your own footage, plus scripts, hooks and captions for each platform.",
+      },
+      {
+        title: "Publish & measure",
+        text: "Content goes out on schedule. Each month we review reach, engagement and enquiries, and adjust the plan.",
+      },
+    ],
     projects: [],
   },
   {
@@ -71,6 +118,44 @@ export const pillars: Pillar[] = [
       "Workflow automation",
       "CRM & email integrations",
       "Custom GPT / Claude solutions",
+    ],
+    audience:
+      "For small teams that lose hours every week to repetitive work: finding leads, researching prospects, answering the same questions and copying data between tools.",
+    problems: [
+      {
+        problem: "Finding new clients takes hours every week.",
+        approach:
+          "A lead research agent finds businesses that match your ideal customer, studies their website and social media, and prepares a short brief and a first message for each one. The Client Researcher Agent below is built for exactly this.",
+      },
+      {
+        problem: "Customers ask the same questions all day.",
+        approach:
+          "A support assistant that knows your services, prices and policies answers common questions on your website or messaging apps, and passes complex cases to a person.",
+      },
+      {
+        problem: "Your data lives in too many places.",
+        approach:
+          "Automations that connect your forms, email, spreadsheets and CRM, so new leads and orders land in the right place without copy and paste.",
+      },
+      {
+        problem: "You want to use AI but don't know where to start.",
+        approach:
+          "We start small: one task with a clear before and after, so you can see the time saved before investing in more agents.",
+      },
+    ],
+    steps: [
+      {
+        title: "Map the process",
+        text: "We pick one task, write down every step a person does today, and agree what the agent should do and what stays with your team.",
+      },
+      {
+        title: "Build & test",
+        text: "I build the agent, connect it to your tools and test it on real examples until the results are reliable.",
+      },
+      {
+        title: "Launch & hand over",
+        text: "The agent goes live with monitoring, and your team gets documentation and training to work with it.",
+      },
     ],
     projects: [
       {
@@ -103,6 +188,44 @@ export const pillars: Pillar[] = [
       "Landing pages & funnels",
       "Email marketing",
       "Analytics & reporting",
+    ],
+    audience:
+      "For businesses with a product people like that now need a steady flow of leads and customers, and clear numbers on what each channel brings in. If you rely on word of mouth or the occasional boosted post, a structured plan makes the biggest difference.",
+    problems: [
+      {
+        problem: "Ads cost money, but you can't see the return.",
+        approach:
+          "Tracking is set up before any budget is spent, so every campaign reports leads, cost per lead and sales, not only clicks and likes.",
+      },
+      {
+        problem: "Visitors reach your website and leave.",
+        approach:
+          "Focused landing pages with one offer and one call to action, tested and improved until more visitors turn into enquiries.",
+      },
+      {
+        problem: "Leads go cold after the first contact.",
+        approach:
+          "Email and message follow-ups that keep the conversation going until the lead is ready to buy, without you having to remember who to call.",
+      },
+      {
+        problem: "You don't know which channel works best.",
+        approach:
+          "Small, measured tests across channels before any large spend. Within a few weeks you see which audience, message and platform bring customers at the best cost, and the budget follows the results.",
+      },
+    ],
+    steps: [
+      {
+        title: "Strategy",
+        text: "Positioning, target audience, offer and channel plan, with clear goals for the first three months.",
+      },
+      {
+        title: "Campaigns",
+        text: "Ads on Meta, TikTok or LinkedIn, landing pages and email sequences, launched as small tests first.",
+      },
+      {
+        title: "Report & scale",
+        text: "Monthly reports in plain language. What works gets more budget; what doesn't gets changed or stopped.",
+      },
     ],
     projects: [],
   },

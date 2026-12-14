@@ -14,6 +14,9 @@ export const site = {
   email: "aliceblade90@gmail.com",
   phone: "+355 68 608 5235",
   phoneHref: "tel:+355686085235",
+  // TODO(booking): add the online booking link (e.g. Calendly or Cal.com).
+  // When set, a "Pick a time" button appears on the Contact page.
+  bookingUrl: "",
   // Service area. Keep this wording identical everywhere (and on the Google Business Profile).
   city: "Tirana",
   country: "Albania",

@@ -70,6 +70,42 @@ export default async function WorkPage({ params }: Props) {
         </div>
       </section>
 
+      {/* Who it's for + problems solved */}
+      <section className="py-16 md:py-28">
+        <div className="container-x grid gap-10 md:grid-cols-[1fr_2fr] md:gap-16">
+          <div>
+            <p className="eyebrow text-copper">Who it&apos;s for</p>
+            <h2 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">Problems this solves</h2>
+            <p className="mt-6 leading-relaxed text-ink/70">{pillar.audience}</p>
+          </div>
+          <div className="divide-y divide-line border-y border-line">
+            {pillar.problems.map((item) => (
+              <div key={item.problem} className="py-6 sm:py-8">
+                <h3 className="font-serif text-2xl leading-snug sm:text-[1.75rem]">{item.problem}</h3>
+                <p className="mt-3 leading-relaxed text-ink/75">{item.approach}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="bg-ink py-16 text-paper md:py-24">
+        <div className="container-x">
+          <p className="eyebrow text-copper-light">How it works</p>
+          <h2 className="mt-4 font-serif text-4xl md:text-5xl">From first call to results</h2>
+          <ol className="mt-10 grid gap-8 md:mt-14 md:grid-cols-3 md:gap-10">
+            {pillar.steps.map((step, i) => (
+              <li key={step.title} className="border-t border-paper/20 pt-6">
+                <span className="font-serif text-4xl text-copper-light">0{i + 1}</span>
+                <h3 className="mt-4 text-lg font-semibold">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-paper/65">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       {/* Projects */}
       <section className="py-16 md:py-28">
         <div className="container-x">
