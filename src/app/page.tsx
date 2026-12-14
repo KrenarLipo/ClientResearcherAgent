@@ -10,26 +10,17 @@ import { Reviews } from "@/components/Reviews";
 import { ContactCta } from "@/components/ContactCta";
 import { HeroSlider } from "@/components/HeroSlider";
 import { PillarPanels } from "@/components/PillarPanels";
+import { FaqSection } from "@/components/FaqSection";
+import { JsonLd } from "@/components/JsonLd";
+import { homeFaqs } from "@/content/faq";
+import { faqPage } from "@/lib/schema";
 
 export const metadata: Metadata = pageMetadata({ path: "/", ...meta.home });
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: site.name,
-  url: site.url,
-  email: site.email,
-  telephone: site.phone,
-  description: site.description,
-  image: `${site.url}/images/alice-portrait.jpg`,
-  areaServed: "Worldwide",
-  knowsAbout: ["Content creation", "AI agent development", "Digital marketing"],
-};
 
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={faqPage(homeFaqs)} />
 
       {/* ───────── Hero ───────── */}
       <section className="relative overflow-hidden bg-ink text-paper">
@@ -185,6 +176,7 @@ export default function Home() {
       </section>
 
       <Reviews />
+      <FaqSection faqs={homeFaqs} title="Questions, answered" />
       <ContactCta />
     </>
   );

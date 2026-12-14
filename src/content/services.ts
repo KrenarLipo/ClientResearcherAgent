@@ -2,6 +2,8 @@
 
 export type Service = {
   title: string;
+  /** schema.org serviceType, used in structured data. */
+  serviceType: string;
   pillar: string; // pillar slug
   image: string;
   summary: string;
@@ -12,6 +14,7 @@ export type Service = {
 export const services: Service[] = [
   {
     title: "Content Package",
+    serviceType: "Content creation",
     pillar: "content-creation",
     image: "/images/topics/content-creation.jpg",
     summary: "A steady flow of on-brand content for your social channels, planned and produced for you.",
@@ -20,6 +23,7 @@ export const services: Service[] = [
   },
   {
     title: "Custom AI Agent",
+    serviceType: "AI agent development",
     pillar: "ai-agents",
     image: "/images/topics/ai-agents.jpg",
     summary: "An AI agent built around one task in your business, from first idea to running in production.",
@@ -28,6 +32,7 @@ export const services: Service[] = [
   },
   {
     title: "Growth Marketing",
+    serviceType: "Growth marketing",
     pillar: "marketing",
     image: "/images/topics/marketing.jpg",
     summary: "Strategy and campaigns that bring in leads and customers, with clear monthly reporting.",

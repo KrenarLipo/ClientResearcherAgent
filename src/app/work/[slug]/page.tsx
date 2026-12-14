@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { getPillar, pillars } from "@/content/pillars";
 import { ContactCta } from "@/components/ContactCta";
 import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbs, projectWorks } from "@/lib/schema";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -28,6 +30,7 @@ export default async function WorkPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd data={[...projectWorks(pillar), breadcrumbs([{ name: pillar.title, path: `/work/${pillar.slug}` }])]} />
       {/* Hero */}
       <section className="bg-ink text-paper">
         <div className="container-x grid items-end gap-10 pb-14 pt-28 md:grid-cols-[1.4fr_1fr] md:gap-12 md:pb-20 md:pt-44">

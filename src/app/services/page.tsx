@@ -7,35 +7,17 @@ import { PageHero } from "@/components/PageHero";
 import { Reviews } from "@/components/Reviews";
 import { ContactCta } from "@/components/ContactCta";
 import { process, services } from "@/content/services";
+import { servicesFaqs } from "@/content/faq";
+import { FaqSection } from "@/components/FaqSection";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbs, faqPage, serviceList } from "@/lib/schema";
 
 export const metadata: Metadata = pageMetadata({ path: "/services", ...meta.services });
-
-const faqs = [
-  {
-    q: "Do I need all three services?",
-    a: "No. Many clients start with one, for example content or a single AI agent, and add more once they see results.",
-  },
-  {
-    q: "How much does it cost?",
-    a: "It depends on the scope. After a free discovery call you get a fixed proposal with a clear price before any work begins.",
-  },
-  {
-    q: "How long until I see results?",
-    a: "Content and AI agents usually go live within a few weeks. Marketing campaigns need a few weeks of testing to find what works best for your audience.",
-  },
-  {
-    q: "Do you only work with businesses in Tirana?",
-    a: "No. I am based in Tirana, Albania and meet local clients in person. Businesses elsewhere in Albania and abroad work with me remotely, with calls scheduled around their time zone.",
-  },
-  {
-    q: "Will I own the content and the AI agent?",
-    a: "Yes. Everything created for you is yours, and I hand over the documentation so your team can run it.",
-  },
-];
 
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd data={[...serviceList(services), faqPage(servicesFaqs), breadcrumbs([{ name: "Services", path: "/services" }])]} />
       <PageHero eyebrow="Services" title="Content, AI agents and marketing, built to work together.">
         Pick one service or combine them. Every engagement starts with a free call and a fixed proposal.
       </PageHero>
@@ -95,27 +77,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="py-16 md:py-32">
-        <div className="container-x grid gap-8 md:grid-cols-[1fr_2fr] md:gap-12">
-          <div>
-            <p className="eyebrow text-copper">FAQ</p>
-            <h2 className="mt-4 font-serif text-4xl md:text-5xl">Common questions</h2>
-          </div>
-          <div className="divide-y divide-line border-y border-line">
-            {faqs.map((f) => (
-              <details key={f.q} className="group py-5 sm:py-6">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-semibold sm:text-lg">
-                  {f.q}
-                  <span className="text-2xl text-copper transition-transform group-open:rotate-45" aria-hidden="true">
-                    +
-                  </span>
-                </summary>
-                <p className="mt-4 max-w-2xl leading-relaxed text-ink/70">{f.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <FaqSection faqs={servicesFaqs} />
 
       <Reviews />
       <ContactCta />

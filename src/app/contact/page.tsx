@@ -4,6 +4,8 @@ import { meta } from "@/content/meta";
 import { LogoMark } from "@/components/Logo";
 import { PageHero } from "@/components/PageHero";
 import { site } from "@/content/site";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbs, webPage } from "@/lib/schema";
 
 const prep = [
   "What your business does and who your customers are",
@@ -23,6 +25,7 @@ const steps = [
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={[webPage("ContactPage", "/contact", meta.contact.title), breadcrumbs([{ name: "Contact", path: "/contact" }])]} />
       <PageHero eyebrow="Contact" title="Let's talk about your next customers.">
         The first call is free and there is no obligation. Based in Tirana, Albania, and available for remote projects.
         Tell me where you are now and where you want to be.

@@ -6,6 +6,8 @@ import { PageHero } from "@/components/PageHero";
 import { Reviews } from "@/components/Reviews";
 import { ContactCta } from "@/components/ContactCta";
 import { site } from "@/content/site";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbs, webPage } from "@/lib/schema";
 
 export const metadata: Metadata = pageMetadata({ path: "/about", ...meta.about });
 
@@ -27,6 +29,7 @@ const values = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={[webPage("AboutPage", "/about", meta.about.title), breadcrumbs([{ name: "About", path: "/about" }])]} />
       <PageHero
         eyebrow="About"
         title={
