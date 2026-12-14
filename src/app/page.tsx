@@ -103,7 +103,7 @@ export default function Home() {
           <div className="relative aspect-[4/5] w-full overflow-hidden md:mx-auto md:aspect-[3/5] md:max-w-sm">
             <Image
               src="/images/alice-studio-full.jpg"
-              alt="Alice Blade in a grey suit"
+              alt="Alice Blade, content creator and AI agent developer based in Tirana, wearing a grey suit"
               fill
               sizes="(min-width: 768px) 384px, 100vw"
               className="object-cover object-top"
@@ -145,7 +145,7 @@ export default function Home() {
                 <div className="relative aspect-[16/10] overflow-hidden bg-ink">
                   <Image
                     src={s.image}
-                    alt=""
+                    alt={s.imageAlt}
                     fill
                     sizes="(min-width: 768px) 33vw, 100vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"

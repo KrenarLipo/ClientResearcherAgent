@@ -46,19 +46,19 @@ export default function AboutPage() {
             <div className="relative col-span-2 aspect-[4/5] overflow-hidden">
               <Image
                 src="/images/alice-portrait.jpg"
-                alt="Portrait of Alice Blade"
+                alt="Portrait of Alice Blade, content creator, AI agent developer and marketing strategist"
                 fill
                 sizes="(min-width: 768px) 40vw, 100vw"
                 className="object-cover"
               />
             </div>
             <div className="relative aspect-[3/4] overflow-hidden">
-              <Image src="/images/alice-profile.jpg" alt="Alice Blade in profile" fill sizes="20vw" className="object-cover" />
+              <Image src="/images/alice-profile.jpg" alt="Alice Blade in profile, wearing a grey blazer" fill sizes="20vw" className="object-cover" />
             </div>
             <div className="relative aspect-[3/4] overflow-hidden">
               <Image
                 src="/images/alice-studio-full.jpg"
-                alt="Alice Blade in a grey suit"
+                alt="Alice Blade standing in a grey suit in her studio"
                 fill
                 sizes="20vw"
                 className="object-cover object-top"

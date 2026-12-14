@@ -5,9 +5,9 @@ import { useEffect, useState } from "react";
 
 const slides = [
   { src: "/images/alice-portrait.jpg", alt: "Alice Blade, content creator and AI agent developer", position: "object-center" },
-  { src: "/images/alice-studio-close.jpg", alt: "Alice Blade in a grey blazer", position: "object-top" },
-  { src: "/images/alice-profile.jpg", alt: "Alice Blade in profile", position: "object-center" },
-  { src: "/images/alice-office-full.jpg", alt: "Alice Blade in her office", position: "object-top" },
+  { src: "/images/alice-studio-close.jpg", alt: "Alice Blade in a grey blazer in her studio", position: "object-top" },
+  { src: "/images/alice-profile.jpg", alt: "Alice Blade in profile, wearing a grey blazer", position: "object-center" },
+  { src: "/images/alice-office-full.jpg", alt: "Alice Blade standing in her office", position: "object-top" },
 ];
 
 const INTERVAL_MS = 5000;

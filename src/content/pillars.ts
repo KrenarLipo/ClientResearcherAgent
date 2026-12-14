@@ -42,7 +42,7 @@ export const pillars: Pillar[] = [
     description:
       "I plan, shoot, write and publish content that fits each platform: Reels, TikTok, YouTube Shorts, LinkedIn and websites. Every piece has one job: move a viewer one step closer to becoming a customer.",
     image: "/images/topics/content-creation.jpg",
-    imageAlt: "Camera on a tripod, ring light and smartphone on a gimbal in a dark studio",
+    imageAlt: "Content creation studio with a camera on a tripod, a ring light and a smartphone on a gimbal for filming Reels and TikToks",
     capabilities: [
       "Short-form video (Reels, TikTok, Shorts)",
       "Brand photography direction",
@@ -64,7 +64,7 @@ export const pillars: Pillar[] = [
     description:
       "I design and build AI agents around real business tasks: finding leads, researching prospects, drafting outreach, answering customer questions and keeping a CRM up to date. They run in the background and hand the results to you.",
     image: "/images/topics/ai-agents.jpg",
-    imageAlt: "Laptop showing a glowing network of connected nodes",
+    imageAlt: "Laptop showing a glowing network of connected nodes, representing AI agents that research leads and automate work",
     capabilities: [
       "Lead research & outreach agents",
       "Customer support assistants",
@@ -96,7 +96,7 @@ export const pillars: Pillar[] = [
     description:
       "I build the full path from first impression to paying customer: positioning, paid and organic campaigns, landing pages, email sequences and reporting. You always know what is working and what it costs.",
     image: "/images/topics/marketing.jpg",
-    imageAlt: "Tablet with a rising growth chart, campaign moodboard and a sketched sales funnel",
+    imageAlt: "Marketing desk with a tablet showing a rising growth chart, a campaign moodboard and a sketched sales funnel",
     capabilities: [
       "Marketing strategy & positioning",
       "Paid social campaigns (Meta, TikTok, LinkedIn)",

@@ -30,7 +30,7 @@ export default function ServicesPage() {
               className="grid overflow-hidden border border-line bg-paper lg:grid-cols-[minmax(0,22rem)_1fr]"
             >
               <div className="relative aspect-[16/10] bg-ink lg:aspect-auto">
-                <Image src={s.image} alt="" fill sizes="(min-width: 1024px) 352px, 100vw" className="object-cover" />
+                <Image src={s.image} alt={s.imageAlt} fill sizes="(min-width: 1024px) 352px, 100vw" className="object-cover" />
                 <span className="absolute left-0 top-0 bg-ink px-4 py-2 font-serif text-3xl text-copper-light">
                   0{i + 1}
                 </span>
