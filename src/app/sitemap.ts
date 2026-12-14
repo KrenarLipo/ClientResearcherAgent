@@ -1,8 +1,17 @@
 import type { MetadataRoute } from "next";
-import { pillars } from "@/content/pillars";
+import { pillarSlugs } from "@/content";
 import { site } from "@/content/site";
+import { localePath, locales } from "@/i18n";
+import { absoluteUrl, languageAlternates } from "@/lib/seo";
 
+/** Every page in every language, each with its hreflang alternates. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["", "/about", "/services", "/contact", ...pillars.map((p) => `/work/${p.slug}`)];
-  return pages.map((path) => ({ url: `${site.url}${path}`, lastModified: new Date() }));
+  const paths = ["/", "/about", "/services", "/contact", ...pillarSlugs.map((slug) => `/work/${slug}`)];
+  return locales.flatMap((locale) =>
+    paths.map((path) => ({
+      url: absoluteUrl(localePath(locale, path)),
+      lastModified: site.updated,
+      alternates: { languages: languageAlternates(path) },
+    })),
+  );
 }

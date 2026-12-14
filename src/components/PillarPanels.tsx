@@ -1,19 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
-import { pillars } from "@/content/pillars";
+import { getContent } from "@/content";
+import { localePath, type Locale } from "@/i18n";
 
 /**
  * Full-width row of the three areas of work.
  * Desktop: hovering (or keyboard-focusing) a panel widens it and reveals the details.
  * Mobile/touch: panels stack and the details are always visible.
  */
-export function PillarPanels() {
+export function PillarPanels({ locale }: { locale: Locale }) {
+  const { pillars, t } = getContent(locale);
   return (
     <div className="flex flex-col lg:h-[82vh] lg:max-h-[860px] lg:min-h-[620px] lg:flex-row">
       {pillars.map((p) => (
         <Link
           key={p.slug}
-          href={`/work/${p.slug}`}
+          href={localePath(locale, `/work/${p.slug}`)}
           className="group relative flex min-h-[520px] flex-1 overflow-hidden border-paper/10 outline-none transition-[flex-grow] duration-700 ease-out first:border-l-0 lg:min-h-0 lg:border-l lg:hover:grow-[1.7] lg:focus-visible:grow-[1.7]"
         >
           <Image
@@ -53,7 +55,7 @@ export function PillarPanels() {
             </div>
 
             <span className="link-arrow mt-7 text-copper-light">
-              View projects <span aria-hidden="true">→</span>
+              {t.common.viewProjects} <span aria-hidden="true">→</span>
             </span>
           </div>
         </Link>

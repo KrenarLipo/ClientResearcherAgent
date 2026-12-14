@@ -1,9 +1,11 @@
 // The three areas of work. Each one gets a section on the home page
 // and its own project page at /work/<slug>.
 //
-// Projects marked `sample: true` are example entries that show the layout.
-// They display a "Sample" badge on the site. Replace them with real work
-// (or delete them) before launch.
+// Only list real projects. A pillar with no projects shows a short
+// "case studies coming soon" note instead of the project grid.
+//
+// TODO(projects): add real case studies to each pillar: the client's problem,
+// what was done and the result (with real numbers, and the client's permission).
 
 export type Project = {
   title: string;
@@ -11,34 +13,49 @@ export type Project = {
   summary: string;
   outcome: string;
   tags: string[];
-  status?: "Live" | "In development";
-  sample?: boolean;
+  /** Shown as a badge, e.g. "In development". */
+  status?: string;
 };
 
 export type Pillar = {
   slug: string;
   number: string;
   title: string;
+  /** Search-engine title (50–60 characters) and description (140–160). */
+  seoTitle: string;
+  seoDescription: string;
   kicker: string;
+  /** Heading of the contact banner at the bottom of the page. */
+  ctaTitle: string;
   intro: string;
   description: string;
   image: string;
   imageAlt: string;
   capabilities: string[];
+  /** Who this area is for (one short paragraph). */
+  audience: string;
+  /** Common problems and how they are solved. */
+  problems: { problem: string; approach: string }[];
+  /** How a project in this area runs. */
+  steps: { title: string; text: string }[];
   projects: Project[];
 };
 
-export const pillars: Pillar[] = [
+export const pillarsEn: Pillar[] = [
   {
     slug: "content-creation",
     number: "01",
     title: "Content Creation",
+    seoTitle: "Content Creation – Reels, TikTok & Shorts | Alice Blade",
+    seoDescription:
+      "Short-form video, brand photography and social copy by Alice Blade, a content creator in Tirana, Albania. See how she works and book a free content call.",
     kicker: "Be seen by the right people",
+    ctaTitle: "Need help with content creation?",
     intro: "Short-form video, photography and copy that make a brand recognisable and give people a reason to follow.",
     description:
       "I plan, shoot, write and publish content that fits each platform: Reels, TikTok, YouTube Shorts, LinkedIn and websites. Every piece has one job: move a viewer one step closer to becoming a customer.",
     image: "/images/topics/content-creation.jpg",
-    imageAlt: "Camera on a tripod, ring light and smartphone on a gimbal in a dark studio",
+    imageAlt: "Content creation studio with a camera on a tripod, a ring light and a smartphone on a gimbal for filming Reels and TikToks",
     capabilities: [
       "Short-form video (Reels, TikTok, Shorts)",
       "Brand photography direction",
@@ -46,49 +63,104 @@ export const pillars: Pillar[] = [
       "Copywriting for social & web",
       "Personal brand building",
     ],
-    projects: [
+    audience:
+      "For businesses and personal brands in Tirana and beyond that post irregularly, get little reach, or simply have no time to plan and film content themselves.",
+    problems: [
       {
-        title: "30-day short-form launch",
-        client: "Local fitness studio",
-        summary: "A month of daily Reels and TikToks introducing the coaches, the space and member stories.",
-        outcome: "Replace with the real result, e.g. follower growth or trial sign-ups.",
-        tags: ["Reels", "TikTok", "Strategy"],
-        sample: true,
+        problem: "You post, but nobody engages.",
+        approach:
+          "Content starts from your customers: what they search for, what they ask you and what makes them buy. Every video and post answers one of those questions, so it attracts people who can become clients, not just views.",
       },
       {
-        title: "Founder personal brand",
-        client: "B2B software founder",
-        summary: "Weekly LinkedIn posts and carousels turning the founder's expertise into inbound leads.",
-        outcome: "Replace with the real result.",
-        tags: ["LinkedIn", "Copywriting"],
-        sample: true,
+        problem: "There is no time to plan and film.",
+        approach:
+          "You get a monthly content plan, batch filming sessions and ready-to-publish videos with captions. One session with you produces weeks of content.",
       },
       {
-        title: "Product photography & launch content",
-        client: "Skincare brand",
-        summary: "Art direction for a product shoot plus launch-week content across Instagram and the website.",
-        outcome: "Replace with the real result.",
-        tags: ["Photography", "Launch"],
-        sample: true,
+        problem: "Your brand looks different on every platform.",
+        approach:
+          "A clear visual style, tone of voice and set of formats for Reels, TikTok, YouTube Shorts and LinkedIn, so people recognise you wherever they see you.",
+      },
+      {
+        problem: "You never know what to post next.",
+        approach:
+          "A library of proven formats and a list of topics drawn from your customers' real questions, refreshed every month, so you never start from a blank page.",
       },
     ],
+    steps: [
+      {
+        title: "Audit & plan",
+        text: "A review of your current channels and competitors, then a content plan with themes, formats and a publishing calendar.",
+      },
+      {
+        title: "Film & write",
+        text: "Batch filming in Tirana, or remote production from your own footage, plus scripts, hooks and captions for each platform.",
+      },
+      {
+        title: "Publish & measure",
+        text: "Content goes out on schedule. Each month we review reach, engagement and enquiries, and adjust the plan.",
+      },
+    ],
+    projects: [],
   },
   {
     slug: "ai-agents",
     number: "02",
     title: "AI Agent Development",
+    seoTitle: "AI Agent Development for Small Businesses | Alice Blade",
+    seoDescription:
+      "Custom AI agents for lead research, outreach and customer support, built by Alice Blade in Tirana, Albania. See the Client Researcher Agent. Book a call.",
     kicker: "Let AI do the repetitive work",
+    ctaTitle: "Want an AI agent for your business?",
     intro: "Custom AI agents that research, write, answer and follow up, so a small team can do the work of a large one.",
     description:
       "I design and build AI agents around real business tasks: finding leads, researching prospects, drafting outreach, answering customer questions and keeping a CRM up to date. They run in the background and hand the results to you.",
     image: "/images/topics/ai-agents.jpg",
-    imageAlt: "Laptop showing a glowing network of connected nodes",
+    imageAlt: "Laptop showing a glowing network of connected nodes, representing AI agents that research leads and automate work",
     capabilities: [
       "Lead research & outreach agents",
       "Customer support assistants",
       "Workflow automation",
       "CRM & email integrations",
       "Custom GPT / Claude solutions",
+    ],
+    audience:
+      "For small teams that lose hours every week to repetitive work: finding leads, researching prospects, answering the same questions and copying data between tools.",
+    problems: [
+      {
+        problem: "Finding new clients takes hours every week.",
+        approach:
+          "A lead research agent finds businesses that match your ideal customer, studies their website and social media, and prepares a short brief and a first message for each one. The Client Researcher Agent below is built for exactly this.",
+      },
+      {
+        problem: "Customers ask the same questions all day.",
+        approach:
+          "A support assistant that knows your services, prices and policies answers common questions on your website or messaging apps, and passes complex cases to a person.",
+      },
+      {
+        problem: "Your data lives in too many places.",
+        approach:
+          "Automations that connect your forms, email, spreadsheets and CRM, so new leads and orders land in the right place without copy and paste.",
+      },
+      {
+        problem: "You want to use AI but don't know where to start.",
+        approach:
+          "We start small: one task with a clear before and after, so you can see the time saved before investing in more agents.",
+      },
+    ],
+    steps: [
+      {
+        title: "Map the process",
+        text: "We pick one task, write down every step a person does today, and agree what the agent should do and what stays with your team.",
+      },
+      {
+        title: "Build & test",
+        text: "I build the agent, connect it to your tools and test it on real examples until the results are reliable.",
+      },
+      {
+        title: "Launch & hand over",
+        text: "The agent goes live with monitoring, and your team gets documentation and training to work with it.",
+      },
     ],
     projects: [
       {
@@ -100,34 +172,22 @@ export const pillars: Pillar[] = [
         tags: ["AI agent", "Lead generation", "Outreach"],
         status: "In development",
       },
-      {
-        title: "24/7 website assistant",
-        client: "Dental clinic",
-        summary: "A chat assistant that answers common questions and books appointments outside opening hours.",
-        outcome: "Replace with the real result.",
-        tags: ["Chatbot", "Bookings"],
-        sample: true,
-      },
-      {
-        title: "Content repurposing pipeline",
-        client: "Podcast network",
-        summary: "An automation that turns each episode into clips, show notes, a newsletter and social posts.",
-        outcome: "Replace with the real result.",
-        tags: ["Automation", "Content"],
-        sample: true,
-      },
     ],
   },
   {
     slug: "marketing",
     number: "03",
     title: "Marketing",
+    seoTitle: "Growth Marketing – Campaigns & Sales Funnels | Alice Blade",
+    seoDescription:
+      "Growth marketing by Alice Blade in Tirana, Albania: strategy, paid social campaigns, landing pages and email that turn attention into customers. Book a call.",
     kicker: "Turn attention into customers",
+    ctaTitle: "Need help with marketing?",
     intro: "Strategy, campaigns and funnels that connect your content to sales, measured on results instead of likes.",
     description:
       "I build the full path from first impression to paying customer: positioning, paid and organic campaigns, landing pages, email sequences and reporting. You always know what is working and what it costs.",
     image: "/images/topics/marketing.jpg",
-    imageAlt: "Tablet with a rising growth chart, campaign moodboard and a sketched sales funnel",
+    imageAlt: "Marketing desk with a tablet showing a rising growth chart, a campaign moodboard and a sketched sales funnel",
     capabilities: [
       "Marketing strategy & positioning",
       "Paid social campaigns (Meta, TikTok, LinkedIn)",
@@ -135,35 +195,45 @@ export const pillars: Pillar[] = [
       "Email marketing",
       "Analytics & reporting",
     ],
-    projects: [
+    audience:
+      "For businesses with a product people like that now need a steady flow of leads and customers, and clear numbers on what each channel brings in. If you rely on word of mouth or the occasional boosted post, a structured plan makes the biggest difference.",
+    problems: [
       {
-        title: "Lead generation funnel",
-        client: "Real estate agency",
-        summary: "Meta ads, a landing page and an email follow-up sequence for property valuation leads.",
-        outcome: "Replace with the real result, e.g. cost per lead.",
-        tags: ["Meta Ads", "Funnel", "Email"],
-        sample: true,
+        problem: "Ads cost money, but you can't see the return.",
+        approach:
+          "Tracking is set up before any budget is spent, so every campaign reports leads, cost per lead and sales, not only clicks and likes.",
       },
       {
-        title: "Brand repositioning",
-        client: "Family restaurant group",
-        summary: "New messaging, menu photography and a local campaign to reach a younger audience.",
-        outcome: "Replace with the real result.",
-        tags: ["Positioning", "Local"],
-        sample: true,
+        problem: "Visitors reach your website and leave.",
+        approach:
+          "Focused landing pages with one offer and one call to action, tested and improved until more visitors turn into enquiries.",
       },
       {
-        title: "E-commerce growth sprint",
-        client: "Fashion boutique",
-        summary: "Ninety days of creative testing, retargeting and email flows to grow online sales.",
-        outcome: "Replace with the real result.",
-        tags: ["E-commerce", "Ads", "Email"],
-        sample: true,
+        problem: "Leads go cold after the first contact.",
+        approach:
+          "Email and message follow-ups that keep the conversation going until the lead is ready to buy, without you having to remember who to call.",
+      },
+      {
+        problem: "You don't know which channel works best.",
+        approach:
+          "Small, measured tests across channels before any large spend. Within a few weeks you see which audience, message and platform bring customers at the best cost, and the budget follows the results.",
       },
     ],
+    steps: [
+      {
+        title: "Strategy",
+        text: "Positioning, target audience, offer and channel plan, with clear goals for the first three months.",
+      },
+      {
+        title: "Campaigns",
+        text: "Ads on Meta, TikTok or LinkedIn, landing pages and email sequences, launched as small tests first.",
+      },
+      {
+        title: "Report & scale",
+        text: "Monthly reports in plain language. What works gets more budget; what doesn't gets changed or stopped.",
+      },
+    ],
+    projects: [],
   },
 ];
 
-export function getPillar(slug: string) {
-  return pillars.find((p) => p.slug === slug);
-}
