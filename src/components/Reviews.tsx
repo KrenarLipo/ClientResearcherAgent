@@ -13,6 +13,8 @@ function Stars({ rating }: { rating: number }) {
 }
 
 export function Reviews() {
+  if (reviews.length === 0) return null;
+
   return (
     <section className="bg-paper-deep py-16 md:py-32">
       <div className="container-x">
@@ -24,11 +26,6 @@ export function Reviews() {
         <div className="mt-10 grid gap-6 md:grid-cols-3 md:mt-14">
           {reviews.map((r, i) => (
             <figure key={i} className="relative flex flex-col border border-line bg-paper p-6 sm:p-8">
-              {r.sample && (
-                <span className="absolute right-4 top-4 bg-ink px-2 py-1 text-[0.6rem] font-semibold uppercase tracking-widest text-paper">
-                  Sample review
-                </span>
-              )}
               <Stars rating={r.rating} />
               <span className="mt-6 font-serif text-6xl leading-none text-copper/30" aria-hidden="true">
                 “

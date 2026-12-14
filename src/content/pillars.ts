@@ -1,9 +1,8 @@
 // The three areas of work. Each one gets a section on the home page
 // and its own project page at /work/<slug>.
 //
-// Projects marked `sample: true` are example entries that show the layout.
-// They display a "Sample" badge on the site. Replace them with real work
-// (or delete them) before launch.
+// Only list real projects. A pillar with no projects shows a short
+// "case studies coming soon" note instead of the project grid.
 
 export type Project = {
   title: string;
@@ -12,7 +11,6 @@ export type Project = {
   outcome: string;
   tags: string[];
   status?: "Live" | "In development";
-  sample?: boolean;
 };
 
 export type Pillar = {
@@ -46,32 +44,7 @@ export const pillars: Pillar[] = [
       "Copywriting for social & web",
       "Personal brand building",
     ],
-    projects: [
-      {
-        title: "30-day short-form launch",
-        client: "Local fitness studio",
-        summary: "A month of daily Reels and TikToks introducing the coaches, the space and member stories.",
-        outcome: "Replace with the real result, e.g. follower growth or trial sign-ups.",
-        tags: ["Reels", "TikTok", "Strategy"],
-        sample: true,
-      },
-      {
-        title: "Founder personal brand",
-        client: "B2B software founder",
-        summary: "Weekly LinkedIn posts and carousels turning the founder's expertise into inbound leads.",
-        outcome: "Replace with the real result.",
-        tags: ["LinkedIn", "Copywriting"],
-        sample: true,
-      },
-      {
-        title: "Product photography & launch content",
-        client: "Skincare brand",
-        summary: "Art direction for a product shoot plus launch-week content across Instagram and the website.",
-        outcome: "Replace with the real result.",
-        tags: ["Photography", "Launch"],
-        sample: true,
-      },
-    ],
+    projects: [],
   },
   {
     slug: "ai-agents",
@@ -100,22 +73,6 @@ export const pillars: Pillar[] = [
         tags: ["AI agent", "Lead generation", "Outreach"],
         status: "In development",
       },
-      {
-        title: "24/7 website assistant",
-        client: "Dental clinic",
-        summary: "A chat assistant that answers common questions and books appointments outside opening hours.",
-        outcome: "Replace with the real result.",
-        tags: ["Chatbot", "Bookings"],
-        sample: true,
-      },
-      {
-        title: "Content repurposing pipeline",
-        client: "Podcast network",
-        summary: "An automation that turns each episode into clips, show notes, a newsletter and social posts.",
-        outcome: "Replace with the real result.",
-        tags: ["Automation", "Content"],
-        sample: true,
-      },
     ],
   },
   {
@@ -135,32 +92,7 @@ export const pillars: Pillar[] = [
       "Email marketing",
       "Analytics & reporting",
     ],
-    projects: [
-      {
-        title: "Lead generation funnel",
-        client: "Real estate agency",
-        summary: "Meta ads, a landing page and an email follow-up sequence for property valuation leads.",
-        outcome: "Replace with the real result, e.g. cost per lead.",
-        tags: ["Meta Ads", "Funnel", "Email"],
-        sample: true,
-      },
-      {
-        title: "Brand repositioning",
-        client: "Family restaurant group",
-        summary: "New messaging, menu photography and a local campaign to reach a younger audience.",
-        outcome: "Replace with the real result.",
-        tags: ["Positioning", "Local"],
-        sample: true,
-      },
-      {
-        title: "E-commerce growth sprint",
-        client: "Fashion boutique",
-        summary: "Ninety days of creative testing, retargeting and email flows to grow online sales.",
-        outcome: "Replace with the real result.",
-        tags: ["E-commerce", "Ads", "Email"],
-        sample: true,
-      },
-    ],
+    projects: [],
   },
 ];
 

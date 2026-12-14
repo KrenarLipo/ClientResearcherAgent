@@ -72,6 +72,16 @@ export default async function WorkPage({ params }: Props) {
           <p className="eyebrow text-copper">Selected projects</p>
           <h2 className="mt-4 font-serif text-4xl md:text-5xl">Recent work</h2>
 
+          {pillar.projects.length === 0 && (
+            <div className="mt-10 max-w-2xl border-l-2 border-copper bg-paper-deep px-6 py-5 md:mt-14">
+              <p className="font-semibold">Case studies are being prepared.</p>
+              <p className="mt-2 leading-relaxed text-ink/70">
+                Detailed write-ups of recent {pillar.title.toLowerCase()} work will be published here soon. Ask for examples
+                on a free call.
+              </p>
+            </div>
+          )}
+
           <div className="mt-10 grid gap-6 lg:grid-cols-3 md:mt-14">
             {pillar.projects.map((project) => (
               <article key={project.title} className="relative flex flex-col border border-line bg-paper p-6 sm:p-8">
@@ -81,11 +91,6 @@ export default async function WorkPage({ params }: Props) {
                     <span className="flex shrink-0 items-center gap-2 text-xs font-semibold text-copper">
                       <span className="h-2 w-2 animate-pulse rounded-full bg-copper" aria-hidden="true" />
                       {project.status}
-                    </span>
-                  )}
-                  {project.sample && (
-                    <span className="shrink-0 bg-ink px-2 py-1 text-[0.6rem] font-semibold uppercase tracking-widest text-paper">
-                      Sample
                     </span>
                   )}
                 </div>

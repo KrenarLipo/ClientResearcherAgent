@@ -44,15 +44,17 @@ export function Footer() {
             </li>
             <li className="text-paper/50">{site.location}</li>
           </ul>
-          <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-xs">
-            {site.socials.map((s) => (
-              <li key={s.label}>
-                <a href={s.href} className="uppercase tracking-widest text-paper/60 hover:text-copper-light">
-                  {s.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          {site.socials.length > 0 && (
+            <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-xs">
+              {site.socials.map((s) => (
+                <li key={s.label}>
+                  <a href={s.href} className="uppercase tracking-widest text-paper/60 hover:text-copper-light">
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
       <div className="border-t border-paper/10">

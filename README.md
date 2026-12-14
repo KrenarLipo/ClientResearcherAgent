@@ -20,7 +20,7 @@ pnpm build      # production build check
 | Client reviews | `src/content/reviews.ts` |
 | Photos | `public/images/` |
 
-Items marked `sample: true` show a "Sample" badge on the site. Replace them with real projects and reviews before launch.
+Only real projects and real client reviews go in these files. The reviews section stays hidden while `reviews.ts` is empty.
 
 ## Database (Postgres on Neon + Drizzle ORM)
 

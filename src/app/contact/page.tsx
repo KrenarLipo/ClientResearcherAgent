@@ -48,17 +48,21 @@ export default function ContactPage() {
             </div>
 
             <div className="mt-4 border border-line bg-paper p-6 sm:mt-6 sm:p-8">
-              <p className="eyebrow text-copper">Follow</p>
-              <ul className="mt-4 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
-                {site.socials.map((s) => (
-                  <li key={s.label}>
-                    <a href={s.href} className="btn-outline-dark w-full px-5! py-2.5! sm:w-auto">
-                      {s.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-6 text-sm text-stone">{site.location}</p>
+              {site.socials.length > 0 && (
+                <>
+                  <p className="eyebrow text-copper">Follow</p>
+                  <ul className="mb-6 mt-4 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+                    {site.socials.map((s) => (
+                      <li key={s.label}>
+                        <a href={s.href} className="btn-outline-dark w-full px-5! py-2.5! sm:w-auto">
+                          {s.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              <p className="text-sm text-stone">{site.location}</p>
             </div>
 
             <div className="mt-12 md:mt-16">

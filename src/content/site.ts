@@ -1,5 +1,6 @@
 // Central site settings. Edit these values; every page reads from here.
-// TODO before launch: replace the placeholder phone number and confirm the email.
+// Social profiles: add them to `socials` when they exist ({ label, href }).
+// They appear automatically in the footer, on the Contact page and in the structured data.
 
 export const site = {
   name: "Alice Blade",
@@ -10,17 +11,12 @@ export const site = {
   tagline: "Content that gets seen. AI that does the work. Marketing that brings clients.",
   description:
     "Alice Blade creates content, builds AI agents and runs marketing for businesses that want more customers.",
-  email: "hello@aliceblade.com",
-  phone: "+00 000 000 000", // placeholder
-  phoneHref: "tel:+00000000000", // placeholder
+  email: "aliceblade90@gmail.com",
+  phone: "+355 68 608 5235",
+  phoneHref: "tel:+355686085235",
   location: "Available worldwide · Remote",
-  socials: [
-    { label: "Instagram", href: "#" },
-    { label: "LinkedIn", href: "#" },
-    { label: "TikTok", href: "#" },
-    { label: "YouTube", href: "#" },
-  ],
-} as const;
+  socials: [] as { label: string; href: string }[],
+};
 
 export const nav = [
   { label: "Content", href: "/work/content-creation" },
