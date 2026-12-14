@@ -11,10 +11,10 @@ export function LogoMark({ className = "h-9 w-9" }: { className?: string }) {
   );
 }
 
-export function Logo({ tone = "dark" }: { tone?: "dark" | "light" }) {
+export function Logo({ tone = "dark", href = "/", label = "Alice Blade — home" }: { tone?: "dark" | "light"; href?: string; label?: string }) {
   const color = tone === "light" ? "text-paper" : "text-ink";
   return (
-    <Link href="/" className={`group flex items-center gap-3 ${color}`} aria-label="Alice Blade — home">
+    <Link href={href} className={`group flex items-center gap-3 ${color}`} aria-label={label}>
       <LogoMark />
       <span className="flex flex-col leading-none">
         <span className="text-[0.95rem] font-semibold tracking-[0.32em]">ALICE BLADE</span>

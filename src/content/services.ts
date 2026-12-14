@@ -12,7 +12,7 @@ export type Service = {
   price: string;
 };
 
-export const services: Service[] = [
+export const servicesEn: Service[] = [
   {
     title: "Content Package",
     serviceType: "Content creation",
@@ -45,7 +45,9 @@ export const services: Service[] = [
   },
 ];
 
-export const process = [
+export type Step = { step: string; title: string; text: string };
+
+export const processEn: Step[] = [
   { step: "01", title: "Discovery call", text: "A free 30-minute call to understand your business, your customers and your goals." },
   { step: "02", title: "Plan", text: "A clear proposal: what we will do, how long it takes and what it costs. No surprises." },
   { step: "03", title: "Build & launch", text: "Content produced, agents built, campaigns launched, with you approving each step." },

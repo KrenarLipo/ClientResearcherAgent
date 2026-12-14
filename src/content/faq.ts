@@ -3,7 +3,7 @@
 
 export type Faq = { q: string; a: string };
 
-export const homeFaqs: Faq[] = [
+export const homeFaqsEn: Faq[] = [
   {
     q: "What does Alice Blade do?",
     a: "I create content, build AI agents and run growth marketing. Content gets your business seen, AI agents take over repetitive work such as lead research and follow-ups, and marketing turns that attention into customers.",
@@ -26,7 +26,7 @@ export const homeFaqs: Faq[] = [
   },
 ];
 
-export const servicesFaqs: Faq[] = [
+export const servicesFaqsEn: Faq[] = [
   {
     q: "Do I need all three services?",
     a: "No. Many clients start with one, for example content or a single AI agent, and add more once they see results.",

@@ -14,10 +14,16 @@ pnpm build      # production build check
 ### Where to edit content
 | What | File |
 | --- | --- |
-| Name, email, phone, socials, menu | `src/content/site.ts` |
-| The 3 areas of work + their projects | `src/content/pillars.ts` |
-| Services, prices, process steps | `src/content/services.ts` |
+| Name, email, phone, socials, booking link | `src/content/site.ts` |
+| Menu, buttons and page text (EN + SQ) | `src/content/ui.ts` |
+| The 3 areas of work + their projects | `src/content/pillars.ts` (EN), `pillars.sq.ts` (SQ) |
+| Services, prices, process steps | `src/content/services.ts`, `services.sq.ts` |
+| FAQs (also sent to Google as FAQPage) | `src/content/faq.ts`, `faq.sq.ts` |
+| Search titles and descriptions | `src/content/meta.ts`, `meta.sq.ts` (work pages: in the pillars files) |
 | Client reviews | `src/content/reviews.ts` |
+
+The site is in English (`/`) and Albanian (`/sq`). Pages live in `src/views/`; the route files in
+`src/app/(en)` and `src/app/(sq)/sq` only pick the language. Change both language files when you edit content.
 | Photos | `public/images/` |
 
 Only real projects and real client reviews go in these files. The reviews section stays hidden while `reviews.ts` is empty.

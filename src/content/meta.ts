@@ -1,7 +1,9 @@
 // Search-engine titles (50–60 characters) and descriptions (140–160 characters)
 // for each page. Work pages keep theirs in pillars.ts.
 
-export const meta = {
+export type PageMeta = { title: string; description: string };
+
+export const metaEn: Record<"home" | "about" | "services" | "contact", PageMeta> = {
   home: {
     title: "Content Creator & AI Marketing in Tirana | Alice Blade",
     description:

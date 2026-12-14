@@ -13,7 +13,8 @@ export type Project = {
   summary: string;
   outcome: string;
   tags: string[];
-  status?: "Live" | "In development";
+  /** Shown as a badge, e.g. "In development". */
+  status?: string;
 };
 
 export type Pillar = {
@@ -24,6 +25,8 @@ export type Pillar = {
   seoTitle: string;
   seoDescription: string;
   kicker: string;
+  /** Heading of the contact banner at the bottom of the page. */
+  ctaTitle: string;
   intro: string;
   description: string;
   image: string;
@@ -38,7 +41,7 @@ export type Pillar = {
   projects: Project[];
 };
 
-export const pillars: Pillar[] = [
+export const pillarsEn: Pillar[] = [
   {
     slug: "content-creation",
     number: "01",
@@ -47,6 +50,7 @@ export const pillars: Pillar[] = [
     seoDescription:
       "Short-form video, brand photography and social copy by Alice Blade, a content creator in Tirana, Albania. See how she works and book a free content call.",
     kicker: "Be seen by the right people",
+    ctaTitle: "Need help with content creation?",
     intro: "Short-form video, photography and copy that make a brand recognisable and give people a reason to follow.",
     description:
       "I plan, shoot, write and publish content that fits each platform: Reels, TikTok, YouTube Shorts, LinkedIn and websites. Every piece has one job: move a viewer one step closer to becoming a customer.",
@@ -107,6 +111,7 @@ export const pillars: Pillar[] = [
     seoDescription:
       "Custom AI agents for lead research, outreach and customer support, built by Alice Blade in Tirana, Albania. See the Client Researcher Agent. Book a call.",
     kicker: "Let AI do the repetitive work",
+    ctaTitle: "Want an AI agent for your business?",
     intro: "Custom AI agents that research, write, answer and follow up, so a small team can do the work of a large one.",
     description:
       "I design and build AI agents around real business tasks: finding leads, researching prospects, drafting outreach, answering customer questions and keeping a CRM up to date. They run in the background and hand the results to you.",
@@ -177,6 +182,7 @@ export const pillars: Pillar[] = [
     seoDescription:
       "Growth marketing by Alice Blade in Tirana, Albania: strategy, paid social campaigns, landing pages and email that turn attention into customers. Book a call.",
     kicker: "Turn attention into customers",
+    ctaTitle: "Need help with marketing?",
     intro: "Strategy, campaigns and funnels that connect your content to sales, measured on results instead of likes.",
     description:
       "I build the full path from first impression to paying customer: positioning, paid and organic campaigns, landing pages, email sequences and reporting. You always know what is working and what it costs.",
@@ -231,6 +237,3 @@ export const pillars: Pillar[] = [
   },
 ];
 
-export function getPillar(slug: string) {
-  return pillars.find((p) => p.slug === slug);
-}

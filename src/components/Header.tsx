@@ -4,10 +4,16 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
-import { nav, site } from "@/content/site";
+import { site } from "@/content/site";
+import { ui } from "@/content/ui";
+import { localePath, switchLocalePath, type Locale } from "@/i18n";
 
-export function Header() {
+export function Header({ locale }: { locale: Locale }) {
   const pathname = usePathname();
+  const t = ui[locale];
+  const nav = t.nav.map((item) => ({ label: item.label, href: localePath(locale, item.path) }));
+  const other: Locale = locale === "en" ? "sq" : "en";
+  const switchHref = switchLocalePath(pathname, other);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -49,9 +55,9 @@ export function Header() {
         }`}
       >
         <div className="container-x flex items-center justify-between">
-          <Logo tone="light" />
+          <Logo tone="light" href={localePath(locale, "/")} label={t.common.logoLabel} />
 
-          <nav className="hidden items-center gap-8 lg:flex" aria-label="Main">
+          <nav className="hidden items-center gap-8 lg:flex" aria-label={t.common.mainNav}>
             {nav.map((item) => {
               const active = pathname === item.href;
               return (
@@ -66,15 +72,34 @@ export function Header() {
                 </Link>
               );
             })}
-            <Link href="/contact" className="btn-primary px-5! py-2.5!">
-              Contact
+            <a
+              href={switchHref}
+              hrefLang={other}
+              lang={other}
+              aria-label={t.common.switchAria}
+              className="text-sm font-medium tracking-wide text-paper/70 transition-colors hover:text-paper"
+            >
+              {t.common.switchLabel}
+            </a>
+            <Link href={localePath(locale, "/contact")} className="btn-primary px-5! py-2.5!">
+              {t.common.contact}
             </Link>
           </nav>
 
+          <div className="flex items-center gap-2 lg:hidden">
+          <a
+            href={switchHref}
+            hrefLang={other}
+            lang={other}
+            aria-label={t.common.switchAria}
+            className="px-2 py-2 text-xs font-semibold uppercase tracking-widest text-paper/70 hover:text-paper"
+          >
+            {other.toUpperCase()}
+          </a>
           <button
             type="button"
-            className="relative -mr-2 h-11 w-11 text-paper lg:hidden"
-            aria-label={open ? "Close menu" : "Open menu"}
+            className="relative -mr-2 h-11 w-11 text-paper"
+            aria-label={open ? t.common.closeMenu : t.common.openMenu}
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
@@ -89,6 +114,7 @@ export function Header() {
               className={`absolute left-2.5 h-0.5 w-6 bg-current transition-all duration-300 ${open ? "top-[21px] -rotate-45" : "top-[28px]"}`}
             />
           </button>
+          </div>
         </div>
       </header>
 
@@ -103,7 +129,7 @@ export function Header() {
           className="pointer-events-none absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-copper/20 blur-3xl"
           aria-hidden="true"
         />
-        <nav className="container-x relative flex h-full flex-col overflow-y-auto pb-10 pt-24" aria-label="Mobile">
+        <nav className="container-x relative flex h-full flex-col overflow-y-auto pb-10 pt-24" aria-label={t.common.mobileNav}>
           <ul>
             {nav.map((item, i) => {
               const active = pathname === item.href;
@@ -124,18 +150,18 @@ export function Header() {
           </ul>
 
           <div className="mt-auto pt-10">
-            <Link href="/contact" onClick={close} className="btn-primary w-full">
-              Book a free call
+            <Link href={localePath(locale, "/contact")} onClick={close} className="btn-primary w-full">
+              {t.common.bookCall}
             </Link>
             <div className="mt-8 grid grid-cols-2 gap-4 text-sm">
               <div>
-                <p className="eyebrow text-paper/40">Email</p>
+                <p className="eyebrow text-paper/40">{t.common.email}</p>
                 <a href={`mailto:${site.email}`} className="mt-2 block break-all text-paper/80">
                   {site.email}
                 </a>
               </div>
               <div>
-                <p className="eyebrow text-paper/40">Phone</p>
+                <p className="eyebrow text-paper/40">{t.common.phone}</p>
                 <a href={site.phoneHref} className="mt-2 block text-paper/80">
                   {site.phone}
                 </a>

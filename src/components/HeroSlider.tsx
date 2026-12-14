@@ -4,15 +4,16 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 
 const slides = [
-  { src: "/images/alice-portrait.jpg", alt: "Alice Blade, content creator and AI agent developer", position: "object-center" },
-  { src: "/images/alice-studio-close.jpg", alt: "Alice Blade in a grey blazer in her studio", position: "object-top" },
-  { src: "/images/alice-profile.jpg", alt: "Alice Blade in profile, wearing a grey blazer", position: "object-center" },
-  { src: "/images/alice-office-full.jpg", alt: "Alice Blade standing in her office", position: "object-top" },
+  { src: "/images/alice-portrait.jpg", position: "object-center" },
+  { src: "/images/alice-studio-close.jpg", position: "object-top" },
+  { src: "/images/alice-profile.jpg", position: "object-center" },
+  { src: "/images/alice-office-full.jpg", position: "object-top" },
 ];
 
 const INTERVAL_MS = 5000;
 
-export function HeroSlider() {
+/** `alts` are the photo descriptions in the page language, in slide order. */
+export function HeroSlider({ alts, showPhotoLabel }: { alts: string[]; showPhotoLabel: string }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -33,7 +34,7 @@ export function HeroSlider() {
         <Image
           key={s.src}
           src={s.src}
-          alt={s.alt}
+          alt={alts[i]}
           fill
           priority={i === 0}
           sizes="(min-width: 1024px) 40vw, 90vw"
@@ -50,7 +51,7 @@ export function HeroSlider() {
             key={s.src}
             type="button"
             onClick={() => setIndex(i)}
-            aria-label={`Show photo ${i + 1}`}
+            aria-label={`${showPhotoLabel} ${i + 1}`}
             aria-current={i === index}
             className={`h-1.5 transition-all ${i === index ? "w-8 bg-paper" : "w-4 bg-paper/40 hover:bg-paper/70"}`}
           />

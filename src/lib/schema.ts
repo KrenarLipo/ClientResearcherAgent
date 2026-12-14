@@ -2,9 +2,11 @@
 // Only include information that is true and visible on the site.
 
 import { site } from "@/content/site";
+import { ui } from "@/content/ui";
 import type { Pillar } from "@/content/pillars";
 import type { Service } from "@/content/services";
 import type { Faq } from "@/content/faq";
+import { localePath, type Locale } from "@/i18n";
 import { absoluteUrl } from "@/lib/seo";
 
 export const ids = {
@@ -20,16 +22,19 @@ const address = {
 };
 
 const areaServed = [
-  { "@type": "City", name: site.city },
-  { "@type": "Country", name: site.country },
+  { "@type": "City", name: site.areaServed.city },
+  { "@type": "Country", name: site.areaServed.country },
 ];
 
 const knowsAbout = ["Content creation", "Short-form video", "AI agent development", "Marketing automation", "Growth marketing"];
 
 const sameAs = site.socials.map((s) => s.href);
 
+const url = (locale: Locale, path: string) => absoluteUrl(localePath(locale, path));
+
 /** Business, person and website: rendered once in the root layout on every page. */
-export function siteGraph() {
+export function siteGraph(locale: Locale) {
+  const t = ui[locale];
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -40,7 +45,7 @@ export function siteGraph() {
         url: absoluteUrl("/"),
         logo: `${site.url}/images/logo.png`,
         image: `${site.url}/images/alice-portrait.jpg`,
-        description: site.description,
+        description: t.site.description,
         telephone: site.phone,
         email: site.email,
         address,
@@ -53,9 +58,9 @@ export function siteGraph() {
         "@type": "Person",
         "@id": ids.person,
         name: site.name,
-        url: absoluteUrl("/about"),
+        url: url(locale, "/about"),
         image: `${site.url}/images/alice-portrait.jpg`,
-        jobTitle: site.roles.join(", "),
+        jobTitle: t.site.roles.join(", "),
         worksFor: { "@id": ids.business },
         email: site.email,
         telephone: site.phone,
@@ -68,45 +73,46 @@ export function siteGraph() {
         "@id": ids.website,
         name: site.name,
         url: absoluteUrl("/"),
-        inLanguage: "en",
+        inLanguage: ["en", "sq"],
         publisher: { "@id": ids.business },
       },
     ],
   };
 }
 
-export function breadcrumbs(items: { name: string; path: string }[]) {
+export function breadcrumbs(locale: Locale, items: { name: string; path: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: [{ name: "Home", path: "/" }, ...items].map((item, i) => ({
+    itemListElement: [{ name: ui[locale].common.home, path: "/" }, ...items].map((item, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: item.name,
-      item: absoluteUrl(item.path),
+      item: url(locale, item.path),
     })),
   };
 }
 
-export function webPage(type: "AboutPage" | "ContactPage", path: string, name: string) {
+export function webPage(locale: Locale, type: "AboutPage" | "ContactPage", path: string, name: string) {
   return {
     "@context": "https://schema.org",
     "@type": type,
-    url: absoluteUrl(path),
+    url: url(locale, path),
     name,
+    inLanguage: locale,
     isPartOf: { "@id": ids.website },
     about: { "@id": type === "AboutPage" ? ids.person : ids.business },
   };
 }
 
-export function serviceList(services: Service[]) {
+export function serviceList(locale: Locale, services: Service[]) {
   return services.map((s) => ({
     "@context": "https://schema.org",
     "@type": "Service",
     name: s.title,
     serviceType: s.serviceType,
     description: s.summary,
-    url: absoluteUrl(`/work/${s.pillar}`),
+    url: url(locale, `/work/${s.pillar}`),
     provider: { "@id": ids.business },
     areaServed,
   }));
@@ -124,13 +130,14 @@ export function faqPage(faqs: Faq[]) {
   };
 }
 
-export function projectWorks(pillar: Pillar) {
+export function projectWorks(locale: Locale, pillar: Pillar) {
   return pillar.projects.map((p) => ({
     "@context": "https://schema.org",
     "@type": "CreativeWork",
     name: p.title,
     description: p.summary,
-    url: absoluteUrl(`/work/${pillar.slug}`),
+    url: url(locale, `/work/${pillar.slug}`),
+    inLanguage: locale,
     genre: pillar.title,
     keywords: p.tags.join(", "),
     creator: { "@id": ids.person },

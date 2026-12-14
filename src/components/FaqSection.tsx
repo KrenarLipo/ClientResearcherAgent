@@ -1,7 +1,7 @@
 import type { Faq } from "@/content/faq";
 
 /** Visible FAQ list. Pair it with faqPage() structured data on the same page. */
-export function FaqSection({ faqs, eyebrow = "FAQ", title = "Common questions" }: { faqs: Faq[]; eyebrow?: string; title?: string }) {
+export function FaqSection({ faqs, eyebrow, title }: { faqs: Faq[]; eyebrow: string; title: string }) {
   return (
     <section className="py-16 md:py-32">
       <div className="container-x grid gap-8 md:grid-cols-[1fr_2fr] md:gap-12">
