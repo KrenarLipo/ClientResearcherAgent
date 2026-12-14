@@ -60,7 +60,7 @@ export function Footer({ locale }: { locale: Locale }) {
         </div>
       </div>
       <div className="border-t border-paper/10">
-        <div className="container-x flex flex-col gap-2 py-6 text-xs text-paper/40 md:flex-row md:justify-between">
+        <div className="container-x flex flex-col gap-2 py-6 text-xs text-paper/60 md:flex-row md:justify-between">
           <p>
             © {new Date().getFullYear()} {site.name}. {t.common.rights}
           </p>

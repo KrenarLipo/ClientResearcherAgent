@@ -28,7 +28,7 @@ const en = {
     email: "Email",
     phone: "Phone",
     home: "Home",
-    logoLabel: "Alice Blade — home",
+    logoLabel: "home",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     mainNav: "Main",
@@ -91,6 +91,7 @@ const en = {
       "Alice Blade in profile, wearing a grey blazer",
       "Alice Blade standing in a grey suit in her studio",
     ],
+    valuesTitle: "How I work",
     values: [
       {
         title: "Results over vanity",
@@ -206,7 +207,7 @@ const sq: Ui = {
     email: "Email",
     phone: "Telefon",
     home: "Kryefaqja",
-    logoLabel: "Alice Blade — kryefaqja",
+    logoLabel: "kryefaqja",
     openMenu: "Hap menunë",
     closeMenu: "Mbyll menunë",
     mainNav: "Kryesore",
@@ -269,6 +270,7 @@ const sq: Ui = {
       "Alice Blade në profil, me xhaketë gri",
       "Alice Blade në këmbë me kostum gri në studion e saj",
     ],
+    valuesTitle: "Si punoj",
     values: [
       {
         title: "Rezultate, jo shifra boshe",

@@ -27,7 +27,7 @@ export function ContactCta({ locale, title }: { locale: Locale; title?: string }
         </div>
         <p className="mt-6 text-sm text-paper/50">
           {t.cta.orCall}{" "}
-          <a href={site.phoneHref} className="text-paper/80 underline-offset-4 hover:underline">
+          <a href={site.phoneHref} className="text-paper/80 underline decoration-paper/30 underline-offset-4 hover:decoration-paper">
             {site.phone}
           </a>
         </p>

@@ -76,7 +76,7 @@ export function Header({ locale }: { locale: Locale }) {
               href={switchHref}
               hrefLang={other}
               lang={other}
-              aria-label={t.common.switchAria}
+              title={t.common.switchAria}
               className="text-sm font-medium tracking-wide text-paper/70 transition-colors hover:text-paper"
             >
               {t.common.switchLabel}
@@ -91,7 +91,7 @@ export function Header({ locale }: { locale: Locale }) {
             href={switchHref}
             hrefLang={other}
             lang={other}
-            aria-label={t.common.switchAria}
+            title={t.common.switchAria}
             className="px-2 py-2 text-xs font-semibold uppercase tracking-widest text-paper/70 hover:text-paper"
           >
             {other.toUpperCase()}

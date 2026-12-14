@@ -66,6 +66,7 @@ export function AboutView({ locale }: { locale: Locale }) {
               </p>
             ))}
 
+            <h2 className="sr-only">{a.valuesTitle}</h2>
             <div className="grid gap-8 border-t border-line pt-10 sm:grid-cols-3">
               {a.values.map((v) => (
                 <div key={v.title}>
