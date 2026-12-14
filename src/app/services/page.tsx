@@ -24,8 +24,8 @@ const faqs = [
     a: "Content and AI agents usually go live within a few weeks. Marketing campaigns need a few weeks of testing to find what works best for your audience.",
   },
   {
-    q: "Do you work with businesses outside my country?",
-    a: "Yes. All work is done remotely, with calls scheduled around your time zone.",
+    q: "Do you only work with businesses in Tirana?",
+    a: "No. I am based in Tirana, Albania and meet local clients in person. Businesses elsewhere in Albania and abroad work with me remotely, with calls scheduled around their time zone.",
   },
   {
     q: "Will I own the content and the AI agent?",

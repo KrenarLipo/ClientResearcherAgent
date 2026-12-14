@@ -24,7 +24,8 @@ export default function ContactPage() {
   return (
     <>
       <PageHero eyebrow="Contact" title="Let's talk about your next customers.">
-        The first call is free and there is no obligation. Tell me where you are now and where you want to be.
+        The first call is free and there is no obligation. Based in Tirana, Albania, and available for remote projects.
+        Tell me where you are now and where you want to be.
       </PageHero>
 
       <section className="py-16 md:py-32">
@@ -61,7 +62,11 @@ export default function ContactPage() {
                   </ul>
                 </>
               )}
-              <p className="text-sm text-stone">{site.location}</p>
+              <p className="eyebrow text-copper">Service area</p>
+              <p className="mt-4 font-serif text-2xl">{site.serviceArea}</p>
+              <p className="mt-3 text-sm text-ink/60">
+                In-person meetings in Tirana. Remote projects welcome across Albania and abroad.
+              </p>
             </div>
 
             <div className="mt-12 md:mt-16">

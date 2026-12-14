@@ -32,17 +32,18 @@ export function Footer() {
         <div className="min-w-0">
           <h3 className="eyebrow text-paper/50">Get in touch</h3>
           <ul className="mt-5 space-y-3 text-sm">
-            <li>
-              <a href={`mailto:${site.email}`} className="break-words text-paper/80 hover:text-copper-light">
-                {site.email}
-              </a>
-            </li>
+            <li className="font-semibold text-paper">{site.name}</li>
             <li>
               <a href={site.phoneHref} className="text-paper/80 hover:text-copper-light">
                 {site.phone}
               </a>
             </li>
-            <li className="text-paper/50">{site.location}</li>
+            <li>
+              <a href={`mailto:${site.email}`} className="break-words text-paper/80 hover:text-copper-light">
+                {site.email}
+              </a>
+            </li>
+            <li className="text-paper/50">{site.serviceArea}</li>
           </ul>
           {site.socials.length > 0 && (
             <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-xs">

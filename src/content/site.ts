@@ -10,11 +10,16 @@ export const site = {
   roles: ["Content Creator", "AI Agent Developer", "Marketing Strategist"],
   tagline: "Content that gets seen. AI that does the work. Marketing that brings clients.",
   description:
-    "Alice Blade creates content, builds AI agents and runs marketing for businesses that want more customers.",
+    "Alice Blade creates content, builds AI agents and runs marketing for businesses in Tirana, Albania and beyond that want more customers.",
   email: "aliceblade90@gmail.com",
   phone: "+355 68 608 5235",
   phoneHref: "tel:+355686085235",
-  location: "Available worldwide · Remote",
+  // Service area. Keep this wording identical everywhere (and on the Google Business Profile).
+  city: "Tirana",
+  country: "Albania",
+  countryCode: "AL",
+  serviceArea: "Tirana, Albania",
+  location: "Based in Tirana, Albania · Remote projects welcome",
   socials: [] as { label: string; href: string }[],
 };
 

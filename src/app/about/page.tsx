@@ -5,6 +5,7 @@ import Image from "next/image";
 import { PageHero } from "@/components/PageHero";
 import { Reviews } from "@/components/Reviews";
 import { ContactCta } from "@/components/ContactCta";
+import { site } from "@/content/site";
 
 export const metadata: Metadata = pageMetadata({ path: "/about", ...meta.about });
 
@@ -75,6 +76,10 @@ export default function AboutPage() {
             <p>
               Most businesses juggle a content creator, a developer and an agency, and spend their time making them work
               together. With me, it is one person, one plan and one system, so nothing gets lost in between.
+            </p>
+            <p>
+              I am based in <strong>{site.serviceArea}</strong>. I meet businesses in Tirana in person, and work remotely
+              with clients in the rest of Albania and abroad, with calls scheduled around their time zone.
             </p>
             <p>
               My current project is the <strong>Client Researcher Agent</strong>, part of the Appamora business suite. It

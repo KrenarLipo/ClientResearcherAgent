@@ -51,6 +51,10 @@ export default function Home() {
               Alice <span className="italic text-copper-light">Blade</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-paper/80 sm:mt-8 sm:text-xl">{site.tagline}</p>
+            <p className="mt-4 flex items-center gap-2 text-sm text-paper/60">
+              <span className="h-1.5 w-1.5 rounded-full bg-copper-light" aria-hidden="true" />
+              {site.location}
+            </p>
             <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:flex sm:flex-wrap sm:gap-4">
               <Link href="/contact" className="btn-primary px-4 sm:px-7">
                 Book a free call
@@ -121,8 +125,8 @@ export default function Home() {
             </h2>
             <p className="mt-6 max-w-xl leading-relaxed text-paper/70 md:mt-8">
               Most businesses hire a content creator, a developer and a marketer, then spend their time making them work
-              together. I do all three, so your content, your tools and your campaigns are built as one system with one
-              purpose: bringing you customers.
+              together. I do all three from Tirana, Albania, so your content, your tools and your campaigns are built as
+              one system with one purpose: bringing you customers.
             </p>
             <Link href="/about" className="link-arrow mt-8 text-copper-light md:mt-10">
               More about me <span aria-hidden="true">→</span>
