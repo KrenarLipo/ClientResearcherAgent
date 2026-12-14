@@ -1,3 +1,6 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { meta } from "@/content/meta";
 import Image from "next/image";
 import Link from "next/link";
 import { pillars } from "@/content/pillars";
@@ -7,6 +10,8 @@ import { Reviews } from "@/components/Reviews";
 import { ContactCta } from "@/components/ContactCta";
 import { HeroSlider } from "@/components/HeroSlider";
 import { PillarPanels } from "@/components/PillarPanels";
+
+export const metadata: Metadata = pageMetadata({ path: "/", ...meta.home });
 
 const jsonLd = {
   "@context": "https://schema.org",

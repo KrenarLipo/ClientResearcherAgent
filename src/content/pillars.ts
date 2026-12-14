@@ -17,6 +17,9 @@ export type Pillar = {
   slug: string;
   number: string;
   title: string;
+  /** Search-engine title (50–60 characters) and description (140–160). */
+  seoTitle: string;
+  seoDescription: string;
   kicker: string;
   intro: string;
   description: string;
@@ -31,6 +34,9 @@ export const pillars: Pillar[] = [
     slug: "content-creation",
     number: "01",
     title: "Content Creation",
+    seoTitle: "Content Creation – Reels, TikTok & Shorts | Alice Blade",
+    seoDescription:
+      "Short-form video, brand photography and social copy by Alice Blade, a content creator in Tirana, Albania. See how she works and book a free content call.",
     kicker: "Be seen by the right people",
     intro: "Short-form video, photography and copy that make a brand recognisable and give people a reason to follow.",
     description:
@@ -50,6 +56,9 @@ export const pillars: Pillar[] = [
     slug: "ai-agents",
     number: "02",
     title: "AI Agent Development",
+    seoTitle: "AI Agent Development for Small Businesses | Alice Blade",
+    seoDescription:
+      "Custom AI agents for lead research, outreach and customer support, built by Alice Blade in Tirana, Albania. See the Client Researcher Agent. Book a call.",
     kicker: "Let AI do the repetitive work",
     intro: "Custom AI agents that research, write, answer and follow up, so a small team can do the work of a large one.",
     description:
@@ -79,6 +88,9 @@ export const pillars: Pillar[] = [
     slug: "marketing",
     number: "03",
     title: "Marketing",
+    seoTitle: "Growth Marketing – Campaigns & Sales Funnels | Alice Blade",
+    seoDescription:
+      "Growth marketing by Alice Blade in Tirana, Albania: strategy, paid social campaigns, landing pages and email that turn attention into customers. Book a call.",
     kicker: "Turn attention into customers",
     intro: "Strategy, campaigns and funnels that connect your content to sales, measured on results instead of likes.",
     description:

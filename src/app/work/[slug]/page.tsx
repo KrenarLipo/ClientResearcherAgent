@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPillar, pillars } from "@/content/pillars";
 import { ContactCta } from "@/components/ContactCta";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -16,7 +17,7 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pillar = getPillar((await params).slug);
   if (!pillar) return {};
-  return { title: `${pillar.title} Projects`, description: pillar.intro };
+  return pageMetadata({ path: `/work/${pillar.slug}`, title: pillar.seoTitle, description: pillar.seoDescription });
 }
 
 export default async function WorkPage({ params }: Props) {

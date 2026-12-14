@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { meta } from "@/content/meta";
 import { LogoMark } from "@/components/Logo";
 import { PageHero } from "@/components/PageHero";
 import { site } from "@/content/site";
@@ -10,10 +12,7 @@ const prep = [
   "Your timeline and rough budget",
 ];
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Book a free discovery call with Alice Blade.",
-};
+export const metadata: Metadata = pageMetadata({ path: "/contact", ...meta.contact });
 
 const steps = [
   "Send a short message about your business and your goal.",

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { meta } from "@/content/meta";
 import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
@@ -6,10 +8,7 @@ import { Reviews } from "@/components/Reviews";
 import { ContactCta } from "@/components/ContactCta";
 import { process, services } from "@/content/services";
 
-export const metadata: Metadata = {
-  title: "Services",
-  description: "Content packages, custom AI agents and growth marketing by Alice Blade.",
-};
+export const metadata: Metadata = pageMetadata({ path: "/services", ...meta.services });
 
 const faqs = [
   {

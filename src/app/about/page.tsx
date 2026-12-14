@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { meta } from "@/content/meta";
 import Image from "next/image";
 import { PageHero } from "@/components/PageHero";
 import { Reviews } from "@/components/Reviews";
 import { ContactCta } from "@/components/ContactCta";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "Alice Blade combines content creation, AI agent development and marketing to bring businesses more customers.",
-};
+export const metadata: Metadata = pageMetadata({ path: "/about", ...meta.about });
 
 const values = [
   {

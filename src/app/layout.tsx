@@ -3,6 +3,7 @@ import { Inter, Instrument_Serif } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { site } from "@/content/site";
+import { ogImage } from "@/lib/seo";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default: `${site.name} — Content Creator, AI Agent Developer & Marketing`,
-    template: `%s · ${site.name}`,
+    template: `%s | ${site.name}`,
   },
   description: site.description,
   openGraph: {
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: `${site.name} — Content, AI Agents & Marketing`,
     description: site.description,
-    images: [{ url: "/images/alice-portrait.jpg", width: 662, height: 890, alt: site.name }],
+    images: [ogImage],
   },
   twitter: { card: "summary_large_image" },
 };
