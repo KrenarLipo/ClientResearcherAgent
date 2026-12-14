@@ -38,12 +38,25 @@
 <div class="cover">
   <div class="eyebrow">Project backup · Status &amp; decisions</div>
   <h1>aliceblade.com</h1>
-  <p>Website for Alice Blade (content creator, AI agent developer, marketing), plus the Client Researcher Agent plan and the database layer.</p>
+  <p>Website for Alice Blade (content creator, AI agent developer, marketing), the Client Researcher Agent plan, and the database. The site is live at https://aliceblade.com.</p>
   <div class="meta">
-    <div><b>Updated</b>11 December 2026</div>
+    <div><b>Updated</b>14 December 2026</div>
     <div><b>Repository</b>github.com/KrenarLipo/ClientResearcherAgent</div>
-    <div><b>Branch</b>website-initial</div>
+    <div><b>Branch</b>main (live)</div>
+    <div><b>Live site</b>aliceblade.com</div>
   </div>
+</div>
+
+<div class="box">
+<b>Status on 14 December 2026</b>
+<table>
+  <tr><th>Part</th><th>Status</th></tr>
+  <tr><td>Website</td><td>✅ Live at <b>https://aliceblade.com</b> (HTTPS, www redirects to the main domain)</td></tr>
+  <tr><td>Code</td><td>✅ All work merged into <code>main</code>; every push to <code>main</code> goes live in about 30 seconds</td></tr>
+  <tr><td>Database</td><td>✅ Neon Postgres created (free plan, Frankfurt), 6 tables created, Client Researcher tool added</td></tr>
+  <tr><td>Placeholders</td><td>⚠ Phone, social links, sample reviews and sample projects still to replace; the domain has no email yet</td></tr>
+  <tr><td>Login, payments, contact form, Client Researcher</td><td>⏳ Not built yet (section 14 and 15)</td></tr>
+</table>
 </div>
 
 <h3>Contents</h3>
@@ -53,6 +66,7 @@
   <li>Hosting decision: Vercel</li>
   <li>Domain: GoDaddy → Vercel</li>
   <li>Fixed: Vercel pnpm build error</li>
+  <li>Going live (14 December 2026)</li>
   <li>The website as built</li>
   <li>Mobile and tablet version</li>
   <li>Images</li>
@@ -75,23 +89,49 @@
 </ul>
 
 <h2>2. Continue on another computer</h2>
-<p>Everything is in the GitHub repository. On the new computer:</p>
-<pre># 1. Install Node.js 24+ and pnpm (the project pins pnpm 12.16.1)
-npm install -g pnpm@12.16.1
+<p>Everything needed is on GitHub and in Vercel. Follow these steps once on each new computer.</p>
 
-# 2. Get the code
-git clone https://github.com/KrenarLipo/ClientResearcherAgent.git
+<h3>Step 1: install the tools</h3>
+<table>
+  <tr><th>Tool</th><th>How</th><th>Why</th></tr>
+  <tr><td>Node.js 24+</td><td>nodejs.org (or your package manager)</td><td>Runs the project</td></tr>
+  <tr><td>pnpm 12.16.1</td><td><code>npm install -g pnpm@12.16.1</code></td><td>Package manager (pinned in <code>package.json</code>)</td></tr>
+  <tr><td>Git</td><td>git-scm.com</td><td>Get and save the code</td></tr>
+  <tr><td>GitHub CLI (<code>gh</code>)</td><td>cli.github.com</td><td>Log in to GitHub for pushing</td></tr>
+</table>
+<p class="muted">The Vercel CLI does not need installing: it runs on demand with <code>pnpm dlx vercel</code>.</p>
+
+<h3>Step 2: log in to GitHub with the right account</h3>
+<p>The repository belongs to <b>KrenarLipo</b>. Only that account can push. The account <b>ALLESlipo</b> has <b>read-only</b> access, so pushes from it fail with error 403.</p>
+<pre>gh auth login                      # log in as KrenarLipo (choose HTTPS)
+gh auth setup-git                  # let git use the gh login
+gh auth status                     # check which account is active
+gh auth switch --user KrenarLipo   # if several accounts are logged in</pre>
+
+<h3>Step 3: get the code and install</h3>
+<pre>git clone https://github.com/KrenarLipo/ClientResearcherAgent.git
 cd ClientResearcherAgent
-git checkout website-initial   # the work is on this branch (not yet merged into main)
+pnpm install</pre>
 
-# 3. Install and run
-pnpm install
-pnpm dev          # open http://localhost:3000
+<h3>Step 4: connect to Vercel and get the database settings</h3>
+<pre>pnpm dlx vercel login              # log in to Vercel (team: app-amora)
+pnpm dlx vercel link --yes --project client_researcher_agent --scope app-amora
+pnpm dlx vercel env pull .env.local</pre>
+<p>This creates <code>.env.local</code> with the database connection (<code>DATABASE_URL</code> and others). It is never committed to GitHub. <b>Do not run <code>db:migrate</code> or <code>db:seed</code> again</b>: the tables already exist in the database, which is shared by all computers.</p>
 
-# Optional checks
-pnpm build        # production build
-pnpm lint         # code checks</pre>
-<p class="muted">Secrets (API keys, database URL) are never committed. When the database exists, copy them from Vercel with <code>vercel env pull .env.local</code> or paste them into a local <code>.env.local</code> file.</p>
+<h3>Step 5: run and check</h3>
+<pre>pnpm dev                           # open http://localhost:3000
+pnpm build                         # production build check
+pnpm lint                          # code checks
+pnpm db:studio                     # browse the database in the browser</pre>
+
+<h3>Daily workflow</h3>
+<pre>git pull                           # always start with the latest code
+# ... make changes, check with pnpm dev / pnpm build ...
+git add -A
+git commit -m "Describe the change"
+git push                           # pushing to main publishes to aliceblade.com</pre>
+<div class="box"><b>Careful:</b> <code>main</code> is the live site. Every push to <code>main</code> is published to aliceblade.com in about 30 seconds. For bigger changes, work on a separate branch, push it, and check the Vercel preview link before merging into <code>main</code>.</div>
 
 <h2>3. Hosting decision: Vercel</h2>
 <p>We chose <b>Vercel + Next.js</b> over PHP:</p>
@@ -103,19 +143,35 @@ pnpm lint         # code checks</pre>
 </ul>
 
 <h2>4. Domain: GoDaddy → Vercel</h2>
-<p>The domain <b>stays registered at GoDaddy</b>; we only point it to Vercel.</p>
-<ol>
-  <li><b>Vercel</b> → project → Settings → Domains → add <code>aliceblade.com</code> and <code>www.aliceblade.com</code> (redirect www → main domain).</li>
-  <li><b>GoDaddy</b> → My Products → aliceblade.com → DNS:
-    <ul>
-      <li><b>A</b> record, name <code>@</code> → the IP Vercel shows (usually <code>76.76.21.21</code>). Delete extra <code>@</code> A records.</li>
-      <li><b>CNAME</b> record, name <code>www</code> → value Vercel shows (usually <code>cname.vercel-dns.com</code>).</li>
-      <li>Turn off GoDaddy <b>Domain Forwarding</b> if enabled.</li>
-    </ul>
-  </li>
-  <li>Wait minutes to a few hours. When the domain is green in Vercel, HTTPS is automatic.</li>
-</ol>
-<div class="box"><b>Careful:</b> do not touch <b>MX</b> or <b>TXT</b> records if email runs on this domain. Always use the exact values Vercel displays.</div>
+<p>The domain <b>stays registered at GoDaddy</b>; only its DNS points to Vercel. GoDaddy holds two domains: only <b>aliceblade.com</b> was changed (each domain has its own DNS page). <b>Status: done and live.</b></p>
+
+<h3>GoDaddy DNS for aliceblade.com (final)</h3>
+<table>
+  <tr><th>Type</th><th>Name</th><th>Value</th><th>Note</th></tr>
+  <tr><td>A</td><td><code>@</code></td><td><code>216.150.1.1</code></td><td>Replaced GoDaddy's parking address. The second parking A record was deleted.</td></tr>
+  <tr><td>CNAME</td><td><code>www</code></td><td><code>d202733ca84f57bd.vercel-dns-016.com</code></td><td>Value given by Vercel for this project</td></tr>
+  <tr><td>NS, SOA, <code>_domainconnect</code>, <code>_dmarc</code></td><td></td><td>(GoDaddy defaults)</td><td>Left unchanged</td></tr>
+</table>
+
+<h3>Vercel → Settings → Domains (final)</h3>
+<table>
+  <tr><th>Domain</th><th>Setting</th></tr>
+  <tr><td><code>aliceblade.com</code></td><td>Connected to <b>Production</b>, no redirect (main address)</td></tr>
+  <tr><td><code>www.aliceblade.com</code></td><td><b>Redirect to aliceblade.com</b>, 308 permanent. Kept as a redirect, not connected to Production, so Google sees one address and no duplicate pages.</td></tr>
+  <tr><td><code>clientresearcheragent.vercel.app</code></td><td>Vercel's own address, left as it is</td></tr>
+</table>
+
+<h3>Checked on 14 December 2026</h3>
+<table>
+  <tr><th>Address</th><th>Result</th></tr>
+  <tr><td><code>https://aliceblade.com</code></td><td>200: shows the site</td></tr>
+  <tr><td><code>https://www.aliceblade.com</code></td><td>308 → <code>https://aliceblade.com</code></td></tr>
+  <tr><td><code>http://aliceblade.com</code></td><td>308 → <code>https://aliceblade.com</code></td></tr>
+  <tr><td><code>https://www.aliceblade.com/services</code></td><td>308 → <code>https://aliceblade.com/services</code> (page path kept)</td></tr>
+</table>
+<p>HTTPS certificate: Let's Encrypt, issued and renewed automatically by Vercel (valid until March 2027, then renewed).</p>
+<div class="box todo"><b>No email on this domain yet:</b> aliceblade.com has no MX records, so <code>hello@aliceblade.com</code> (shown on the site) cannot receive mail. Set up an email service for the domain (GoDaddy/Microsoft 365, Google Workspace, Zoho) or change the address in <code>src/content/site.ts</code>. The email provider will give MX and TXT records to add in GoDaddy; they do not affect the website records above.</div>
+<p class="muted">DNS changes can take minutes to hours to reach every computer. To see what the internet sees: <code>dig +short aliceblade.com @8.8.8.8</code>.</p>
 
 <h2>5. Fixed: Vercel pnpm build error</h2>
 <p>Error: <code>ERR_PNPM_IGNORED_BUILDS — Ignored build scripts: esbuild</code>. Newer pnpm refuses to run package build scripts that have not been approved. Vercel has no terminal, so the approval must be committed in the repository. The fix (already in this project) is <code>pnpm-workspace.yaml</code>:</p>
@@ -130,7 +186,28 @@ allowBuilds:                # format used by newer pnpm
   unrs-resolver: true</pre>
 <p>The pnpm version is also pinned in <code>package.json</code> (<code>"packageManager": "pnpm@12.16.1"</code>) so Vercel uses the same version as local machines.</p>
 
-<h2>6. The website as built</h2>
+<h2>6. Going live (14 December 2026)</h2>
+<ol>
+  <li><b>Merged</b> <code>website-initial</code> into <code>main</code> and pushed. Vercel builds and publishes <code>main</code> automatically.</li>
+  <li><b>Push rejected (403):</b> the GitHub CLI's active account had switched to <b>ALLESlipo</b>, which has read-only access. The push was made with the repository owner's account <b>KrenarLipo</b> (see section 2, step 2).</li>
+  <li><b>Site showed 404 on every page</b> although the Vercel build succeeded. Cause: the Vercel project was created when the repository only had a README, so Vercel set it up as a plain static site and served only the <code>public/</code> folder (images loaded, pages did not). <b>Fix:</b> a <code>vercel.json</code> file that tells Vercel the project is Next.js:
+<pre>{
+  "framework": "nextjs",
+  "installCommand": "pnpm install",
+  "buildCommand": "pnpm build"
+}</pre>
+  After this push, the deployment finished in about 30 seconds and every page returned 200.</li>
+  <li><b>Domain:</b> GoDaddy DNS and Vercel domain settings completed (section 4).</li>
+</ol>
+<table>
+  <tr><th>Vercel detail</th><th>Value</th></tr>
+  <tr><td>Team / project</td><td><code>app-amora</code> / <code>client_researcher_agent</code></td></tr>
+  <tr><td>Production branch</td><td><code>main</code></td></tr>
+  <tr><td>Region</td><td>Frankfurt (<code>fra1</code>)</td></tr>
+  <tr><td>Vercel address</td><td><code>https://clientresearcheragent.vercel.app</code></td></tr>
+</table>
+
+<h2>7. The website as built</h2>
 <p><b>Stack:</b> Next.js 16 (App Router), React 19, Tailwind CSS 4, TypeScript 6. All pages are static and fast.</p>
 <p><b>Design:</b> dark ink <code>#121110</code>, ivory <code>#f5f1ea</code>, copper accent <code>#b4472a</code> (taken from Alice's hair). Headings in Instrument Serif, text in Inter.</p>
 <p><b>Logo:</b> an "A" mark with a slanted copper "blade" as its crossbar, plus the wordmark ALICE BLADE / CONTENT · AI · MARKETING. Also used as the browser-tab icon.</p>
@@ -145,9 +222,9 @@ allowBuilds:                # format used by newer pnpm
   <tr><td><code>/contact</code></td><td>Email, phone, social links, "what happens next" steps, what to include in a message, response time.</td></tr>
   <tr><td>Other</td><td>404 page, <code>sitemap.xml</code>, <code>robots.txt</code>, social-share preview tags, Google structured data (ProfessionalService).</td></tr>
 </table>
-<p><b>Menu:</b> fixed at the top, becomes solid on scroll; on phones and tablets a full-screen menu (see section 7).</p>
+<p><b>Menu:</b> fixed at the top, becomes solid on scroll; on phones and tablets a full-screen menu (see section 8).</p>
 
-<h2>7. Mobile and tablet version</h2>
+<h2>8. Mobile and tablet version</h2>
 <p>The site was reviewed page by page at <b>360 px</b> (small phone), <b>390 px</b> (standard phone) and <b>768 px</b> (tablet). No page scrolls sideways at any of these widths. Fixes made:</p>
 <table class="flow">
   <tr><th>Area</th><th>Problem</th><th>Fix</th></tr>
@@ -161,7 +238,7 @@ allowBuilds:                # format used by newer pnpm
 </table>
 <p class="muted">Desktop layout is unchanged apart from spacing that now differs between phone and desktop.</p>
 
-<h2>8. Images</h2>
+<h2>9. Images</h2>
 <ul>
   <li><b>Alice's photos</b> were cut from the two supplied collages into 5 files in <code>public/images/</code>. Rule agreed: <b>her photos appear only in the home slider and the About sections</b>.</li>
   <li><b>Topic images</b> (no people) were generated with the Venice image tool in the same dark, copper-lit style, in <code>public/images/topics/</code>:
@@ -174,7 +251,7 @@ allowBuilds:                # format used by newer pnpm
   <li>Topic images are used in the full-width row, service cards, Services page and project-page headers.</li>
 </ul>
 
-<h2>9. Where to edit content</h2>
+<h2>10. Where to edit content</h2>
 <p>All text lives in <code>src/content/</code>, structured so it can move into the database later.</p>
 <table>
   <tr><th>What</th><th>File</th></tr>
@@ -187,17 +264,18 @@ allowBuilds:                # format used by newer pnpm
   <tr><td>Hover panels</td><td><code>src/components/PillarPanels.tsx</code></td></tr>
 </table>
 
-<h2>10. To fill in before launch</h2>
+<h2>11. To fill in before launch</h2>
 <div class="box todo">
 <ul>
-  <li><b>Phone number</b> is a placeholder (<code>+00 000 000 000</code>); social links point to <code>#</code>. Confirm <code>hello@aliceblade.com</code> is a real mailbox. → <code>site.ts</code></li>
+  <li><b>Phone number</b> is a placeholder (<code>+00 000 000 000</code>); social links point to <code>#</code>. <code>hello@aliceblade.com</code> cannot receive mail yet (no email service on the domain, see section 4). → <code>site.ts</code></li>
+  <li><b>The site is public</b>: these placeholders are visible to visitors until replaced. The "Sample" badges stay visible so nothing pretends to be real.</li>
   <li><b>Reviews</b> are samples and show a "Sample review" badge. Replace with real client quotes (with permission). Invented reviews are illegal in the EU, UK and US. → <code>reviews.ts</code></li>
   <li><b>Projects</b>: all except the Client Researcher Agent are samples with a "Sample" badge. Replace with real work. → <code>pillars.ts</code></li>
   <li><b>Prices</b> say "On request" until set. → <code>services.ts</code></li>
 </ul>
 </div>
 
-<h2>11. Database plan</h2>
+<h2>12. Database plan</h2>
 <p><b>Recommendation: Postgres on Neon</b> (created from Vercel → Storage → Neon), with <b>Drizzle ORM</b> in the code.</p>
 <ul>
   <li>One click in Vercel; connection keys are added automatically.</li>
@@ -214,11 +292,40 @@ allowBuilds:                # format used by newer pnpm
   <tr><td>Promo and content videos</td><td>Files on video hosting (Vercel Blob to start, or Mux for streaming); the <code>videos</code> table stores title, type (promo / content), platform, thumbnail, publish date, status</td></tr>
   <tr><td>Contact form</td><td><code>contact_messages</code> table</td></tr>
 </table>
+<h3>Neon free plan: is it enough?</h3>
+<p><b>Yes, for now.</b> Free plan (Neon documentation, December 2026): <b>1 GB storage</b> per project, <b>100 compute-hours</b> per month, 5 GB data transfer, <b>no overage charges</b>.</p>
+<ul>
+  <li>Everything stored is short text (tools, searches, leads, drafts, video details, messages). 1 GB holds hundreds of thousands of leads. Video files never go in the database.</li>
+  <li>The database switches off when idle and wakes on the next request; a small site uses a fraction of the 100 hours. The first request after a quiet period waits a moment (only actions like the contact form or a tool run, not page views).</li>
+  <li>If a limit is reached, the database pauses until next month or an upgrade. There is no surprise bill. Check usage in Neon monthly once the Client Researcher launches.</li>
+  <li><b>When to upgrade:</b> when the Client Researcher has regular paying users, move to the pay-as-you-go <b>Launch</b> plan (no monthly minimum). No code change needed.</li>
+</ul>
 <p class="muted">Alternative considered: Supabase (database + login + storage in one dashboard, also Postgres). Neon preferred for the simpler Vercel integration and replaceable parts.</p>
 <p class="muted">The database used in the earlier Vercel project could not be found on this computer. To check: Vercel → that project → Storage tab, or the host in its <code>DATABASE_URL</code> (<code>neon.tech</code> = Neon, <code>supabase.co</code> = Supabase).</p>
 
-<h2>12. Database: what is built</h2>
-<p>The database layer is installed and committed. <b>No database exists yet</b>, so the tables have not been created anywhere. That happens after the Neon database is created in Vercel (steps below).</p>
+<h2>13. Database: what is built</h2>
+<p><b>Status: created and working (14 December 2026).</b></p>
+<table>
+  <tr><th>Item</th><th>Value</th></tr>
+  <tr><td>Provider / plan</td><td>Neon Postgres via Vercel Storage, <b>free plan</b></td></tr>
+  <tr><td>Region</td><td>Frankfurt, <code>eu-central-1</code> (same area as the Vercel site)</td></tr>
+  <tr><td>Version</td><td>PostgreSQL 18</td></tr>
+  <tr><td>Connected environments</td><td>Production, Preview, Development</td></tr>
+  <tr><td>Tables</td><td>All 6 created with <code>pnpm db:migrate</code></td></tr>
+  <tr><td>Starting data</td><td>Client Researcher Agent in <code>tools</code> (status "coming soon"), via <code>pnpm db:seed</code></td></tr>
+  <tr><td>Test</td><td>A test message was written to <code>contact_messages</code> and deleted again: reading and writing work</td></tr>
+</table>
+
+<h3>Connection settings</h3>
+<p>Neon added its settings to Vercel automatically. They live in Vercel and in each computer's <code>.env.local</code> (pulled with <code>pnpm dlx vercel env pull .env.local</code>). <b>Never paste them anywhere or commit them.</b></p>
+<table>
+  <tr><th>Setting</th><th>Used for</th></tr>
+  <tr><td><code>DATABASE_URL</code></td><td>The website and the seed script (pooled connection)</td></tr>
+  <tr><td><code>DATABASE_URL_UNPOOLED</code></td><td>Migrations (direct connection, as Neon recommends). <code>drizzle.config.ts</code> uses it first.</td></tr>
+  <tr><td><code>POSTGRES_*</code>, <code>PG*</code></td><td>Same connection in other formats; not used by our code</td></tr>
+  <tr><td><code>NEON_AUTH_*</code>, <code>VITE_NEON_AUTH_URL</code></td><td><b>Neon Auth</b> (Neon's built-in login service), switched on automatically. Not used yet: an option for the login system (section 14).</td></tr>
+  <tr><td><code>AWS_*</code>, <code>NEON_AI_GATEWAY_*</code>, <code>NEON_DATA_API_URL</code></td><td>Other Neon add-ons switched on automatically; not used</td></tr>
+</table>
 
 <h3>Installed packages</h3>
 <table>
@@ -236,7 +343,7 @@ allowBuilds:                # format used by newer pnpm
   <tr><td><code>src/db/index.ts</code></td><td><code>getDb()</code>: connects on first use, so the site still builds without database settings</td></tr>
   <tr><td><code>src/db/seed.ts</code></td><td>Adds the Client Researcher tool (status "coming soon"); safe to run more than once</td></tr>
   <tr><td><code>drizzle/0000_init.sql</code></td><td>First migration: the SQL that creates all tables</td></tr>
-  <tr><td><code>drizzle.config.ts</code></td><td>drizzle-kit settings (reads <code>DATABASE_URL</code> from <code>.env.local</code>)</td></tr>
+  <tr><td><code>drizzle.config.ts</code></td><td>drizzle-kit settings (reads <code>DATABASE_URL_UNPOOLED</code>, else <code>DATABASE_URL</code>, from <code>.env.local</code>)</td></tr>
   <tr><td><code>.env.example</code></td><td>Shows the one setting needed: <code>DATABASE_URL</code></td></tr>
 </table>
 
@@ -250,9 +357,9 @@ allowBuilds:                # format used by newer pnpm
   <tr><td><code>videos</code></td><td>slug, title, description, category (promo / content), area of work, linked tool, platform, video URL, thumbnail URL, duration, status (draft / scheduled / published / archived), publish date</td></tr>
   <tr><td><code>contact_messages</code></td><td>name, email, company, topic, message, status (new / read / replied / archived)</td></tr>
 </table>
-<p class="muted">Every table has <code>created_at</code> and <code>updated_at</code>. Deleting a tool run also deletes its leads and drafts. Users, login and payments are not included yet: they depend on the open decisions in section 13.</p>
+<p class="muted">Every table has <code>created_at</code> and <code>updated_at</code>. Deleting a tool run also deletes its leads and drafts. Users, login and payments are not included yet: they depend on the open decisions in section 14.</p>
 
-<h3>First-time setup (either computer)</h3>
+<h3>First-time setup (already done, kept for reference)</h3>
 <pre># 1. In Vercel: project -> Storage -> Create -> Neon
 # 2. Copy the connection settings to this computer
 pnpm dlx vercel link
@@ -272,47 +379,57 @@ pnpm db:seed</pre>
   <tr><td><code>pnpm db:seed</code></td><td>Inserts the starting data</td></tr>
 </table>
 
-<h2>13. Open decisions</h2>
+<h2>14. Open decisions</h2>
 <div class="box">
 <ol>
   <li><b>How people pay for the tools:</b> monthly subscription, credits (pay per search), or free trial then paid?</li>
   <li><b>Login:</b> must people create an account to use the Client Researcher, or can they try one search without signing up?</li>
+  <li><b>Login system:</b> Better Auth (open source, users in our own tables) or <b>Neon Auth</b> (already switched on in the database, less code). To compare when building login.</li>
+  <li><b>Email for the domain:</b> which provider for <code>hello@aliceblade.com</code>, or use a different address.</li>
+  <li><b>Real details:</b> phone number, social media links, reviews and projects.</li>
   <li>(Optional) Regenerate the content-creation topic image without the "SANOX" brand.</li>
 </ol>
 </div>
 
-<h2>14. Next steps</h2>
+<h2>15. Next steps</h2>
 <ol>
-  <li>Answer the open decisions above.</li>
-  <li><s>Install the database layer and write the schema</s> — done (section 12).</li>
-  <li>Create the Neon database in Vercel, pull the keys locally, run <code>pnpm db:migrate</code> and <code>pnpm db:seed</code>.</li>
-  <li>Add users, login and payments (after the decisions), and connect the contact form to <code>contact_messages</code>.</li>
-  <li>Merge the <code>website-initial</code> branch into <code>main</code> so Vercel publishes the site.</li>
-  <li>Connect the domain (section 4) and replace the placeholders (section 10).</li>
+  <li><s>Install the database layer and write the schema</s> — done.</li>
+  <li><s>Merge into <code>main</code> and publish the site</s> — done (section 6).</li>
+  <li><s>Connect the domain aliceblade.com</s> — done (section 4).</li>
+  <li><s>Create the Neon database, run migrations and seed</s> — done (section 13).</li>
+  <li>Replace the placeholders: phone, social links, email (section 11).</li>
+  <li>Connect the contact form to the <code>contact_messages</code> table.</li>
+  <li>Answer the open decisions, then add users, login and payments.</li>
   <li>Build the Client Researcher Agent (AI provider suggested: Claude) as the first tool for sale.</li>
   <li>Later: the dashboard for promo and content videos.</li>
 </ol>
 
-<h2>15. Technical notes</h2>
+<h2>16. Technical notes</h2>
 <ul>
   <li><b>TypeScript is pinned to version 6</b> because the linter (typescript-eslint) does not yet support TypeScript 7.</li>
   <li>Tailwind 4: custom classes (<code>btn-primary</code>, <code>container-x</code>, …) are defined with <code>@utility</code> in <code>src/app/globals.css</code>, not <code>@layer components</code>.</li>
   <li>Tailwind 4 <code>hover:</code> styles only apply on devices with a mouse. The hover panels are therefore desktop-only by design; touch devices see the details always open.</li>
   <li>The mobile menu must stay <b>outside</b> the <code>&lt;header&gt;</code> element. The header uses a blur effect (<code>backdrop-filter</code>), which traps fixed-position children inside it; that was the cause of the broken menu.</li>
   <li>Breakpoints used: phones below 640 px (<code>sm</code>), tablets from 768 px (<code>md</code>), desktop from 1024 px (<code>lg</code>).</li>
-  <li>Node.js 24, pnpm 12.16.1, Next.js 16.5.</li>
+  <li><code>vercel.json</code> pins the framework to Next.js. Do not delete it: without it the Vercel project serves only static files and every page returns 404.</li>
+  <li>Several GitHub accounts may be logged in to the GitHub CLI. Pushing needs <b>KrenarLipo</b>; check with <code>gh auth status</code>.</li>
+  <li>Local Vercel link files (<code>.vercel/</code>) and <code>.env.local</code> are ignored by git and must be recreated on each computer (section 2, step 4).</li>
+  <li>Node.js 24, pnpm 12.16.1, Next.js 16.5, PostgreSQL 18 (Neon).</li>
 </ul>
 
-<h2>16. Git history</h2>
+<h2>17. Git history</h2>
 <table>
   <tr><th>Commit</th><th>Content</th></tr>
-  <tr><td><code>3e21829</code></td><td>Initial commit (README) — on <code>main</code></td></tr>
-  <tr><td><code>43d9120</code></td><td>The website and the first version of this backup — branch <code>website-initial</code></td></tr>
-  <tr><td><code>6eb6472</code></td><td>Database layer: Drizzle + Neon, schema, migration, seed — branch <code>website-initial</code></td></tr>
-  <tr><td><code>19d0f42</code></td><td>Backup PDF updated with the database work — branch <code>website-initial</code></td></tr>
-  <tr><td>latest</td><td>Mobile and tablet fixes, and this version of the backup — branch <code>website-initial</code></td></tr>
+  <tr><td><code>3e21829</code></td><td>Initial commit (README)</td></tr>
+  <tr><td><code>43d9120</code></td><td>The website and the first version of this backup</td></tr>
+  <tr><td><code>6eb6472</code></td><td>Database layer: Drizzle + Neon, schema, migration, seed</td></tr>
+  <tr><td><code>19d0f42</code></td><td>Backup updated with the database work</td></tr>
+  <tr><td><code>a52f772</code></td><td>Mobile and tablet fixes; backup updated</td></tr>
+  <tr><td><code>e5d7407</code></td><td><code>vercel.json</code>: tells Vercel the project is Next.js (fixed the 404)</td></tr>
+  <tr><td>latest</td><td>Migrations use the direct database connection; this version of the backup</td></tr>
 </table>
-<p class="muted">This PDF is generated from <code>docs/project-backup.html</code>. To update it, edit that file and print it to PDF from a browser (or headless Chrome).</p>
+<p>All commits are on <code>main</code> (live). <code>website-initial</code> was the working branch before going live and is no longer needed.</p>
+<p class="muted">This PDF (<code>docs/project-backup.pdf</code>) is generated from <code>docs/project-backup.html</code>. To update it, edit that file and print it to PDF from a browser (or headless Chrome).</p>
 
 </body>
 </html>
