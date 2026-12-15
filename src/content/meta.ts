@@ -5,9 +5,9 @@ export type PageMeta = { title: string; description: string };
 
 export const metaEn: Record<"home" | "about" | "services" | "contact", PageMeta> = {
   home: {
-    title: "Content Creator & AI Marketing in Tirana | Alice Blade",
+    title: "Marketing, Influencers & AI Lead Generation | Alice Blade",
     description:
-      "Alice Blade creates content, builds AI agents and runs growth marketing for businesses in Tirana, Albania and beyond. Book a free discovery call today.",
+      "Digital marketing, influencer content and AI lead generation from Tirana, Albania. Alice Blade helps businesses get seen and win new clients. Book a free call.",
   },
   about: {
     title: "About Alice Blade – Content Creator & AI Agent Developer",
@@ -15,9 +15,9 @@ export const metaEn: Record<"home" | "about" | "services" | "contact", PageMeta>
       "Meet Alice Blade, a content creator, AI agent developer and marketing strategist based in Tirana, Albania. See how she works and book a free call.",
   },
   services: {
-    title: "Content, AI Agents & Marketing Services | Alice Blade",
+    title: "Marketing, Influencer & AI Agent Services | Alice Blade",
     description:
-      "Content creation packages, custom AI agents and growth marketing from Alice Blade in Tirana, Albania. Compare the services and book a free discovery call.",
+      "Influencer and content packages, AI lead generation agents and digital marketing from Alice Blade in Tirana, Albania. Compare services and book a free call.",
   },
   contact: {
     title: "Contact Alice Blade – Book a Free Discovery Call in Tirana",

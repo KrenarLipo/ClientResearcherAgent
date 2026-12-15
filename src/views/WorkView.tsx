@@ -137,6 +137,11 @@ export function WorkView({ locale, slug }: { locale: Locale; slug: string }) {
                     <span className="font-semibold">{w.result} </span>
                     {project.outcome}
                   </div>
+                  {project.link && (
+                    <Link href={href(project.link.path)} className="link-arrow mt-6 text-copper">
+                      {project.link.label} <span aria-hidden="true">→</span>
+                    </Link>
+                  )}
                   <ul className="mt-6 flex flex-wrap gap-2">
                     {project.tags.map((tag) => (
                       <li key={tag} className="bg-ink/5 px-3 py-1 text-xs text-ink/70">

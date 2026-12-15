@@ -5,7 +5,7 @@ import type { Service, Step } from "./services";
 export const servicesSq: Service[] = [
   {
     title: "Paketë Përmbajtjeje",
-    serviceType: "Krijim përmbajtjeje",
+    serviceType: "Influencer marketing dhe krijim përmbajtjeje",
     pillar: "content-creation",
     image: "/images/topics/content-creation.jpg",
     imageAlt: "Kamerë, dritë unazore dhe telefon mbi gimbal, gati për të filmuar video të shkurtra për një paketë përmbajtjeje",
@@ -15,7 +15,7 @@ export const servicesSq: Service[] = [
   },
   {
     title: "Agjent AI i Personalizuar",
-    serviceType: "Zhvillim agjentësh AI",
+    serviceType: "Gjetja e klientëve me AI dhe zhvillim agjentësh AI",
     pillar: "ai-agents",
     image: "/images/topics/ai-agents.jpg",
     imageAlt: "Laptop që shfaq një rrjet nyjesh të lidhura, që përfaqëson një agjent AI të ndërtuar për një detyrë biznesi",
@@ -25,7 +25,7 @@ export const servicesSq: Service[] = [
   },
   {
     title: "Marketing Rritjeje",
-    serviceType: "Marketing rritjeje",
+    serviceType: "Marketing dixhital",
     pillar: "marketing",
     image: "/images/topics/marketing.jpg",
     imageAlt: "Tablet me grafik rritjeje pranë një moodboard-i fushate dhe një skice funneli shitjesh për marketing rritjeje",

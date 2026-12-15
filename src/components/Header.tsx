@@ -57,7 +57,7 @@ export function Header({ locale }: { locale: Locale }) {
         <div className="container-x flex items-center justify-between">
           <Logo tone="light" href={localePath(locale, "/")} label={t.common.logoLabel} />
 
-          <nav className="hidden items-center gap-8 lg:flex" aria-label={t.common.mainNav}>
+          <nav className="hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-8" aria-label={t.common.mainNav}>
             {nav.map((item) => {
               const active = pathname === item.href;
               return (

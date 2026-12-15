@@ -26,7 +26,15 @@ const areaServed = [
   { "@type": "Country", name: site.areaServed.country },
 ];
 
-const knowsAbout = ["Content creation", "Short-form video", "AI agent development", "Marketing automation", "Growth marketing"];
+const knowsAbout = [
+  "Digital marketing",
+  "Social media marketing",
+  "Influencer marketing",
+  "Content creation",
+  "AI lead generation",
+  "AI agent development",
+  "Customer research",
+];
 
 const sameAs = site.socials.map((s) => s.href);
 
@@ -143,4 +151,20 @@ export function projectWorks(locale: Locale, pillar: Pillar) {
     creator: { "@id": ids.person },
     ...(p.status && { creativeWorkStatus: p.status }),
   }));
+}
+
+/** The Client Researcher Agent as a software product (no price or rating until they exist). */
+export function softwareApp(locale: Locale, path: string, name: string, description: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name,
+    description,
+    url: url(locale, path),
+    applicationCategory: "BusinessApplication",
+    applicationSubCategory: "AI lead generation",
+    operatingSystem: "Web",
+    inLanguage: locale,
+    publisher: { "@id": ids.business },
+  };
 }

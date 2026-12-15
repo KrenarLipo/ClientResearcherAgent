@@ -9,12 +9,12 @@ export const pillarsSq: Pillar[] = [
   {
     slug: "content-creation",
     number: "01",
-    title: "Krijim Përmbajtjeje",
-    seoTitle: "Krijim Përmbajtjeje – Reels, TikTok & Shorts | Alice Blade",
+    title: "Përmbajtje & Influencer Marketing",
+    seoTitle: "Influencer Marketing & Përmbajtje në Tiranë | Alice Blade",
     seoDescription:
-      "Video të shkurtra, fotografi brandi dhe tekste për rrjete sociale nga Alice Blade, krijuese përmbajtjeje në Tiranë, Shqipëri. Rezervoni një takim falas.",
+      "Influencer marketing, Reels, TikTok dhe video UGC nga Alice Blade në Tiranë. Përmbajtje që i bën njerëzit t'ju ndjekin, t'ju besojnë dhe të blejnë. Na shkruani.",
     kicker: "Bëhuni të dukshëm për njerëzit e duhur",
-    ctaTitle: "Ju duhet ndihmë me përmbajtjen?",
+    ctaTitle: "Ju duhet ndihmë me përmbajtjen ose me influencerët?",
     intro:
       "Video të shkurtra, fotografi dhe tekste që e bëjnë brandin të njohur dhe u japin njerëzve një arsye për t'ju ndjekur.",
     description:
@@ -23,7 +23,9 @@ export const pillarsSq: Pillar[] = [
     imageAlt:
       "Studio për krijim përmbajtjeje me kamerë mbi trekëmbësh, dritë unazore dhe telefon mbi gimbal për të filmuar Reels dhe TikTok",
     capabilities: [
+      "Fushata me influencerë",
       "Video të shkurtra (Reels, TikTok, Shorts)",
+      "Video UGC për reklama",
       "Drejtim i fotografisë së brandit",
       "Kalendar dhe strategji përmbajtjeje",
       "Copywriting për rrjete sociale dhe web",
@@ -46,6 +48,11 @@ export const pillarsSq: Pillar[] = [
         problem: "Brandi duket ndryshe në çdo platformë.",
         approach:
           "Një stil vizual i qartë, një ton komunikimi dhe formate të përcaktuara për Reels, TikTok, YouTube Shorts dhe LinkedIn, që njerëzit t'ju njohin kudo që ju shohin.",
+      },
+      {
+        problem: "Bashkëpunimet me influencerë nuk sjellin shitje.",
+        approach:
+          "Fushatat me influencerë planifikohen sipas klientëve tuaj: krijues që kanë audiencën që ju duhet, një brief i qartë për çdo bashkëpunim dhe linke ose kode të gjurmueshme, që të shihni cilat bashkëpunime sjellin shitje dhe cilat vetëm pëlqime.",
       },
       {
         problem: "Nuk e dini kurrë çfarë të postoni më pas.",
@@ -73,9 +80,9 @@ export const pillarsSq: Pillar[] = [
     slug: "ai-agents",
     number: "02",
     title: "Zhvillim Agjentësh AI",
-    seoTitle: "Agjentë AI për Biznese të Vogla në Shqipëri | Alice Blade",
+    seoTitle: "Agjentë AI për Gjetjen e Klientëve në Shqipëri | Alice Blade",
     seoDescription:
-      "Agjentë AI për kërkim klientësh, mesazhe dhe mbështetje klientësh, të ndërtuar nga Alice Blade në Tiranë, Shqipëri. Njihuni me Client Researcher Agent.",
+      "Agjentë AI që gjejnë klientë të rinj, studiojnë bizneset dhe shkruajnë mesazhe, nga Alice Blade në Tiranë. Njihuni me Client Researcher Agent dhe na shkruani.",
     kicker: "Lëreni AI-në të bëjë punën e përsëritur",
     ctaTitle: "Doni një agjent AI për biznesin tuaj?",
     intro:
@@ -139,16 +146,17 @@ export const pillarsSq: Pillar[] = [
         outcome: "Po ndërtohet tani. Do të jetë i disponueshëm në këtë faqe.",
         tags: ["Agjent AI", "Gjenerim klientësh", "Mesazhe"],
         status: "Në zhvillim",
+        link: { label: "Shihni agjentin AI për gjetjen e klientëve", path: "/ai-lead-generation" },
       },
     ],
   },
   {
     slug: "marketing",
     number: "03",
-    title: "Marketing",
-    seoTitle: "Marketing Rritjeje – Fushata & Funnel Shitjesh | Alice Blade",
+    title: "Marketing Dixhital",
+    seoTitle: "Marketing Dixhital në Tiranë – Social Media | Alice Blade",
     seoDescription:
-      "Marketing rritjeje nga Alice Blade në Tiranë: strategji, fushata në rrjete sociale, faqe uljeje dhe email që i kthejnë ndjekësit në klientë. Rezervoni takim.",
+      "Marketing dixhital nga Alice Blade në Tiranë: marketing në rrjete sociale, reklama me pagesë, faqe uljeje dhe email që i kthejnë ndjekësit në klientë.",
     kicker: "Ktheni vëmendjen në klientë",
     ctaTitle: "Ju duhet ndihmë me marketingun?",
     intro:

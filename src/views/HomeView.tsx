@@ -78,10 +78,16 @@ export function HomeView({ locale }: { locale: Locale }) {
               aria-hidden="true"
             />
             <HeroSlider alts={t.slides} showPhotoLabel={t.common.showPhoto} />
-            <div className="absolute bottom-0 left-0 bg-paper px-5 py-3.5 text-ink shadow-xl lg:-bottom-6 lg:-left-6 lg:px-6 lg:py-4">
-              <p className="eyebrow text-copper">{t.home.nowBuilding}</p>
-              <p className="mt-1 font-serif text-lg lg:text-xl">{t.home.nowBuildingName}</p>
-            </div>
+            <Link
+              href={href("/ai-lead-generation")}
+              className="group absolute bottom-0 left-0 bg-paper px-5 py-3.5 text-ink shadow-xl transition-colors hover:bg-paper-deep lg:-bottom-6 lg:-left-6 lg:px-6 lg:py-4"
+            >
+              <span className="eyebrow block text-copper">{t.home.nowBuilding}</span>
+              <span className="mt-1 block font-serif text-lg lg:text-xl">
+                {t.home.nowBuildingName}{" "}
+                <span className="inline-block transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+              </span>
+            </Link>
           </div>
         </div>
       </section>

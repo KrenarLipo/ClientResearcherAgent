@@ -7,18 +7,19 @@ import type { Locale } from "@/i18n";
 
 const en = {
   site: {
-    roles: ["Content Creator", "AI Agent Developer", "Marketing Strategist"],
+    roles: ["Digital Marketing", "Influencer & Content", "AI Lead Generation"],
     tagline: "Content that gets seen. AI that does the work. Marketing that brings clients.",
     description:
-      "Alice Blade creates content, builds AI agents and runs marketing for businesses in Tirana, Albania and beyond that want more customers.",
+      "Alice Blade offers digital marketing, influencer marketing and AI lead generation for businesses in Tirana, Albania and beyond that want more customers.",
     // Service area: keep this wording identical everywhere (and on the Google Business Profile).
     serviceArea: "Tirana, Albania",
     location: "Based in Tirana, Albania · Remote projects welcome",
   },
   nav: [
-    { label: "Content", path: "/work/content-creation" },
+    { label: "Influencer", path: "/work/content-creation" },
     { label: "AI Agents", path: "/work/ai-agents" },
     { label: "Marketing", path: "/work/marketing" },
+    { label: "AI Lead Agent", path: "/ai-lead-generation" },
     { label: "Services", path: "/services" },
     { label: "About", path: "/about" },
   ],
@@ -187,17 +188,18 @@ export type Ui = typeof en;
 
 const sq: Ui = {
   site: {
-    roles: ["Krijuese Përmbajtjeje", "Zhvilluese Agjentësh AI", "Eksperte Marketingu"],
+    roles: ["Marketing Dixhital", "Influencer & Përmbajtje", "Klientë të Rinj me AI"],
     tagline: "Përmbajtje që shihet. AI që e bën punën. Marketing që sjell klientë.",
     description:
-      "Alice Blade krijon përmbajtje, ndërton agjentë AI dhe drejton marketingun për biznese në Tiranë, Shqipëri dhe më gjerë që duan më shumë klientë.",
+      "Alice Blade ofron marketing dixhital, influencer marketing dhe gjetjen e klientëve me AI për biznese në Tiranë, Shqipëri dhe më gjerë që duan më shumë klientë.",
     serviceArea: "Tiranë, Shqipëri",
     location: "Me bazë në Tiranë, Shqipëri · Pranoj edhe projekte në distancë",
   },
   nav: [
-    { label: "Përmbajtje", path: "/work/content-creation" },
+    { label: "Influencer", path: "/work/content-creation" },
     { label: "Agjentë AI", path: "/work/ai-agents" },
     { label: "Marketing", path: "/work/marketing" },
+    { label: "Gjej Klientë", path: "/ai-lead-generation" },
     { label: "Shërbime", path: "/services" },
     { label: "Rreth meje", path: "/about" },
   ],

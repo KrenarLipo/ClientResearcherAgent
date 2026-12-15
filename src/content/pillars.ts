@@ -15,6 +15,8 @@ export type Project = {
   tags: string[];
   /** Shown as a badge, e.g. "In development". */
   status?: string;
+  /** Optional page with more detail, e.g. the product page. */
+  link?: { label: string; path: string };
 };
 
 export type Pillar = {
@@ -45,19 +47,21 @@ export const pillarsEn: Pillar[] = [
   {
     slug: "content-creation",
     number: "01",
-    title: "Content Creation",
-    seoTitle: "Content Creation – Reels, TikTok & Shorts | Alice Blade",
+    title: "Content & Influencer Marketing",
+    seoTitle: "Influencer Marketing & Content Creation | Alice Blade",
     seoDescription:
-      "Short-form video, brand photography and social copy by Alice Blade, a content creator in Tirana, Albania. See how she works and book a free content call.",
+      "Influencer marketing, Reels, TikTok and UGC video from Alice Blade in Tirana, Albania. Content that makes people follow, trust and buy. Book a free call today.",
     kicker: "Be seen by the right people",
-    ctaTitle: "Need help with content creation?",
+    ctaTitle: "Need help with content or influencer marketing?",
     intro: "Short-form video, photography and copy that make a brand recognisable and give people a reason to follow.",
     description:
       "I plan, shoot, write and publish content that fits each platform: Reels, TikTok, YouTube Shorts, LinkedIn and websites. Every piece has one job: move a viewer one step closer to becoming a customer.",
     image: "/images/topics/content-creation.jpg",
     imageAlt: "Content creation studio with a camera on a tripod, a ring light and a smartphone on a gimbal for filming Reels and TikToks",
     capabilities: [
+      "Influencer marketing campaigns",
       "Short-form video (Reels, TikTok, Shorts)",
+      "UGC videos for ads",
       "Brand photography direction",
       "Content calendars & strategy",
       "Copywriting for social & web",
@@ -80,6 +84,11 @@ export const pillarsEn: Pillar[] = [
         problem: "Your brand looks different on every platform.",
         approach:
           "A clear visual style, tone of voice and set of formats for Reels, TikTok, YouTube Shorts and LinkedIn, so people recognise you wherever they see you.",
+      },
+      {
+        problem: "Influencer collaborations don't bring sales.",
+        approach:
+          "Influencer campaigns are planned around your customers: creators whose audience matches yours, a clear brief for each collaboration, and tracked links or codes, so you see which partnerships bring sales and which only bring likes.",
       },
       {
         problem: "You never know what to post next.",
@@ -107,9 +116,9 @@ export const pillarsEn: Pillar[] = [
     slug: "ai-agents",
     number: "02",
     title: "AI Agent Development",
-    seoTitle: "AI Agent Development for Small Businesses | Alice Blade",
+    seoTitle: "AI Agents for Lead Generation & Research | Alice Blade",
     seoDescription:
-      "Custom AI agents for lead research, outreach and customer support, built by Alice Blade in Tirana, Albania. See the Client Researcher Agent. Book a call.",
+      "AI agents that find leads, research potential clients and draft outreach, built by Alice Blade in Tirana, Albania. See our Client Researcher Agent. Book a call.",
     kicker: "Let AI do the repetitive work",
     ctaTitle: "Want an AI agent for your business?",
     intro: "Custom AI agents that research, write, answer and follow up, so a small team can do the work of a large one.",
@@ -171,16 +180,17 @@ export const pillarsEn: Pillar[] = [
         outcome: "Being built now. It will be available on this site.",
         tags: ["AI agent", "Lead generation", "Outreach"],
         status: "In development",
+        link: { label: "See the AI lead generation agent", path: "/ai-lead-generation" },
       },
     ],
   },
   {
     slug: "marketing",
     number: "03",
-    title: "Marketing",
-    seoTitle: "Growth Marketing – Campaigns & Sales Funnels | Alice Blade",
+    title: "Digital Marketing",
+    seoTitle: "Digital Marketing in Tirana – Social & Ads | Alice Blade",
     seoDescription:
-      "Growth marketing by Alice Blade in Tirana, Albania: strategy, paid social campaigns, landing pages and email that turn attention into customers. Book a call.",
+      "Digital marketing from Alice Blade in Tirana, Albania: social media marketing, paid ads, landing pages and email that turn attention into customers. Contact us.",
     kicker: "Turn attention into customers",
     ctaTitle: "Need help with marketing?",
     intro: "Strategy, campaigns and funnels that connect your content to sales, measured on results instead of likes.",

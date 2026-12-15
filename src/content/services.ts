@@ -15,7 +15,7 @@ export type Service = {
 export const servicesEn: Service[] = [
   {
     title: "Content Package",
-    serviceType: "Content creation",
+    serviceType: "Influencer and content marketing",
     pillar: "content-creation",
     image: "/images/topics/content-creation.jpg",
     imageAlt: "Camera, ring light and smartphone on a gimbal set up to film short-form video for a content package",
@@ -25,7 +25,7 @@ export const servicesEn: Service[] = [
   },
   {
     title: "Custom AI Agent",
-    serviceType: "AI agent development",
+    serviceType: "AI lead generation and AI agent development",
     pillar: "ai-agents",
     image: "/images/topics/ai-agents.jpg",
     imageAlt: "Laptop showing a network of connected nodes, representing a custom AI agent built for a business task",
@@ -35,7 +35,7 @@ export const servicesEn: Service[] = [
   },
   {
     title: "Growth Marketing",
-    serviceType: "Growth marketing",
+    serviceType: "Digital marketing",
     pillar: "marketing",
     image: "/images/topics/marketing.jpg",
     imageAlt: "Tablet with a rising growth chart next to a campaign moodboard and a sales funnel sketch for growth marketing",

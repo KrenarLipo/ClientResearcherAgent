@@ -4,9 +4,9 @@ import type { PageMeta } from "./meta";
 
 export const metaSq: Record<"home" | "about" | "services" | "contact", PageMeta> = {
   home: {
-    title: "Përmbajtje, Agjentë AI & Marketing në Tiranë | Alice Blade",
+    title: "Marketing Dixhital, Influencer & Klientë me AI | Alice Blade",
     description:
-      "Alice Blade krijon përmbajtje, ndërton agjentë AI dhe drejton marketing për biznese në Tiranë dhe në gjithë Shqipërinë. Rezervoni një telefonatë falas sot.",
+      "Marketing dixhital, influencer marketing dhe gjetja e klientëve me AI nga Tirana. Alice Blade i ndihmon bizneset të shihen dhe të fitojnë klientë. Na shkruani.",
   },
   about: {
     title: "Rreth Alice Blade – Krijuese Përmbajtjeje & Agjentë AI",
@@ -14,9 +14,9 @@ export const metaSq: Record<"home" | "about" | "services" | "contact", PageMeta>
       "Njihuni me Alice Blade, krijuese përmbajtjeje, zhvilluese agjentësh AI dhe eksperte marketingu në Tiranë, Shqipëri. Shihni si punon dhe rezervoni një takim.",
   },
   services: {
-    title: "Shërbime: Përmbajtje, Agjentë AI & Marketing | Alice Blade",
+    title: "Shërbime: Marketing, Influencer & Agjentë AI | Alice Blade",
     description:
-      "Paketa përmbajtjeje, agjentë AI të personalizuar dhe marketing rritjeje nga Alice Blade në Tiranë, Shqipëri. Krahasoni shërbimet dhe rezervoni një takim falas.",
+      "Paketa influencer dhe përmbajtjeje, agjentë AI për gjetjen e klientëve dhe marketing dixhital nga Alice Blade në Tiranë. Krahasoni shërbimet dhe na kontaktoni.",
   },
   contact: {
     title: "Kontakt – Rezervoni një Takim Falas në Tiranë | Alice Blade",
