@@ -20,6 +20,6 @@ export const site = {
   countryCode: "AL",
   areaServed: { city: "Tirana", country: "Albania" },
   // Date the content was last updated; used as <lastmod> in the sitemap.
-  updated: "2026-12-14",
+  updated: "2026-12-16",
   socials: [] as { label: string; href: string }[],
 };

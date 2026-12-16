@@ -6,7 +6,7 @@ import { localePath, type Locale } from "@/i18n";
 
 export function Footer({ locale }: { locale: Locale }) {
   const t = ui[locale];
-  const links = [...t.nav, { label: t.common.contact, path: "/contact" }];
+  const links = [...t.nav, ...t.footerExtra, { label: t.common.contact, path: "/contact" }];
 
   return (
     <footer className="bg-ink text-paper">

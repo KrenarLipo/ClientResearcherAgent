@@ -75,6 +75,7 @@ export function LeadAgentView({ locale }: { locale: Locale }) {
           <h2 className="mt-4 max-w-3xl font-serif text-4xl leading-tight md:text-5xl">
             <Rich text={c.featuresTitle} />
           </h2>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/70">{c.featuresIntro}</p>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 md:mt-14 lg:grid-cols-4">
             {c.features.map((f, i) => (
               <div key={f.title} className="border-t border-line pt-6">
@@ -92,7 +93,7 @@ export function LeadAgentView({ locale }: { locale: Locale }) {
         <div className="container-x">
           <p className="eyebrow text-copper-light">{c.howEyebrow}</p>
           <h2 className="mt-4 font-serif text-4xl md:text-5xl">{c.howTitle}</h2>
-          <ol className="mt-10 grid gap-8 md:mt-14 md:grid-cols-3 md:gap-10">
+          <ol className="mt-10 grid gap-8 sm:grid-cols-2 md:mt-14 lg:grid-cols-5 lg:gap-8">
             {c.steps.map((step, i) => (
               <li key={step.title} className="border-t border-paper/20 pt-6">
                 <span className="font-serif text-4xl text-copper-light">0{i + 1}</span>
@@ -101,6 +102,50 @@ export function LeadAgentView({ locale }: { locale: Locale }) {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* Example workflow */}
+      <section className="py-16 md:py-28">
+        <div className="container-x grid gap-10 md:grid-cols-[1fr_2fr] md:gap-16">
+          <div>
+            <p className="eyebrow text-copper">{c.example.eyebrow}</p>
+            <h2 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">{c.example.title}</h2>
+            <p className="mt-6 text-sm italic text-ink/60">{c.example.note}</p>
+          </div>
+          <ol className="divide-y divide-line border-y border-line">
+            {c.example.steps.map((s) => (
+              <li key={s.label} className="grid gap-2 py-6 sm:grid-cols-[10rem_1fr] sm:gap-6">
+                <span className="eyebrow pt-1 text-copper">{s.label}</span>
+                <p className="leading-relaxed text-ink/80">{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* What you receive + pricing */}
+      <section className="bg-paper-deep py-16 md:py-24">
+        <div className="container-x grid gap-10 md:grid-cols-[1.6fr_1fr] md:gap-16">
+          <div>
+            <p className="eyebrow text-copper">{c.deliverables.eyebrow}</p>
+            <h2 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">{c.deliverables.title}</h2>
+            <ul className="mt-8 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+              {c.deliverables.items.map((item) => (
+                <li key={item} className="flex gap-3 leading-relaxed text-ink/80">
+                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-copper" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="self-start border border-line bg-paper p-6 sm:p-8">
+            <h2 className="font-serif text-3xl">{c.pricing.title}</h2>
+            <p className="mt-4 leading-relaxed text-ink/75">{c.pricing.text}</p>
+            <Link href={localePath(locale, "/contact")} className="btn-primary mt-6">
+              {c.ctaDemo}
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -148,6 +193,22 @@ export function LeadAgentView({ locale }: { locale: Locale }) {
       </section>
 
       <FaqSection faqs={c.faqs} eyebrow="FAQ" title={c.faqTitle} />
+
+      {/* Related pages */}
+      <nav aria-label={c.related.title} className="border-t border-line">
+        <div className="container-x py-12 md:py-16">
+          <p className="eyebrow text-copper">{c.related.title}</p>
+          <ul className="mt-6 grid gap-3 md:grid-cols-2 md:gap-4">
+            {c.related.links.map((l) => (
+              <li key={l.path}>
+                <Link href={localePath(locale, l.path)} className="link-arrow text-ink hover:text-copper">
+                  {l.label} <span aria-hidden="true">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
 
       <ContactCta locale={locale} title={c.ctaTitle} />
     </>

@@ -168,3 +168,40 @@ export function softwareApp(locale: Locale, path: string, name: string, descript
     publisher: { "@id": ids.business },
   };
 }
+
+/** One local service page (Albanian service pages), linked to the business (a LocalBusiness). */
+export function localService(locale: Locale, path: string, name: string, serviceType: string, description: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name,
+    serviceType,
+    description,
+    url: url(locale, path),
+    inLanguage: locale,
+    provider: { "@id": ids.business },
+    areaServed,
+  };
+}
+
+/** A blog article, written by Alice Blade and published by the business. */
+export function article(
+  locale: Locale,
+  path: string,
+  post: { title: string; description: string; datePublished: string; dateModified: string; image: string },
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description,
+    image: `${site.url}${post.image}`,
+    datePublished: post.datePublished,
+    dateModified: post.dateModified,
+    inLanguage: locale,
+    url: url(locale, path),
+    mainEntityOfPage: url(locale, path),
+    author: { "@type": "Person", "@id": ids.person, name: site.name, url: url(locale, "/about") },
+    publisher: { "@id": ids.business },
+  };
+}

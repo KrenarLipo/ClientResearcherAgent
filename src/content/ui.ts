@@ -23,6 +23,8 @@ const en = {
     { label: "Services", path: "/services" },
     { label: "About", path: "/about" },
   ],
+  /** Extra footer links that are not in the main menu. */
+  footerExtra: [] as { label: string; path: string }[],
   common: {
     contact: "Contact",
     bookCall: "Book a free call",
@@ -203,6 +205,7 @@ const sq: Ui = {
     { label: "Shërbime", path: "/services" },
     { label: "Rreth meje", path: "/about" },
   ],
+  footerExtra: [{ label: "Blog", path: "/blog" }],
   common: {
     contact: "Kontakt",
     bookCall: "Rezervo takim falas",

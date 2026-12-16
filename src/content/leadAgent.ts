@@ -13,14 +13,14 @@ export const leadAgentPath = "/ai-lead-generation";
 const en = {
   seoTitle: "AI Lead Generation Agent – Find New Clients | Alice Blade",
   seoDescription:
-    "The Client Researcher Agent finds businesses that fit your ideal customer, researches them and drafts personal outreach. Join early access for free today.",
+    "AI lead generation agent that finds businesses matching your ideal customer, researches each one and drafts personal outreach. Join early access for free.",
   navLabel: "AI Lead Agent",
   breadcrumb: "AI lead generation",
   eyebrow: "Client Researcher Agent · Early access",
   title: "Find your next clients with an *AI lead generation agent*.",
   lead: "Tell the agent who your ideal customer is. It finds matching businesses, researches their website and social media, and prepares a personal first message for each one, ready for you to review and send.",
   ctaJoin: "Join early access",
-  ctaDemo: "Book a demo call",
+  ctaDemo: "Book a free call",
   status: "In development",
   featuresEyebrow: "What it does",
   featuresTitle: "Customer research that used to take *hours*, done for you.",
@@ -43,28 +43,36 @@ const en = {
     },
   ],
   howEyebrow: "How it works",
-  howTitle: "From ideal customer to ready-to-send messages",
+  howTitle: "How AI lead generation works, step by step",
   steps: [
     {
       title: "Describe your ideal customer",
-      text: "Business type, location, size and what you offer them. The clearer the description, the better the leads.",
+      text: "Business type, location, size and what you offer them, for example \"restaurants in Tirana without online booking\".",
     },
     {
-      title: "The agent does the research",
-      text: "It finds businesses that match, studies each one and scores how well it fits your offer.",
+      title: "The agent finds matching businesses",
+      text: "It searches public sources such as Google listings, websites and social media, and builds a list of businesses that fit.",
     },
     {
-      title: "Review, approve and send",
-      text: "You get a list of leads with a summary and a draft message for each. Nothing is sent without your approval.",
+      title: "It researches each business",
+      text: "It reads each website and public social profile and writes a short summary of what the business does and where it could need you.",
+    },
+    {
+      title: "It scores the fit and finds contacts",
+      text: "Each lead gets a fit score with a one-line reason, plus the contact details the business publishes itself.",
+    },
+    {
+      title: "You review, approve and send",
+      text: "Every lead comes with a personal draft message. You edit what you want and decide who to contact. Nothing is sent without you.",
     },
   ],
   forEyebrow: "Who it's for",
   forTitle: "Built for businesses that *sell to other businesses*",
   audiences: [
+    { title: "Small businesses", text: "Owners who sell to other businesses and have no time to search for new clients every week." },
     { title: "Agencies & freelancers", text: "Marketing, web, design and video studios looking for their next clients." },
-    { title: "B2B services", text: "Accountants, consultants, IT and software companies, suppliers and wholesalers." },
-    { title: "Sales teams", text: "Teams that spend more time researching prospects than talking to them." },
-    { title: "Local businesses", text: "Companies that sell to other businesses in their city or region, in Albania or abroad." },
+    { title: "Real estate", text: "Agencies and developers looking for investors, companies relocating staff or local business partners." },
+    { title: "B2B services", text: "Accountants, consultants, IT companies, suppliers and wholesalers that sell to other companies." },
   ],
   whyEyebrow: "Why an AI agent",
   whyTitle: "Better than a bought list of contacts",
@@ -92,45 +100,86 @@ const en = {
     invalid: "Please enter your name and a valid email address.",
     privacy: "We only use your details to contact you about the Client Researcher Agent. No spam.",
   },
-  faqTitle: "Questions about the AI lead agent",
+  faqTitle: "Questions about AI lead generation",
   faqs: [
     {
-      q: "What is an AI lead generation agent?",
-      a: "It is software that does the research a salesperson would do by hand: it finds businesses that match your ideal customer, studies their website and social media, and prepares a personal first message for each one. You review the results and decide who to contact.",
+      q: "What is AI lead generation?",
+      a: "AI lead generation means using AI to do the research a salesperson would do by hand: finding businesses that match your ideal customer, studying them and preparing a personal first message. You review the results and decide who to contact.",
     },
     {
-      q: "Which businesses can it find?",
-      a: "Any type of business that has a public presence online, such as a website, a Google listing or social media profiles. You choose the business type and the area, in Albania or in other countries.",
+      q: "How is it different from buying a lead list?",
+      a: "A bought list is a fixed set of contacts that is often out of date and shared with other buyers. The agent researches fresh, public information for your exact criteria every time you run it, and explains why each business fits.",
+    },
+    {
+      q: "Which industries does it work for?",
+      a: "Any business that sells to other businesses with a public presence online: agencies, B2B services, suppliers, real estate, software and more. You choose the business type and the area, in Albania or in other countries.",
     },
     {
       q: "Does it send messages automatically?",
       a: "No. The agent prepares the research and draft messages, and you approve and send them yourself. This keeps your outreach personal and under your control.",
     },
     {
-      q: "Where does the information come from?",
-      a: "Only from information businesses publish themselves: their websites, public social media profiles and public business listings. It does not buy or use private data.",
+      q: "Where does the data come from, and is it allowed?",
+      a: "Only from information businesses publish themselves: websites, public social media profiles and public business listings. It does not buy or use private data. You remain responsible for following the email and privacy rules of the country you contact.",
     },
     {
       q: "When can I use it and how much will it cost?",
-      a: "The agent is in development. Join the early-access list to be among the first to test it. Prices will be announced before the public launch, and early-access testers will hear first.",
+      a: "The agent is in development. Join the early-access list to be among the first to test it. Prices will be announced before the public launch, and early-access members will hear first.",
     },
   ] satisfies Faq[],
   ctaTitle: "Want a lead research agent built for your business?",
+  featuresIntro:
+    "The Client Researcher Agent is AI automation for lead generation: it does the slow research part of sales, so you can spend your time talking to the businesses most likely to buy.",
+  example: {
+    eyebrow: "Example workflow",
+    title: "A web agency in Tirana looking for restaurants",
+    note: "An illustration of how a search works, not a client case.",
+    steps: [
+      { label: "You enter", text: "\"Restaurants and cafés in Tirana with no online booking on their website. I offer websites with table reservations.\"" },
+      { label: "The agent finds", text: "Restaurants and cafés in Tirana from public listings, each with its website and social media profiles." },
+      { label: "It researches", text: "It checks every website for a booking option and reads the Instagram profile, then notes which places post often but still take bookings only by phone." },
+      { label: "You receive", text: "A list with a summary and fit score for each place, and a short message that mentions their busy Instagram and offers online booking. You pick who to contact." },
+    ],
+  },
+  deliverables: {
+    eyebrow: "What you receive",
+    title: "Everything you need to start the conversation",
+    items: [
+      "A list of businesses that match your ideal customer",
+      "Website, location and public contact details for each one",
+      "A short summary of what each business does",
+      "A fit score with the reason behind it",
+      "A personal draft email or direct message for each lead",
+      "A spreadsheet export to use in your own CRM",
+    ],
+  },
+  pricing: {
+    title: "Pricing",
+    text: "Prices will be announced before the public launch. Join early access to hear first, or book a free call if you want a lead research agent built for your own business now.",
+  },
+  related: {
+    title: "Related pages",
+    links: [
+      { label: "AI agent development for businesses", path: "/work/ai-agents" },
+      { label: "Digital marketing services", path: "/work/marketing" },
+      { label: "Back to the home page", path: "/" },
+    ],
+  },
 };
 
 export type LeadAgentContent = typeof en;
 
 const sq: LeadAgentContent = {
-  seoTitle: "Agjent AI për Gjetjen e Klientëve të Rinj | Alice Blade",
+  seoTitle: "Gjenerim Klientësh me AI – Agjent AI | Alice Blade",
   seoDescription:
-    "Client Researcher Agent gjen biznese që i përshtaten klientit tuaj ideal, i studion dhe përgatit mesazhe personale. Regjistrohuni falas për akses të hershëm.",
+    "Gjenerim klientësh me AI: agjenti gjen biznese që i përshtaten klientit tuaj ideal, i studion dhe shkruan mesazhe personale. Regjistrohuni falas për akses.",
   navLabel: "Agjenti AI",
   breadcrumb: "Gjetja e klientëve me AI",
   eyebrow: "Client Researcher Agent · Akses i hershëm",
-  title: "Gjeni klientët tuaj të ardhshëm me një *agjent AI për lead generation*.",
+  title: "Gjenerim klientësh me AI: një *agjent AI për klientë të rinj*.",
   lead: "I tregoni agjentit kush është klienti juaj ideal. Ai gjen bizneset që përputhen, studion faqen e tyre të internetit dhe rrjetet sociale, dhe përgatit një mesazh të parë personal për secilin, gati që ju ta shqyrtoni dhe ta dërgoni.",
   ctaJoin: "Regjistrohu për akses",
-  ctaDemo: "Rezervo një demo",
+  ctaDemo: "Rezervo takim falas",
   status: "Në zhvillim",
   featuresEyebrow: "Çfarë bën",
   featuresTitle: "Kërkimi i klientëve që zgjaste *orë të tëra*, i bërë për ju.",
@@ -153,28 +202,36 @@ const sq: LeadAgentContent = {
     },
   ],
   howEyebrow: "Si funksionon",
-  howTitle: "Nga klienti ideal te mesazhet gati për t'u dërguar",
+  howTitle: "Si funksionon gjenerimi i klientëve me AI, hap pas hapi",
   steps: [
     {
       title: "Përshkruani klientin ideal",
-      text: "Lloji i biznesit, vendndodhja, madhësia dhe çfarë u ofroni. Sa më i qartë përshkrimi, aq më të mirë klientët e gjetur.",
+      text: "Lloji i biznesit, vendndodhja, madhësia dhe çfarë u ofroni, për shembull \"restorante në Tiranë pa rezervim online\".",
     },
     {
-      title: "Agjenti bën kërkimin",
-      text: "Gjen bizneset që përputhen, studion secilin dhe vlerëson sa i përshtatet ofertës suaj.",
+      title: "Agjenti gjen bizneset që përputhen",
+      text: "Kërkon në burime publike si Google, faqet e internetit dhe rrjetet sociale, dhe krijon një listë me bizneset që përshtaten.",
     },
     {
-      title: "Shqyrtoni, miratoni dhe dërgoni",
-      text: "Merrni një listë me klientë të mundshëm, me një përmbledhje dhe një mesazh draft për secilin. Asgjë nuk dërgohet pa miratimin tuaj.",
+      title: "Studion çdo biznes",
+      text: "Lexon faqen e internetit dhe profilet publike të secilit dhe shkruan një përmbledhje të shkurtër: çfarë bëjnë dhe ku mund t'ju duhen.",
+    },
+    {
+      title: "Vlerëson përputhjen dhe gjen kontaktet",
+      text: "Çdo klient i mundshëm merr një vlerësim përputhjeje me një arsye të shkurtër, si dhe kontaktet që vetë biznesi i publikon.",
+    },
+    {
+      title: "Ju shqyrtoni, miratoni dhe dërgoni",
+      text: "Çdo klient i mundshëm vjen me një mesazh personal në draft. Ju e ndryshoni dhe vendosni kë të kontaktoni. Asgjë nuk dërgohet pa ju.",
     },
   ],
   forEyebrow: "Për kë është",
   forTitle: "Për bizneset që *u shesin bizneseve të tjera*",
   audiences: [
+    { title: "Biznese të vogla", text: "Pronarë që u shesin bizneseve të tjera dhe nuk kanë kohë të kërkojnë klientë të rinj çdo javë." },
     { title: "Agjenci & freelancerë", text: "Studio marketingu, web-i, dizajni dhe videoje që kërkojnë klientët e ardhshëm." },
-    { title: "Shërbime B2B", text: "Kontabilistë, konsulentë, kompani IT dhe softuerësh, furnitorë dhe shitës me shumicë." },
-    { title: "Ekipe shitjesh", text: "Ekipe që kalojnë më shumë kohë duke kërkuar klientë sesa duke folur me ta." },
-    { title: "Biznese vendase", text: "Kompani që u shesin bizneseve të tjera në qytetin ose rajonin e tyre, në Shqipëri ose jashtë saj." },
+    { title: "Pasuri të paluajtshme", text: "Agjenci imobiliare dhe ndërtues që kërkojnë investitorë, kompani që sistemojnë stafin ose partnerë biznesi vendas." },
+    { title: "Shërbime B2B", text: "Kontabilistë, konsulentë, kompani IT, furnitorë dhe shitës me shumicë që u shesin kompanive të tjera." },
   ],
   whyEyebrow: "Pse një agjent AI",
   whyTitle: "Më mirë se një listë kontaktesh e blerë",
@@ -202,30 +259,72 @@ const sq: LeadAgentContent = {
     invalid: "Ju lutemi shkruani emrin dhe një adresë email të vlefshme.",
     privacy: "Të dhënat tuaja përdoren vetëm për t'ju kontaktuar rreth Client Researcher Agent. Pa spam.",
   },
-  faqTitle: "Pyetje rreth agjentit AI",
+  faqTitle: "Pyetje për gjenerimin e klientëve me AI",
   faqs: [
     {
-      q: "Çfarë është një agjent AI për gjetjen e klientëve?",
-      a: "Është një softuer që bën kërkimin që një shitës do ta bënte me dorë: gjen biznese që i përshtaten klientit tuaj ideal, studion faqen e tyre dhe rrjetet sociale, dhe përgatit një mesazh të parë personal për secilin. Ju shqyrtoni rezultatet dhe vendosni kë të kontaktoni.",
+      q: "Çfarë është gjenerimi i klientëve me AI?",
+      a: "Është përdorimi i inteligjencës artificiale për kërkimin që një shitës do ta bënte me dorë: gjetja e bizneseve që i përshtaten klientit tuaj ideal, studimi i tyre dhe përgatitja e një mesazhi të parë personal. Ju shqyrtoni rezultatet dhe vendosni kë të kontaktoni.",
     },
     {
-      q: "Çfarë bizneset mund të gjejë?",
-      a: "Çdo lloj biznesi që ka prani publike në internet, si një faqe interneti, një profil në Google ose profile në rrjetet sociale. Ju zgjidhni llojin e biznesit dhe zonën, në Shqipëri ose në vende të tjera.",
+      q: "Si ndryshon nga blerja e një liste kontaktesh?",
+      a: "Një listë e blerë është një grup i fiksuar kontaktesh, shpesh i vjetruar dhe i ndarë me blerës të tjerë. Agjenti kërkon informacion të freskët dhe publik sipas kritereve tuaja sa herë e përdorni, dhe shpjegon pse çdo biznes përshtatet.",
+    },
+    {
+      q: "Për cilat sektorë funksionon?",
+      a: "Për çdo biznes që u shet bizneseve të tjera me prani publike në internet: agjenci, shërbime B2B, furnitorë, pasuri të paluajtshme, softuer dhe më shumë. Ju zgjidhni llojin e biznesit dhe zonën, në Shqipëri ose jashtë saj.",
     },
     {
       q: "A i dërgon mesazhet automatikisht?",
       a: "Jo. Agjenti përgatit kërkimin dhe mesazhet draft, ndërsa ju i miratoni dhe i dërgoni vetë. Kështu komunikimi mbetet personal dhe nën kontrollin tuaj.",
     },
     {
-      q: "Nga vjen informacioni?",
-      a: "Vetëm nga informacioni që bizneset e publikojnë vetë: faqet e internetit, profilet publike në rrjetet sociale dhe listat publike të bizneseve. Nuk blen dhe nuk përdor të dhëna private.",
+      q: "Nga vjen informacioni dhe a lejohet?",
+      a: "Vetëm nga informacioni që bizneset e publikojnë vetë: faqet e internetit, profilet publike në rrjetet sociale dhe listat publike të bizneseve. Nuk blen dhe nuk përdor të dhëna private. Ju mbetet përgjegjësia të respektoni rregullat për email-et dhe privatësinë në vendin ku kontaktoni.",
     },
     {
       q: "Kur mund ta përdor dhe sa do të kushtojë?",
-      a: "Agjenti është në zhvillim. Regjistrohuni në listën e aksesit të hershëm për të qenë ndër të parët që e testojnë. Çmimet do të njoftohen para nisjes publike, dhe testuesit e hershëm do t'i mësojnë të parët.",
+      a: "Agjenti është në zhvillim. Regjistrohuni në listën e aksesit të hershëm për të qenë ndër të parët që e testojnë. Çmimet do të njoftohen para nisjes publike, dhe anëtarët e aksesit të hershëm do t'i mësojnë të parët.",
     },
   ],
   ctaTitle: "Doni një agjent kërkimi klientësh të ndërtuar për biznesin tuaj?",
+  featuresIntro:
+    "Client Researcher Agent është automatizim me AI për gjenerimin e klientëve: bën pjesën e ngadaltë të kërkimit, që ju ta kaloni kohën duke folur me bizneset që ka më shumë gjasa të blejnë.",
+  example: {
+    eyebrow: "Shembull pune",
+    title: "Një agjenci web-i në Tiranë që kërkon restorante",
+    note: "Një ilustrim se si funksionon një kërkim, jo rast i një klienti.",
+    steps: [
+      { label: "Ju shkruani", text: "\"Restorante dhe kafene në Tiranë pa rezervim online në faqen e tyre. Unë ofroj faqe interneti me rezervim tavolinash.\"" },
+      { label: "Agjenti gjen", text: "Restorante dhe kafene në Tiranë nga listat publike, secili me faqen e internetit dhe profilet në rrjetet sociale." },
+      { label: "Studion", text: "Kontrollon nëse çdo faqe ka mundësi rezervimi dhe lexon profilin në Instagram, pastaj shënon vendet që postojnë shpesh, por rezervimet i marrin ende vetëm me telefon." },
+      { label: "Ju merrni", text: "Një listë me përmbledhje dhe vlerësim për çdo vend, dhe një mesazh të shkurtër që përmend Instagramin e tyre aktiv dhe ofron rezervimin online. Ju zgjidhni kë të kontaktoni." },
+    ],
+  },
+  deliverables: {
+    eyebrow: "Çfarë merrni",
+    title: "Gjithçka që ju duhet për të nisur bisedën",
+    items: [
+      "Një listë me biznese që i përshtaten klientit tuaj ideal",
+      "Faqen e internetit, vendndodhjen dhe kontaktet publike të secilit",
+      "Një përmbledhje të shkurtër se çfarë bën çdo biznes",
+      "Një vlerësim përputhjeje me arsyen përkatëse",
+      "Një email ose mesazh personal në draft për çdo klient të mundshëm",
+      "Eksport në tabelë për ta përdorur në CRM-në tuaj",
+    ],
+  },
+  pricing: {
+    title: "Çmimet",
+    text: "Çmimet do të njoftohen para nisjes publike. Regjistrohuni për akses të hershëm që t'i mësoni të parët, ose rezervoni një takim falas nëse doni që tani një agjent kërkimi klientësh për biznesin tuaj.",
+  },
+  related: {
+    title: "Faqe të lidhura",
+    links: [
+      { label: "Inteligjenca artificiale për bizneset: 7 mënyra praktike", path: "/blog/inteligjenca-artificiale-per-bizneset" },
+      { label: "Zhvillim agjentësh AI për biznese", path: "/work/ai-agents" },
+      { label: "Agjenci marketingu dixhital në Tiranë", path: "/work/marketing" },
+      { label: "Kthehu në kryefaqe", path: "/" },
+    ],
+  },
 };
 
 export const leadAgent: Record<Locale, LeadAgentContent> = { en, sq };
