@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
 import { ui } from "@/content/ui";
-import { defaultLocale, localePath, locales, ogLocale, type Locale } from "@/i18n";
+import { defaultLocale, isSingleLocale, localePath, locales, ogLocale, type Locale } from "@/i18n";
 
 export const ogImage = {
   url: "/images/alice-portrait.jpg",
@@ -50,22 +50,26 @@ export function pageMetadata({
   path,
   title,
   description,
+  type = "website",
 }: {
   locale: Locale;
   path: string;
   title: string;
   description: string;
+  type?: "website" | "article";
 }): Metadata {
   const url = absoluteUrl(localePath(locale, path));
+  // Pages in one language only (the Albanian blog) get no hreflang links.
+  const single = isSingleLocale(locale, path);
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical: url, languages: languageAlternates(path) },
+    alternates: single ? { canonical: url } : { canonical: url, languages: languageAlternates(path) },
     openGraph: {
-      type: "website",
+      type,
       siteName: site.name,
       locale: ogLocale[locale],
-      alternateLocale: locales.filter((l) => l !== locale).map((l) => ogLocale[l]),
+      ...(!single && { alternateLocale: locales.filter((l) => l !== locale).map((l) => ogLocale[l]) }),
       url,
       title,
       description,
