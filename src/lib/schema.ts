@@ -2,6 +2,7 @@
 // Only include information that is true and visible on the site.
 
 import { site } from "@/content/site";
+import { plans } from "@/content/plans";
 import { ui } from "@/content/ui";
 import type { Pillar } from "@/content/pillars";
 import type { Service } from "@/content/services";
@@ -154,7 +155,31 @@ export function projectWorks(locale: Locale, pillar: Pillar) {
 }
 
 /** The Client Researcher Agent as a software product (no price or rating until they exist). */
-export function softwareApp(locale: Locale, path: string, name: string, description: string) {
+export function softwareApp(
+  locale: Locale,
+  path: string,
+  name: string,
+  description: string,
+  planNames: { id: string; name: string }[],
+) {
+  const planName = (id: string) => planNames.find((p) => p.id === id)?.name ?? id;
+  const offers = [
+    { "@type": "Offer", name: planName("free"), price: plans.free.priceUsd, priceCurrency: "USD", url: `${url(locale, path)}#plans` },
+    {
+      "@type": "Offer",
+      name: planName("pro"),
+      price: plans.pro.priceUsd,
+      priceCurrency: "USD",
+      url: `${url(locale, path)}#plans`,
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: plans.pro.priceUsd,
+        priceCurrency: "USD",
+        unitCode: "MON",
+        referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" },
+      },
+    },
+  ];
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -166,6 +191,7 @@ export function softwareApp(locale: Locale, path: string, name: string, descript
     operatingSystem: "Web",
     inLanguage: locale,
     publisher: { "@id": ids.business },
+    offers,
   };
 }
 

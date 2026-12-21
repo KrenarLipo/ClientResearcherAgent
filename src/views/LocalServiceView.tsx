@@ -9,6 +9,7 @@ import { ContactCta } from "@/components/ContactCta";
 import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
 import { Rich } from "@/components/Rich";
+import { AudienceSection, First30Section, IncludesSection, PricingSection, ProofSection } from "@/components/ServiceSections";
 
 type Key = keyof typeof localServicesSq;
 
@@ -68,42 +69,9 @@ export function LocalServiceView({ serviceKey }: { serviceKey: Key }) {
         </div>
       </section>
 
-      {/* What's included */}
-      <section className="bg-paper-deep py-16 md:py-24">
-        <div className="container-x">
-          <p className="eyebrow text-copper">Shërbimi</p>
-          <h2 className="mt-4 font-serif text-4xl md:text-5xl">{s.includesTitle}</h2>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 md:mt-14 lg:grid-cols-3">
-            {s.includes.map((item) => (
-              <div key={item.title} className="border border-line bg-paper p-6 sm:p-8">
-                <h3 className="text-lg font-semibold">{item.title}</h3>
-                <p className="mt-3 leading-relaxed text-ink/70">{item.text}</p>
-                {item.example && <p className="mt-4 border-t border-line pt-4 text-sm leading-relaxed text-ink/60">{item.example}</p>}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <IncludesSection data={{ title: s.includesTitle, items: s.includes }} eyebrow="Shërbimi" />
 
-      {/* Who it's for */}
-      {s.audience && (
-        <section className="py-16 md:py-24">
-          <div className="container-x grid gap-8 md:grid-cols-[1fr_2fr] md:gap-16">
-            <div>
-              <p className="eyebrow text-copper">Për kë</p>
-              <h2 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">{s.audience.title}</h2>
-            </div>
-            <ul className="grid gap-x-10 gap-y-2 divide-y divide-line border-y border-line sm:grid-cols-2 sm:divide-y-0">
-              {s.audience.items.map((a) => (
-                <li key={a.title} className="py-5">
-                  <h3 className="font-semibold">{a.title}</h3>
-                  <p className="mt-1 leading-relaxed text-ink/70">{a.text}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
+      {s.audience && <AudienceSection data={s.audience} eyebrow="Për kë" />}
 
       {/* Process & timeline */}
       <section className="bg-ink py-16 text-paper md:py-24">
@@ -123,25 +91,7 @@ export function LocalServiceView({ serviceKey }: { serviceKey: Key }) {
         </div>
       </section>
 
-      {/* First 30 days */}
-      {s.first30 && (
-        <section className="py-16 md:py-24">
-          <div className="container-x">
-            <p className="eyebrow text-copper">30 ditët e para</p>
-            <h2 className="mt-4 font-serif text-4xl md:text-5xl">{s.first30.title}</h2>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/70">{s.first30.intro}</p>
-            <ol className="mt-10 grid gap-6 sm:grid-cols-2 md:mt-12 lg:grid-cols-4">
-              {s.first30.items.map((item) => (
-                <li key={item.time} className="border-t-2 border-ink pt-5">
-                  <p className="eyebrow text-copper">{item.time}</p>
-                  <h3 className="mt-3 text-lg font-semibold">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink/70">{item.text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-      )}
+      {s.first30 && <First30Section data={s.first30} eyebrow="30 ditët e para" />}
 
       {/* Results */}
       <section className="py-16 md:py-24">
@@ -163,59 +113,9 @@ export function LocalServiceView({ serviceKey }: { serviceKey: Key }) {
         </div>
       </section>
 
-      {/* Pricing */}
-      {s.pricing && (
-        <section className="bg-paper-deep py-16 md:py-24">
-          <div className="container-x grid gap-8 md:grid-cols-[1fr_2fr] md:gap-16">
-            <div>
-              <p className="eyebrow text-copper">Çmimi</p>
-              <h2 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">{s.pricing.title}</h2>
-            </div>
-            <div className="space-y-5 leading-relaxed text-ink/80">
-              {s.pricing.paragraphs.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-              <Link href={href("/contact")} className="btn-primary mt-2">
-                Rezervo takim falas
-              </Link>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Proof: real work only */}
+      {s.pricing && <PricingSection data={s.pricing} locale="sq" eyebrow="Çmimi" ctaLabel="Rezervo takim falas" />}
       {s.proof && (
-        <section className="py-16 md:py-24">
-          <div className="container-x">
-            <p className="eyebrow text-copper">Prova</p>
-            <h2 className="mt-4 font-serif text-4xl md:text-5xl">{s.proof.title}</h2>
-            <p className="mt-6 max-w-2xl leading-relaxed text-ink/70">{s.proof.intro}</p>
-            <div className="mt-10 grid gap-6 md:grid-cols-3">
-              {s.proof.items.map((item) => {
-                const inner = (
-                  <>
-                    <p className="eyebrow text-stone">{item.label}</p>
-                    <h3 className="mt-4 font-serif text-2xl">{item.title}</h3>
-                    <p className="mt-3 flex-1 leading-relaxed text-ink/70">{item.text}</p>
-                    <span className="link-arrow mt-6 text-copper">
-                      {item.lang === "en" ? "Open in English" : "Shiko faqen"} <span aria-hidden="true">→</span>
-                    </span>
-                  </>
-                );
-                const cls = "flex flex-col border border-line bg-paper p-6 transition-colors hover:border-ink sm:p-8";
-                return item.lang === "en" ? (
-                  <a key={item.path} href={localePath("en", item.path)} hrefLang="en" className={cls}>
-                    {inner}
-                  </a>
-                ) : (
-                  <Link key={item.path} href={href(item.path)} className={cls}>
-                    {inner}
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        </section>
+        <ProofSection data={s.proof} locale="sq" eyebrow="Prova" openLabel={{ sq: "Shiko faqen", en: "Open in English" }} />
       )}
 
       <div className="border-t border-line">

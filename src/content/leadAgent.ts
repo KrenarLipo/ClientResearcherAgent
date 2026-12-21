@@ -7,6 +7,7 @@
 
 import type { Locale } from "@/i18n";
 import type { Faq } from "./faq";
+import { plans, usd } from "./plans";
 
 export const leadAgentPath = "/ai-lead-generation";
 
@@ -123,8 +124,8 @@ const en = {
       a: "Only from information businesses publish themselves: websites, public social media profiles and public business listings. It does not buy or use private data. You remain responsible for following the email and privacy rules of the country you contact.",
     },
     {
-      q: "When can I use it and how much will it cost?",
-      a: "The agent is in development. Join the early-access list to be among the first to test it. Prices will be announced before the public launch, and early-access members will hear first.",
+      q: "How much does it cost?",
+      a: `There is a free plan for your first month (full research and emails for ${plans.free.leads} potential clients, plus a basic Google Maps list of up to ${plans.free.basicLeads} more), and Pro at ${usd(plans.pro.priceUsd)} per month for up to ${plans.pro.leadsPerMonth} potential clients and ${plans.pro.emailsPerMonth} emails, with extra emails from ${usd(plans.pro.extraEmailFromUsd)} each. For larger volumes there is a custom plan. The agent is in development: join early access to be invited first.`,
     },
   ] satisfies Faq[],
   ctaTitle: "Want a lead research agent built for your business?",
@@ -150,13 +151,59 @@ const en = {
       "A short summary of what each business does",
       "A fit score with the reason behind it",
       "A personal draft email or direct message for each lead",
-      "A spreadsheet export to use in your own CRM",
+      "An export of your research and drafted messages",
     ],
   },
-  pricing: {
-    title: "Pricing",
-    text: "Prices will be announced before the public launch. Join early access to hear first, or book a free call if you want a lead research agent built for your own business now.",
+  plans: {
+    eyebrow: "Plans",
+    title: "Start free. *Upgrade* when it brings you clients.",
+    note: `Extra emails on Pro start from ${usd(plans.pro.extraEmailFromUsd)} each; the price rises with the length of the email and the number of follow-ups. Prices in US dollars. Plans open at launch, and early-access members are invited first.`,
+    recommended: "Recommended",
+    items: [
+      {
+        id: "free",
+        name: "Free",
+        price: usd(plans.free.priceUsd),
+        period: "first month",
+        text: "Try the agent on your own market for your first month, before you pay anything.",
+        features: [
+          `Full research on up to ${plans.free.leads} potential clients, with summary, fit score and public contacts`,
+          `Up to ${plans.free.emails} personal emails drafted`,
+          `A basic Google Maps search of up to ${plans.free.basicLeads} more potential clients: name, address, phone, website and rating, without detailed research or emails`,
+        ],
+        cta: { label: "Join early access", href: "#early-access" },
+      },
+      {
+        id: "pro",
+        name: "Pro",
+        price: usd(plans.pro.priceUsd),
+        period: "/ month",
+        text: "For businesses that look for new clients every month.",
+        features: [
+          `Research up to ${plans.pro.leadsPerMonth} potential clients per month`,
+          `Up to ${plans.pro.emailsPerMonth} personal emails per month`,
+          `Extra emails from ${usd(plans.pro.extraEmailFromUsd)} each`,
+          "Export your research and drafted messages",
+        ],
+        cta: { label: "Join early access", href: "#early-access" },
+      },
+      {
+        id: "custom",
+        name: "Custom",
+        price: "On request",
+        period: "",
+        text: "For larger volumes or a lead research agent built around your own process.",
+        features: [
+          "Higher search and email volumes",
+          "Your own criteria, sources and follow-up rules",
+          "Connection to your CRM and email tools",
+          "Set up together with you",
+        ],
+        cta: { label: "Contact us", href: "/contact" },
+      },
+    ],
   },
+
   related: {
     title: "Related pages",
     links: [
@@ -282,8 +329,8 @@ const sq: LeadAgentContent = {
       a: "Vetëm nga informacioni që bizneset e publikojnë vetë: faqet e internetit, profilet publike në rrjetet sociale dhe listat publike të bizneseve. Nuk blen dhe nuk përdor të dhëna private. Ju mbetet përgjegjësia të respektoni rregullat për email-et dhe privatësinë në vendin ku kontaktoni.",
     },
     {
-      q: "Kur mund ta përdor dhe sa do të kushtojë?",
-      a: "Agjenti është në zhvillim. Regjistrohuni në listën e aksesit të hershëm për të qenë ndër të parët që e testojnë. Çmimet do të njoftohen para nisjes publike, dhe anëtarët e aksesit të hershëm do t'i mësojnë të parët.",
+      q: "Sa kushton?",
+      a: `Ka një paketë falas për muajin e parë (kërkim i plotë dhe email-e për ${plans.free.leads} klientë të mundshëm, plus një listë bazë nga Google Maps me deri në ${plans.free.basicLeads} të tjerë), dhe Pro me ${usd(plans.pro.priceUsd)} në muaj për deri në ${plans.pro.leadsPerMonth} klientë të mundshëm dhe ${plans.pro.emailsPerMonth} email-e, me email-e shtesë nga ${usd(plans.pro.extraEmailFromUsd)} secili. Për volume më të mëdha ka një paketë të personalizuar. Agjenti është në zhvillim: regjistrohuni për akses të hershëm që të ftoheni të parët.`,
     },
   ],
   ctaTitle: "Doni një agjent kërkimi klientësh të ndërtuar për biznesin tuaj?",
@@ -309,13 +356,59 @@ const sq: LeadAgentContent = {
       "Një përmbledhje të shkurtër se çfarë bën çdo biznes",
       "Një vlerësim përputhjeje me arsyen përkatëse",
       "Një email ose mesazh personal në draft për çdo klient të mundshëm",
-      "Eksport në tabelë për ta përdorur në CRM-në tuaj",
+      "Eksport i kërkimit dhe i mesazheve për CRM-në tuaj",
     ],
   },
-  pricing: {
-    title: "Çmimet",
-    text: "Çmimet do të njoftohen para nisjes publike. Regjistrohuni për akses të hershëm që t'i mësoni të parët, ose rezervoni një takim falas nëse doni që tani një agjent kërkimi klientësh për biznesin tuaj.",
+  plans: {
+    eyebrow: "Paketat",
+    title: "Filloni falas. *Kaloni në Pro* kur ju sjell klientë.",
+    note: `Email-et shtesë në Pro fillojnë nga ${usd(plans.pro.extraEmailFromUsd)} secili; çmimi rritet sipas gjatësisë së email-it dhe numrit të mesazheve ndjekëse. Çmimet janë në dollarë amerikanë. Paketat hapen me nisjen, dhe anëtarët e aksesit të hershëm ftohen të parët.`,
+    recommended: "E rekomanduar",
+    items: [
+      {
+        id: "free",
+        name: "Falas",
+        price: usd(plans.free.priceUsd),
+        period: "muaji i parë",
+        text: "Provojeni agjentin në tregun tuaj gjatë muajit të parë, para se të paguani diçka.",
+        features: [
+          `Kërkim i plotë për deri në ${plans.free.leads} klientë të mundshëm, me përmbledhje, vlerësim përputhjeje dhe kontakte publike`,
+          `Deri në ${plans.free.emails} email-e personale në draft`,
+          `Një kërkim bazë në Google Maps për deri në ${plans.free.basicLeads} klientë të tjerë të mundshëm: emri, adresa, telefoni, faqja e internetit dhe vlerësimi, pa kërkim të detajuar dhe pa email-e`,
+        ],
+        cta: { label: "Regjistrohu për akses", href: "#early-access" },
+      },
+      {
+        id: "pro",
+        name: "Pro",
+        price: usd(plans.pro.priceUsd),
+        period: "/ muaj",
+        text: "Për bizneset që kërkojnë klientë të rinj çdo muaj.",
+        features: [
+          `Kërkim deri në ${plans.pro.leadsPerMonth} klientë të mundshëm në muaj`,
+          `Deri në ${plans.pro.emailsPerMonth} email-e personale në muaj`,
+          `Email-e shtesë nga ${usd(plans.pro.extraEmailFromUsd)} secili`,
+          "Eksport i kërkimit dhe i mesazheve të shkruara",
+        ],
+        cta: { label: "Regjistrohu për akses", href: "#early-access" },
+      },
+      {
+        id: "custom",
+        name: "E personalizuar",
+        price: "Me kërkesë",
+        period: "",
+        text: "Për volume më të mëdha ose një agjent kërkimi klientësh i ndërtuar sipas procesit tuaj.",
+        features: [
+          "Më shumë kërkime dhe email-e",
+          "Kriteret, burimet dhe rregullat tuaja të ndjekjes",
+          "Lidhje me CRM-në dhe mjetet tuaja të email-it",
+          "Konfigurim së bashku me ju",
+        ],
+        cta: { label: "Na kontaktoni", href: "/contact" },
+      },
+    ],
   },
+
   related: {
     title: "Faqe të lidhura",
     links: [

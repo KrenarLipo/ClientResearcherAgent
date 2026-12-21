@@ -23,7 +23,7 @@ export function LeadAgentView({ locale }: { locale: Locale }) {
     <>
       <JsonLd
         data={[
-          softwareApp(locale, leadAgentPath, "Client Researcher Agent", c.lead),
+          softwareApp(locale, leadAgentPath, "Client Researcher Agent", c.lead, c.plans.items),
           faqPage(c.faqs),
           breadcrumbs(locale, [{ name: c.breadcrumb, path: leadAgentPath }]),
         ]}
@@ -126,11 +126,11 @@ export function LeadAgentView({ locale }: { locale: Locale }) {
 
       {/* What you receive + pricing */}
       <section className="bg-paper-deep py-16 md:py-24">
-        <div className="container-x grid gap-10 md:grid-cols-[1.6fr_1fr] md:gap-16">
+        <div className="container-x">
           <div>
             <p className="eyebrow text-copper">{c.deliverables.eyebrow}</p>
             <h2 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">{c.deliverables.title}</h2>
-            <ul className="mt-8 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+            <ul className="mt-8 grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
               {c.deliverables.items.map((item) => (
                 <li key={item} className="flex gap-3 leading-relaxed text-ink/80">
                   <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-copper" aria-hidden="true" />
@@ -139,13 +139,57 @@ export function LeadAgentView({ locale }: { locale: Locale }) {
               ))}
             </ul>
           </div>
-          <div className="self-start border border-line bg-paper p-6 sm:p-8">
-            <h2 className="font-serif text-3xl">{c.pricing.title}</h2>
-            <p className="mt-4 leading-relaxed text-ink/75">{c.pricing.text}</p>
-            <Link href={localePath(locale, "/contact")} className="btn-primary mt-6">
-              {c.ctaDemo}
-            </Link>
+        </div>
+      </section>
+
+      {/* Plans */}
+      <section id="plans" className="scroll-mt-20 py-16 md:py-28">
+        <div className="container-x">
+          <p className="eyebrow text-copper">{c.plans.eyebrow}</p>
+          <h2 className="mt-4 max-w-3xl font-serif text-4xl leading-tight md:text-5xl">
+            <Rich text={c.plans.title} />
+          </h2>
+          <div className="mt-10 grid gap-10 lg:gap-6 md:mt-14 lg:grid-cols-3">
+            {c.plans.items.map((plan) => {
+              const featured = plan.id === "pro";
+              return (
+                <article
+                  key={plan.id}
+                  className={`relative flex flex-col border p-6 sm:p-8 ${featured ? "border-ink bg-ink text-paper" : "border-line bg-paper"}`}
+                >
+                  {featured && (
+                    <span className="absolute -top-3 left-6 bg-copper px-3 py-1 text-xs font-semibold text-paper sm:left-8">
+                      {c.plans.recommended}
+                    </span>
+                  )}
+                  <h3 className="font-serif text-3xl">{plan.name}</h3>
+                  <p className="mt-4 flex items-baseline gap-2">
+                    <span className="font-serif text-5xl">{plan.price}</span>
+                    {plan.period && <span className={featured ? "text-paper/70" : "text-ink/60"}>{plan.period}</span>}
+                  </p>
+                  <p className={`mt-4 leading-relaxed ${featured ? "text-paper/75" : "text-ink/70"}`}>{plan.text}</p>
+                  <ul className="mt-6 flex-1 space-y-3">
+                    {plan.features.map((f) => (
+                      <li key={f} className={`flex gap-3 text-sm leading-relaxed ${featured ? "text-paper/85" : "text-ink/80"}`}>
+                        <span className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${featured ? "bg-copper-light" : "bg-copper"}`} aria-hidden="true" />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                  {plan.cta.href.startsWith("#") ? (
+                    <a href={plan.cta.href} className={`mt-8 ${featured ? "btn-primary" : "btn-outline-dark"}`}>
+                      {plan.cta.label}
+                    </a>
+                  ) : (
+                    <Link href={localePath(locale, plan.cta.href)} className="btn-outline-dark mt-8">
+                      {plan.cta.label}
+                    </Link>
+                  )}
+                </article>
+              );
+            })}
           </div>
+          <p className="mt-8 max-w-3xl text-sm leading-relaxed text-ink/60">{c.plans.note}</p>
         </div>
       </section>
 

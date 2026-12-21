@@ -5,7 +5,15 @@ import { notFound } from "next/navigation";
 import { getContent, getPillar } from "@/content";
 import { localePath, type Locale } from "@/i18n";
 import { pageMetadata } from "@/lib/seo";
-import { breadcrumbs, projectWorks } from "@/lib/schema";
+import { breadcrumbs, faqPage, projectWorks } from "@/lib/schema";
+import { FaqSection } from "@/components/FaqSection";
+import {
+  AudienceSection,
+  First30Section,
+  IncludesSection,
+  PricingSection,
+  ProofSection,
+} from "@/components/ServiceSections";
 import { ContactCta } from "@/components/ContactCta";
 import { JsonLd } from "@/components/JsonLd";
 
@@ -23,11 +31,19 @@ export function WorkView({ locale, slug }: { locale: Locale; slug: string }) {
   const w = t.work;
   const others = pillars.filter((p) => p.slug !== pillar.slug);
   const href = (path: string) => localePath(locale, path);
+  const L =
+    locale === "en"
+      ? { service: "The service", who: "Who it's for", first30: "First 30 days", price: "Pricing", proof: "Proof", open: "View page" }
+      : { service: "Shërbimi", who: "Për kë", first30: "30 ditët e para", price: "Çmimi", proof: "Prova", open: "Shiko faqen" };
 
   return (
     <>
       <JsonLd
-        data={[...projectWorks(locale, pillar), breadcrumbs(locale, [{ name: pillar.title, path: `/work/${pillar.slug}` }])]}
+        data={[
+          ...projectWorks(locale, pillar),
+          breadcrumbs(locale, [{ name: pillar.title, path: `/work/${pillar.slug}` }]),
+          ...(pillar.faqs ? [faqPage(pillar.faqs)] : []),
+        ]}
       />
 
       {/* Hero */}
@@ -40,7 +56,7 @@ export function WorkView({ locale, slug }: { locale: Locale; slug: string }) {
             <p className="eyebrow mt-6 text-copper-light md:mt-8">
               {pillar.number} · {pillar.kicker}
             </p>
-            <h1 className="mt-4 font-serif text-[2.75rem] leading-[1.02] sm:text-5xl md:mt-5 md:text-7xl">{pillar.title}</h1>
+            <h1 className="mt-4 font-serif text-[2.75rem] leading-[1.02] sm:text-5xl md:mt-5 md:text-7xl">{pillar.h1 ?? pillar.title}</h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-paper/75 sm:text-lg md:mt-8">{pillar.description}</p>
           </div>
           <div className="relative aspect-[4/3] w-full overflow-hidden md:aspect-[4/5]">
@@ -88,6 +104,9 @@ export function WorkView({ locale, slug }: { locale: Locale; slug: string }) {
         </div>
       </section>
 
+      {pillar.includes && <IncludesSection data={pillar.includes} eyebrow={L.service} />}
+      {pillar.audienceList && <AudienceSection data={pillar.audienceList} eyebrow={L.who} />}
+
       {/* How it works */}
       <section className="bg-ink py-16 text-paper md:py-24">
         <div className="container-x">
@@ -105,7 +124,15 @@ export function WorkView({ locale, slug }: { locale: Locale; slug: string }) {
         </div>
       </section>
 
+      {pillar.first30 && <First30Section data={pillar.first30} eyebrow={L.first30} />}
+
+      {pillar.proof && (
+        <ProofSection data={pillar.proof} locale={locale} eyebrow={L.proof} openLabel={{ en: "View page", sq: "Shiko në shqip" }} />
+      )}
+
       {/* Projects */}
+      {!pillar.proof && (
+        <>
       <section className="py-16 md:py-28">
         <div className="container-x">
           <p className="eyebrow text-copper">{w.projectsEyebrow}</p>
@@ -155,6 +182,17 @@ export function WorkView({ locale, slug }: { locale: Locale; slug: string }) {
           )}
         </div>
       </section>
+        </>
+      )}
+
+      {pillar.pricing && (
+        <PricingSection data={pillar.pricing} locale={locale} eyebrow={L.price} ctaLabel={t.common.bookCall} />
+      )}
+      {pillar.faqs && (
+        <div className="border-t border-line">
+          <FaqSection faqs={pillar.faqs} eyebrow={t.common.faqEyebrow} title={t.common.faqTitle} />
+        </div>
+      )}
 
       {/* Other areas */}
       <section className="bg-paper-deep py-14 md:py-20">
