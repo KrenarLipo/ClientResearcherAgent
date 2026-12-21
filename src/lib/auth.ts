@@ -57,6 +57,7 @@ function createAuth() {
     },
     emailVerification: {
       sendOnSignUp: true,
+      sendOnSignIn: true, // logging in before confirming sends a fresh link
       autoSignInAfterVerification: true,
       expiresIn: 60 * 60 * 24,
       sendVerificationEmail: async ({ user, url }) => {
