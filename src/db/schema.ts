@@ -10,6 +10,7 @@
 
 import { relations } from "drizzle-orm";
 import {
+  boolean,
   index,
   integer,
   jsonb,
@@ -171,6 +172,124 @@ export const contactMessages = pgTable("contact_messages", {
   ...timestamps,
 });
 
+// ─────────────────────── Accounts (Better Auth) ───────────────────────
+// Tables used by Better Auth (src/lib/auth.ts). The property names must stay
+// as they are: Better Auth reads and writes them by these names.
+
+export const userRole = ["user", "super_admin"] as const;
+
+export const users = pgTable("users", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  email: text("email").notNull().unique(),
+  emailVerified: boolean("email_verified").default(false).notNull(),
+  image: text("image"),
+  /** "user" or "super_admin". Never set from the sign-up form. */
+  role: text("role").$type<(typeof userRole)[number]>().default("user").notNull(),
+  // Required at sign-up
+  phone: text("phone").notNull(),
+  businessAddress: text("business_address").notNull(),
+  /** Business registration code, e.g. the Albanian NIPT. */
+  businessCode: text("business_code").notNull(),
+  // Optional
+  businessName: text("business_name"),
+  gender: text("gender"),
+  personalAddress: text("personal_address"),
+  ...timestamps,
+});
+
+export const sessions = pgTable(
+  "sessions",
+  {
+    id: text("id").primaryKey(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    token: text("token").notNull().unique(),
+    ipAddress: text("ip_address"),
+    userAgent: text("user_agent"),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    ...timestamps,
+  },
+  (t) => [index("sessions_user_idx").on(t.userId)],
+);
+
+export const accounts = pgTable(
+  "accounts",
+  {
+    id: text("id").primaryKey(),
+    accountId: text("account_id").notNull(),
+    providerId: text("provider_id").notNull(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    accessToken: text("access_token"),
+    refreshToken: text("refresh_token"),
+    idToken: text("id_token"),
+    accessTokenExpiresAt: timestamp("access_token_expires_at", { withTimezone: true }),
+    refreshTokenExpiresAt: timestamp("refresh_token_expires_at", { withTimezone: true }),
+    scope: text("scope"),
+    /** Password hash (email + password accounts). */
+    password: text("password"),
+    ...timestamps,
+  },
+  (t) => [index("accounts_user_idx").on(t.userId)],
+);
+
+export const verifications = pgTable(
+  "verifications",
+  {
+    id: text("id").primaryKey(),
+    identifier: text("identifier").notNull(),
+    value: text("value").notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    ...timestamps,
+  },
+  (t) => [index("verifications_identifier_idx").on(t.identifier)],
+);
+
+// ─────────────────────── Plans & payments ───────────────────────
+
+/** free = first-month trial, pro = $30/month, vip = custom plan. Limits live in src/content/plans.ts. */
+export const planId = pgEnum("plan_id", ["free", "pro", "vip"]);
+/** pending = waiting for payment (e.g. cash), active = paid and running. */
+export const subscriptionStatus = pgEnum("subscription_status", ["pending", "active", "expired", "cancelled"]);
+export const paymentMethod = pgEnum("payment_method", ["none", "stripe", "paypal", "cash"]);
+
+/**
+ * One paid (or free) period of a plan. Renewing adds a new row, so this is
+ * also the payment history. Stripe and PayPal rows are activated
+ * automatically after payment; cash rows are activated by a super-admin.
+ */
+export const subscriptions = pgTable(
+  "subscriptions",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    plan: planId("plan").notNull(),
+    status: subscriptionStatus("status").default("pending").notNull(),
+    paymentMethod: paymentMethod("payment_method").default("none").notNull(),
+    /** Amount in US cents (3000 = $30). 0 for the free plan. */
+    amountCents: integer("amount_cents").default(0).notNull(),
+    startsAt: timestamp("starts_at", { withTimezone: true }),
+    endsAt: timestamp("ends_at", { withTimezone: true }),
+    /** Stripe Checkout session id or PayPal order id. */
+    providerRef: text("provider_ref").unique(),
+    /** Who activated it: "stripe", "paypal", "signup" or the admin's user id. */
+    activatedBy: text("activated_by"),
+    reminderSentAt: timestamp("reminder_sent_at", { withTimezone: true }),
+    notes: text("notes"),
+    ...timestamps,
+  },
+  (t) => [
+    index("subscriptions_user_idx").on(t.userId),
+    index("subscriptions_status_idx").on(t.status),
+    index("subscriptions_ends_idx").on(t.endsAt),
+  ],
+);
+
 // ─────────────────────────── Relations ───────────────────────────
 
 export const toolsRelations = relations(tools, ({ many }) => ({
@@ -194,4 +313,14 @@ export const outreachDraftsRelations = relations(outreachDrafts, ({ one }) => ({
 
 export const videosRelations = relations(videos, ({ one }) => ({
   tool: one(tools, { fields: [videos.toolId], references: [tools.id] }),
+}));
+
+export const usersRelations = relations(users, ({ many }) => ({
+  sessions: many(sessions),
+  accounts: many(accounts),
+  subscriptions: many(subscriptions),
+}));
+
+export const subscriptionsRelations = relations(subscriptions, ({ one }) => ({
+  user: one(users, { fields: [subscriptions.userId], references: [users.id] }),
 }));
