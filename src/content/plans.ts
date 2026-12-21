@@ -12,7 +12,7 @@ export const plans = {
   free: { priceUsd: 0, months: 1, leads: 3, emails: 3, basicLeads: 50 },
   /** Monthly subscription. */
   pro: {
-    priceUsd: 25,
+    priceUsd: 30,
     leadsPerMonth: 150,
     emailsPerMonth: 20,
     /** Emails beyond the monthly limit: from this price each, more for longer emails and more follow-ups. */
