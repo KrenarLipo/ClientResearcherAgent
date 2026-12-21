@@ -17,7 +17,7 @@ export type BlogPost = {
   image: string;
   imageAlt: string;
   intro: string[];
-  sections: { title: string; paragraphs: string[]; example?: string }[];
+  sections: { title: string; paragraphs: string[]; example?: string; link?: { before: string; anchor: string; path: string; after: string } }[];
   faqs: Faq[];
   cta: { title: string; text: string; label: string; path: string };
 };
@@ -105,6 +105,12 @@ export const postsSq: BlogPost[] = [
         ],
         example:
           "Shembull: një sallon bukurie përgatit me ndihmën e AI-së pesë versione teksti për të njëjtën ofertë: një që flet për çmimin, një për rezultatin, një për kohën e shkurtër të trajtimit, dhe dy me pyetje drejtuar klientes. Pas një jave mban dy versionet që sjellin më shumë mesazhe dhe ndalon të tjerat.",
+        link: {
+          before: "Nëse nuk keni kohë t'i menaxhoni vetë reklamat, një ",
+          anchor: "agjenci marketingu në Tiranë",
+          path: "/work/marketing",
+          after: " mund ta bëjë këtë testim për ju dhe t'ju japë një raport të qartë çdo muaj.",
+        },
       },
       {
         title: "7. Mos humbisni asnjë klient me ndjekje automatike",

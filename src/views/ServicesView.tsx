@@ -67,6 +67,15 @@ export function ServicesView({ locale }: { locale: Locale }) {
               </div>
             </article>
           ))}
+          {t.marketingLink && (
+            <p className="pt-4 max-w-3xl leading-relaxed text-ink/70">
+              {t.marketingLink.before}
+              <Link href={localePath(locale, "/work/marketing")} className="font-semibold text-copper underline underline-offset-4">
+                {t.marketingLink.anchor}
+              </Link>
+              {t.marketingLink.after}
+            </p>
+          )}
         </div>
       </section>
 

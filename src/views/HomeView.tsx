@@ -166,6 +166,16 @@ export function HomeView({ locale }: { locale: Locale }) {
             ))}
           </div>
 
+          {t.marketingLink && (
+            <p className="mt-10 max-w-3xl leading-relaxed text-ink/70">
+              {t.marketingLink.before}
+              <Link href={localePath(locale, "/work/marketing")} className="font-semibold text-copper underline underline-offset-4">
+                {t.marketingLink.anchor}
+              </Link>
+              {t.marketingLink.after}
+            </p>
+          )}
+
           <ol className="mt-14 grid gap-8 sm:grid-cols-2 md:mt-20 md:gap-10 lg:grid-cols-4">
             {process.map((p) => (
               <li key={p.step} className="border-t-2 border-ink pt-6">
