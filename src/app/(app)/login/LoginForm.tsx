@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
 import { Field, FormError, inputClass } from "@/components/app/Form";
+import { ResendButton } from "@/components/app/ResendButton";
 
 export function LoginForm() {
   const router = useRouter();
@@ -24,11 +25,11 @@ export function LoginForm() {
     if (error) {
       if (error.status === 403) {
         setUnverified(email);
-        return setError("Please confirm your email first. We've just sent you a new confirmation link.");
+        return setError("Your email isn't confirmed yet, so your dashboard is still locked. We've just sent you a new confirmation link.");
       }
       return setError("Wrong email or password.");
     }
-    router.push("/dashboard");
+    router.push("/dashboard"); // super-admins are sent on to /admin
     router.refresh();
   }
 
@@ -42,13 +43,12 @@ export function LoginForm() {
       </Field>
       <FormError message={error} />
       {unverified && (
-        <p className="text-sm text-ink/60">
-          Sent to {unverified}. Check your spam folder if you don&apos;t see it, or{" "}
-          <Link href={`/check-email?email=${encodeURIComponent(unverified)}`} className="underline underline-offset-4 hover:text-ink">
-            send it again
-          </Link>
-          .
-        </p>
+        <div className="border border-line bg-paper-deep px-4 pb-4">
+          <p className="pt-4 text-sm text-ink/70">
+            Sent to <strong>{unverified}</strong>. Open the link in that email, then log in. Check your spam folder too.
+          </p>
+          <ResendButton email={unverified} />
+        </div>
       )}
       <button type="submit" disabled={pending} className="btn-primary disabled:opacity-60">
         {pending ? "Logging in…" : "Log in"}

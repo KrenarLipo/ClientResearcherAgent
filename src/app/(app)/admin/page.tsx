@@ -1,120 +1,143 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { count, eq } from "drizzle-orm";
+import { getDb, schema } from "@/db";
 import { listUsersWithPlans, type AdminRow } from "@/lib/admin";
-import { methodLabel, planLabel } from "@/lib/billing";
-import { sendReminder } from "./actions";
+import { planLabel } from "@/lib/billing";
 
-export const metadata: Metadata = { title: "Super-admin" };
-
-const filters = {
-  all: { label: "All users", test: () => true },
-  expiring: { label: "Expiring in 7 days", test: (r: AdminRow) => !!r.plan && r.daysLeft !== null && r.daysLeft <= 7 },
-  pending: { label: "Cash to activate", test: (r: AdminRow) => r.pendingCash > 0 },
-  expired: { label: "No active plan", test: (r: AdminRow) => !r.plan },
-  pro: { label: "Pro", test: (r: AdminRow) => r.plan?.plan === "pro" },
-  vip: { label: "VIP", test: (r: AdminRow) => r.plan?.plan === "vip" },
-} as const;
-type FilterKey = keyof typeof filters;
+export const metadata: Metadata = { title: "Control room" };
 
 const fmt = (d: Date | null | undefined) => (d ? d.toLocaleDateString("en-GB", { dateStyle: "medium" }) : "—");
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ show?: string }> }) {
-  const { show } = await searchParams;
-  const key: FilterKey = show && show in filters ? (show as FilterKey) : "all";
-  const rows = await listUsersWithPlans();
-  const visible = rows.filter(filters[key].test);
-  const count = (k: FilterKey) => rows.filter(filters[k].test).length;
+function PeopleList({ rows, empty, note }: { rows: AdminRow[]; empty: string; note: (r: AdminRow) => React.ReactNode }) {
+  if (rows.length === 0) return <p className="py-6 text-sm text-ink/50">{empty}</p>;
+  return (
+    <ul className="divide-y divide-line">
+      {rows.map((r) => (
+        <li key={r.user.id}>
+          <Link
+            href={`/admin/users/${r.user.id}`}
+            className="flex items-center justify-between gap-4 py-3 text-sm transition-colors hover:text-copper"
+          >
+            <span className="min-w-0">
+              <span className="block truncate font-semibold">{r.user.name}</span>
+              <span className="block truncate text-ink/55">{r.user.email}</span>
+            </span>
+            <span className="shrink-0 text-right text-xs text-ink/70">{note(r)}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export default async function Page() {
+  const [rows, [{ value: newMessages }]] = await Promise.all([
+    listUsersWithPlans(),
+    getDb().select({ value: count() }).from(schema.contactMessages).where(eq(schema.contactMessages.status, "new")),
+  ]);
+
+  const cash = rows.filter((r) => r.pendingCash > 0);
+  const expiring = rows
+    .filter((r) => r.plan && r.daysLeft !== null && r.daysLeft <= 7)
+    .sort((a, b) => (a.daysLeft ?? 0) - (b.daysLeft ?? 0));
+  const unconfirmed = rows.filter((r) => !r.user.emailVerified);
+  const recent = rows.slice(0, 6);
+
+  const stats = [
+    { label: "Users", value: rows.length, href: "/admin/users" },
+    { label: "Pro", value: rows.filter((r) => r.plan?.plan === "pro").length, href: "/admin/users?show=pro" },
+    { label: "VIP", value: rows.filter((r) => r.plan?.plan === "vip").length, href: "/admin/users?show=vip" },
+    { label: "Free", value: rows.filter((r) => r.plan?.plan === "free").length, href: "/admin/users" },
+    { label: "Cash to activate", value: cash.length, href: "/admin/users?show=pending", alert: cash.length > 0 },
+    { label: "Expiring in 7 days", value: expiring.length, href: "/admin/users?show=expiring", alert: expiring.length > 0 },
+  ];
 
   return (
     <>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {(["all", "pro", "vip", "expiring"] as const).map((k) => (
-          <div key={k} className="border border-line bg-paper p-5">
-            <p className="eyebrow text-stone">{filters[k].label}</p>
-            <p className="mt-2 font-serif text-4xl">{count(k)}</p>
-          </div>
+      <p className="eyebrow text-copper">Control room</p>
+      <h1 className="mt-3 font-serif text-4xl md:text-5xl">Today at Alice Blade</h1>
+
+      <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+        {stats.map((s) => (
+          <Link
+            key={s.label}
+            href={s.href}
+            className={`flex flex-col justify-between gap-3 border p-4 transition-colors hover:border-ink ${s.alert ? "border-copper bg-copper/5" : "border-line bg-paper"}`}
+          >
+            <p className={`text-xs font-semibold uppercase tracking-wider ${s.alert ? "text-copper" : "text-stone"}`}>{s.label}</p>
+            <p className="font-serif text-4xl leading-none">{s.value}</p>
+          </Link>
         ))}
       </div>
 
-      <nav aria-label="Filter users" className="mt-8 flex flex-wrap gap-2">
-        {(Object.keys(filters) as FilterKey[]).map((k) => (
-          <Link
-            key={k}
-            href={k === "all" ? "/admin" : `/admin?show=${k}`}
-            className={`border px-3 py-1.5 text-sm ${k === key ? "border-ink bg-ink text-paper" : "border-line hover:border-ink"}`}
-          >
-            {filters[k].label} ({count(k)})
-          </Link>
-        ))}
-      </nav>
+      <div className="mt-8 grid gap-6 xl:grid-cols-2">
+        <section className="border border-line bg-paper p-6">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 className="font-serif text-2xl">Cash to activate</h2>
+            <Link href="/admin/users?show=pending" className="text-sm text-ink/60 hover:text-ink">
+              See all
+            </Link>
+          </div>
+          <PeopleList rows={cash} empty="No cash payments waiting." note={(r) => `${r.pendingCash} request${r.pendingCash > 1 ? "s" : ""}`} />
+        </section>
 
-      <div className="mt-6 overflow-x-auto border border-line">
-        <table className="w-full min-w-[960px] text-left text-sm">
-          <thead className="bg-paper-deep text-xs uppercase tracking-wider text-ink/60">
-            <tr>
-              <th className="px-4 py-3">User</th>
-              <th className="px-4 py-3">Business</th>
-              <th className="px-4 py-3">Plan</th>
-              <th className="px-4 py-3">Payment</th>
-              <th className="px-4 py-3">Ends</th>
-              <th className="px-4 py-3">Reminder</th>
-              <th className="px-4 py-3" />
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-line">
-            {visible.map(({ user, plan, latest, pendingCash, daysLeft }) => {
-              const shown = plan ?? latest;
-              const soon = !!plan && daysLeft !== null && daysLeft <= 7;
-              return (
-                <tr key={user.id} className={soon ? "bg-copper/5" : undefined}>
-                  <td className="px-4 py-3">
-                    <Link href={`/admin/users/${user.id}`} className="font-semibold hover:text-copper">
-                      {user.name}
-                    </Link>
-                    <div className="text-ink/60">{user.email}</div>
-                    <div className="text-ink/60">{user.phone}</div>
-                    {!user.emailVerified && <div className="text-xs text-copper">Email not confirmed</div>}
-                  </td>
-                  <td className="px-4 py-3">
-                    <div>{user.businessName ?? "—"}</div>
-                    <div className="text-ink/60">{user.businessCode}</div>
-                  </td>
-                  <td className="px-4 py-3">
-                    {plan ? planLabel[plan.plan] : <span className="text-ink/50">None</span>}
-                    {pendingCash > 0 && <div className="text-xs font-semibold text-copper">Cash to activate</div>}
-                  </td>
-                  <td className="px-4 py-3">{shown ? methodLabel[shown.paymentMethod] : "—"}</td>
-                  <td className="px-4 py-3">
-                    {fmt(shown?.endsAt)}
-                    {daysLeft !== null && (
-                      <div className={soon || daysLeft < 0 ? "text-xs font-semibold text-copper" : "text-xs text-ink/50"}>
-                        {daysLeft >= 0 ? `${daysLeft} days left` : `ended ${-daysLeft} days ago`}
-                      </div>
-                    )}
-                  </td>
-                  <td className="px-4 py-3 text-ink/60">{fmt(shown?.reminderSentAt)}</td>
-                  <td className="px-4 py-3 text-right">
-                    {shown?.endsAt && (
-                      <form action={sendReminder}>
-                        <input type="hidden" name="subscriptionId" value={shown.id} />
-                        <button className="border border-ink/25 px-3 py-1.5 text-xs font-semibold hover:border-ink">
-                          Send reminder
-                        </button>
-                      </form>
-                    )}
-                  </td>
-                </tr>
-              );
-            })}
-            {visible.length === 0 && (
-              <tr>
-                <td colSpan={7} className="px-4 py-10 text-center text-ink/50">
-                  No users here.
-                </td>
-              </tr>
+        <section className="border border-line bg-paper p-6">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 className="font-serif text-2xl">Plans ending soon</h2>
+            <Link href="/admin/users?show=expiring" className="text-sm text-ink/60 hover:text-ink">
+              See all
+            </Link>
+          </div>
+          <PeopleList
+            rows={expiring}
+            empty="No plans end in the next 7 days."
+            note={(r) => (
+              <>
+                {planLabel[r.plan!.plan]} · <span className="font-semibold text-copper">{r.daysLeft} days</span>
+                <br />
+                {r.plan?.reminderSentAt ? `reminded ${fmt(r.plan.reminderSentAt)}` : "no reminder yet"}
+              </>
             )}
-          </tbody>
-        </table>
+          />
+        </section>
+
+        <section className="border border-line bg-paper p-6">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 className="font-serif text-2xl">Newest sign-ups</h2>
+            <Link href="/admin/users" className="text-sm text-ink/60 hover:text-ink">
+              All users
+            </Link>
+          </div>
+          <PeopleList
+            rows={recent}
+            empty="Nobody has signed up yet."
+            note={(r) => (
+              <>
+                {fmt(r.user.createdAt)}
+                {!r.user.emailVerified && <span className="block text-copper">not confirmed</span>}
+              </>
+            )}
+          />
+        </section>
+
+        <section className="border border-ink bg-ink p-6 text-paper">
+          <h2 className="font-serif text-2xl">Also waiting</h2>
+          <ul className="mt-4 divide-y divide-paper/10 text-sm">
+            <li>
+              <Link href="/admin/potential-clients" className="flex justify-between gap-4 py-3 hover:text-copper-light">
+                <span>New potential clients</span>
+                <span className="font-serif text-2xl leading-none">{newMessages}</span>
+              </Link>
+            </li>
+            <li>
+              <Link href="/admin/users?show=unconfirmed" className="flex justify-between gap-4 py-3 hover:text-copper-light">
+                <span>Sign-ups that haven&apos;t confirmed their email</span>
+                <span className="font-serif text-2xl leading-none">{unconfirmed.length}</span>
+              </Link>
+            </li>
+          </ul>
+        </section>
       </div>
     </>
   );

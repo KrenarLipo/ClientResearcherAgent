@@ -28,17 +28,12 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             <nav aria-label="Account" className="flex items-center gap-5 text-sm">
               {user ? (
                 <>
-                  <Link href="/dashboard" className="text-paper/80 hover:text-paper">
-                    Dashboard
+                  <Link
+                    href={user.role === "super_admin" ? "/admin" : "/dashboard"}
+                    className="hidden text-paper/80 hover:text-paper sm:inline"
+                  >
+                    {user.role === "super_admin" ? "Control room" : "My dashboard"}
                   </Link>
-                  <Link href="/dashboard/billing" className="text-paper/80 hover:text-paper">
-                    Plan &amp; billing
-                  </Link>
-                  {user.role === "super_admin" && (
-                    <Link href="/admin" className="font-semibold text-copper-light hover:text-paper">
-                      Super-admin
-                    </Link>
-                  )}
                   <SignOutButton />
                 </>
               ) : (
@@ -47,7 +42,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
                     Log in
                   </Link>
                   <Link href="/register" className="btn-primary px-4! py-2!">
-                    Start free
+                    Sign up free
                   </Link>
                 </>
               )}

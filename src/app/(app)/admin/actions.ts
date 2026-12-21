@@ -2,8 +2,9 @@
 
 import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { getDb, schema } from "@/db";
-import { requireAdmin } from "@/lib/auth";
+import { getAuth, requireAdmin } from "@/lib/auth";
 import { activateSubscription, daysLeft, planLabel, type Method, type Plan } from "@/lib/billing";
 import { emailHtml, sendEmail } from "@/lib/email";
 import { site } from "@/content/site";
@@ -86,3 +87,55 @@ export async function sendReminder(formData: FormData) {
   revalidatePath("/admin");
 }
 
+
+export type ActionState = { ok?: string; error?: string } | null;
+
+async function findUser(formData: FormData) {
+  const id = String(formData.get("userId"));
+  const [user] = await getDb().select().from(users).where(eq(users.id, id));
+  return user;
+}
+
+/** Email the user a link to set a new password. The admin never sees or sets the password. */
+export async function sendUserPasswordReset(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  await requireAdmin();
+  const user = await findUser(formData);
+  if (!user) return { error: "User not found." };
+  try {
+    await getAuth().api.requestPasswordReset({ body: { email: user.email, redirectTo: "/reset-password" } });
+    return { ok: `Password reset link sent to ${user.email}.` };
+  } catch {
+    return { error: "Couldn't send the email. Check the Gmail settings and try again." };
+  }
+}
+
+/** Send the confirmation link again to someone who hasn't confirmed their email. */
+export async function resendUserConfirmation(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  await requireAdmin();
+  const user = await findUser(formData);
+  if (!user) return { error: "User not found." };
+  if (user.emailVerified) return { ok: "This email is already confirmed." };
+  try {
+    await getAuth().api.sendVerificationEmail({ body: { email: user.email, callbackURL: "/dashboard" } });
+    return { ok: `Confirmation link sent to ${user.email}.` };
+  } catch {
+    return { error: "Couldn't send the email. Check the Gmail settings and try again." };
+  }
+}
+
+/**
+ * Delete an account for good: the user, their logins, sessions and all plan
+ * periods (the database removes those with the user). Super-admins can't be deleted here.
+ */
+export async function deleteUser(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  const admin = await requireAdmin();
+  const user = await findUser(formData);
+  if (!user) return { error: "User not found." };
+  if (user.id === admin.id || user.role === "super_admin") return { error: "Super-admin accounts can't be deleted here." };
+  if (String(formData.get("confirm") ?? "").trim().toLowerCase() !== user.email.toLowerCase()) {
+    return { error: "Type the user's email exactly to confirm." };
+  }
+  await getDb().delete(users).where(eq(users.id, user.id));
+  revalidatePath("/admin", "layout");
+  redirect(`/admin/users?deleted=${encodeURIComponent(user.email)}`);
+}

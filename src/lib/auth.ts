@@ -125,11 +125,16 @@ export async function getSession() {
   return getAuth().api.getSession({ headers: await headers() });
 }
 
-/** For pages and actions that need a logged-in user. */
+/**
+ * For pages and actions that need a logged-in user with a confirmed email.
+ * Not logged in → /login. Email not confirmed yet → /check-email (with a resend button).
+ */
 export async function requireUser() {
   const session = await getSession();
   if (!session) redirect("/login");
-  return session.user as unknown as SessionUser;
+  const user = session.user as unknown as SessionUser;
+  if (!user.emailVerified) redirect(`/check-email?email=${encodeURIComponent(user.email)}`);
+  return user;
 }
 
 /** For super-admin pages and actions. Everyone else gets a 404-like redirect. */

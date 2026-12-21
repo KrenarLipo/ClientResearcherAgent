@@ -13,7 +13,8 @@ export default async function Page() {
 
   return (
     <>
-      <h1 className="font-serif text-4xl">Potential clients</h1>
+      <p className="eyebrow text-copper">Potential clients</p>
+      <h1 className="mt-3 font-serif text-4xl md:text-5xl">Leads from the website</h1>
       <p className="mt-2 max-w-2xl text-ink/70">
         Early-access signups for the Client Researcher Agent and messages from the website. People who already registered are
         marked.
