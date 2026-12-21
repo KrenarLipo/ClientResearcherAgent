@@ -3,8 +3,13 @@
 // usage limits all read from here, so change numbers only in this file.
 
 export const plans = {
-  /** Free trial, to test the agent on your own market. */
-  free: { priceUsd: 0, leads: 3, emails: 3 },
+  /**
+   * Free trial, valid for the first month only:
+   * - `leads`: fully researched potential clients, each with a drafted email (`emails`);
+   * - `basicLeads`: a basic Google Maps search (listing info only: name, address,
+   *   phone, website, rating), with no detailed research and no emails.
+   */
+  free: { priceUsd: 0, months: 1, leads: 3, emails: 3, basicLeads: 50 },
   /** Monthly subscription. */
   pro: {
     priceUsd: 25,
