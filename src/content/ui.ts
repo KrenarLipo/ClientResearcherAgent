@@ -25,6 +25,8 @@ const en = {
   ],
   /** Extra footer links that are not in the main menu. */
   footerExtra: [] as { label: string; path: string }[],
+  /** Sentence with a link to the local marketing page (Albanian only). */
+  marketingLink: null as { before: string; anchor: string; after: string } | null,
   common: {
     contact: "Contact",
     bookCall: "Book a free call",
@@ -205,7 +207,15 @@ const sq: Ui = {
     { label: "Shërbime", path: "/services" },
     { label: "Rreth meje", path: "/about" },
   ],
-  footerExtra: [{ label: "Blog", path: "/blog" }],
+  footerExtra: [
+    { label: "Agjenci marketingu në Tiranë", path: "/work/marketing" },
+    { label: "Blog", path: "/blog" },
+  ],
+  marketingLink: {
+    before: "Kërkoni një ",
+    anchor: "agjenci marketingu në Tiranë",
+    after: " që merret me rrjetet sociale, reklamat dhe raportet? Shihni si punojmë, çfarë merrni në 30 ditët e para dhe si caktohet çmimi.",
+  },
   common: {
     contact: "Kontakt",
     bookCall: "Rezervo takim falas",

@@ -115,6 +115,15 @@ export function ArticleView({ slug }: { slug: string }) {
               {s.example && (
                 <p className="mt-6 border-l-2 border-copper bg-paper-deep px-5 py-4 leading-relaxed text-ink/80">{s.example}</p>
               )}
+              {s.link && (
+                <p className="mt-5 text-lg leading-relaxed text-ink/80">
+                  {s.link.before}
+                  <Link href={href(s.link.path)} className="font-semibold text-copper underline underline-offset-4">
+                    {s.link.anchor}
+                  </Link>
+                  {s.link.after}
+                </p>
+              )}
             </section>
           ))}
 

@@ -23,7 +23,12 @@ export type LocalService = {
   introTitle: string;
   intro: string[];
   includesTitle: string;
-  includes: { title: string; text: string }[];
+  includes: { title: string; text: string; example?: string }[];
+  /** Optional extra sections (used by the marketing page). */
+  audience?: { title: string; items: { title: string; text: string }[] };
+  first30?: { title: string; intro: string; items: { time: string; title: string; text: string }[] };
+  pricing?: { title: string; paragraphs: string[] };
+  proof?: { title: string; intro: string; items: { label: string; title: string; text: string; path: string; lang?: "en" }[] };
   processTitle: string;
   process: { title: string; time: string; text: string }[];
   resultsTitle: string;
@@ -42,7 +47,7 @@ export const localServicesSq: Record<"marketing" | "influencer", LocalService> =
     serviceType: "Marketing dixhital",
     seoTitle: "Agjenci Marketingu Dixhital në Tiranë | Alice Blade",
     seoDescription:
-      "Agjenci marketingu në Tiranë për biznese që duan më shumë klientë: strategji, marketing në rrjete sociale, reklama në Meta dhe TikTok, dhe raporte të qarta.",
+      "Agjenci marketingu në Tiranë për marketing dixhital që sjell klientë: rrjete sociale, reklama në Meta e TikTok, faqe uljeje dhe raporte të qarta çdo muaj.",
     eyebrow: "Marketing dixhital · Tiranë",
     title: "Agjenci marketingu në Tiranë për *marketing dixhital* që sjell klientë",
     lead: "Strategji, rrjete sociale, reklama me pagesë dhe faqe që shesin, të lidhura në një sistem të vetëm. Për biznese në Tiranë dhe në gjithë Shqipërinë që duan klientë, jo vetëm pëlqime.",
@@ -52,34 +57,121 @@ export const localServicesSq: Record<"marketing" | "influencer", LocalService> =
     intro: [
       "Shumë biznese në Shqipëri e nisin marketingun dixhital me një post të sponsorizuar herë pas here dhe me shpresën se diçka do të ndodhë. Ndonjëherë funksionon, por zakonisht askush nuk e di pse, dhe paratë për reklama shpenzohen pa një plan.",
       "Një agjenci marketingu duhet t'ju japë të kundërtën: një plan të qartë, mesazhe që u flasin klientëve tuaj të vërtetë dhe shifra që tregojnë sa klientë sjell çdo kanal. Puna jonë fillon nga pyetja më e thjeshtë: kush janë klientët tuaj dhe ku i gjejmë? Vetëm pastaj zgjedhim platformat, formatet dhe buxhetin.",
+      "Nëse po kërkoni një agjensi marketingu në Tiranë, siç e shkruajnë shpesh, kjo faqe ju tregon saktë çfarë bëjmë, si punojmë, çfarë merrni në 30 ditët e para dhe si caktohet çmimi, që të vendosni para se të na telefononi.",
     ],
     includesTitle: "Çfarë përfshin shërbimi",
     includes: [
       {
         title: "Strategji dhe pozicionim",
         text: "Përcaktojmë klientin ideal, çfarë ju dallon nga konkurrentët dhe mesazhin kryesor. Ky është baza për çdo post, reklamë dhe faqe.",
+        example: "Shembull: një klinikë estetike që u flet të gjithëve vendos të fokusohet te gratë 30–45 vjeç në Tiranë që kërkojnë trajtime pa operacion.",
       },
       {
         title: "Marketing në rrjete sociale",
         text: "Plan mujor për Instagram, Facebook, TikTok dhe LinkedIn, me formate që funksionojnë për tregun shqiptar: video të shkurtra, karusele dhe histori.",
+        example: "Shembull: një restorant poston dy Reels në javë nga kuzhina dhe një karusel me menunë e ditës, në vend të fotove të rastësishme.",
       },
       {
         title: "Reklama me pagesë",
         text: "Fushata në Meta (Facebook dhe Instagram), TikTok dhe Google, me audienca të ndërtuara mbi klientët tuaj dhe teste të vazhdueshme të reklamave.",
+        example: "Shembull: një shkollë gjuhësh teston tre reklama për kurset e verës dhe e çon buxhetin te ajo që sjell më shumë regjistrime.",
       },
       {
         title: "Faqe uljeje dhe funnel shitjesh",
         text: "Faqe të thjeshta që e kthejnë vizitorin në kontakt: një ofertë e qartë, një formular ose një buton për WhatsApp, dhe ndjekje me email.",
+        example: "Shembull: një agjenci imobiliare krijon një faqe për një projekt të ri banimi, ku vizitori lë numrin për të marrë planimetritë.",
       },
       {
         title: "Email marketing",
         text: "Sekuenca automatike për klientët e rinj dhe për ata që nuk kanë blerë ende, që biseda të mos humbasë pas kontaktit të parë.",
+        example: "Shembull: kush shkarkon katalogun e një dyqani mobiljesh merr pas tre ditësh një email me projektet më të kërkuara dhe një ftesë në showroom.",
       },
       {
         title: "Raporte të qarta",
         text: "Një raport i thjeshtë çdo muaj: sa kushtoi, sa kontakte erdhën, nga cili kanal dhe çfarë ndryshojmë muajin tjetër.",
+        example: "Shembull: raporti tregon se Instagram sjell kontakte më lirë se Facebook, prandaj muajin tjetër buxheti zhvendoset atje.",
       },
     ],
+    audience: {
+      title: "Për kë është ky shërbim",
+      items: [
+        {
+          title: "Biznese vendase në Tiranë",
+          text: "Restorante, klinika, salone, dyqane dhe shkolla që duan më shumë klientë nga qyteti, jo vetëm më shumë ndjekës.",
+        },
+        {
+          title: "Biznese që u shesin bizneseve të tjera",
+          text: "Kompani shërbimesh, furnitorë dhe firma IT që kanë nevojë për kontakte të reja çdo muaj dhe një proces të qartë shitjeje.",
+        },
+        {
+          title: "Pasuri të paluajtshme dhe ndërtim",
+          text: "Agjenci dhe ndërtues që duan të gjejnë blerës ose qiramarrës për projekte të reja, në Shqipëri dhe në diasporë.",
+        },
+        {
+          title: "Biznese që kanë provuar pa rezultat",
+          text: "Nëse keni paguar për postime të sponsorizuara ose për një agjenci tjetër dhe nuk e dini çfarë solli, fillojmë me një analizë të qartë të asaj që është bërë.",
+        },
+      ],
+    },
+    first30: {
+      title: "Çfarë merrni në 30 ditët e para",
+      intro: "Muaji i parë ka një qëllim: të ndërtojë bazën dhe të nisë testet e para, që nga muaji i dytë të punojmë me të dhëna të vërteta.",
+      items: [
+        {
+          time: "Ditët 1–7",
+          title: "Analizë dhe objektiva",
+          text: "Një përmbledhje me shkrim e profileve, reklamave të mëparshme dhe tre konkurrentëve kryesorë, plus objektivat e muajit në numra që mund të maten.",
+        },
+        {
+          time: "Ditët 8–14",
+          title: "Plani dhe materialet",
+          text: "Kalendari i përmbajtjes për muajin, tekstet dhe idetë për video, dhe strukturat e para të fushatave, gati për miratimin tuaj.",
+        },
+        {
+          time: "Ditët 15–21",
+          title: "Nisja",
+          text: "Publikimet e para dhe fushatat me pagesë nisin. Lidhim matjen e kontakteve, që çdo mesazh, telefonatë ose formular të numërohet.",
+        },
+        {
+          time: "Ditët 22–30",
+          title: "Raporti i parë",
+          text: "Një raport i shkurtër me shifrat e para, çfarë po funksionon, çfarë ndalojmë dhe plani për muajin e dytë.",
+        },
+      ],
+    },
+    pricing: {
+      title: "Sa kushton",
+      paragraphs: [
+        "Puna jonë paguhet me një tarifë fikse mujore, që e shihni të shkruar në propozim para se të filloni. Tarifa varet nga numri i kanaleve, sasia e përmbajtjes dhe nëse ju duhen faqe uljeje ose email marketing.",
+        "Buxheti i reklamave është veçmas: e paguani direkt te Meta, TikTok ose Google, nga llogaria e biznesit tuaj, dhe e vendosni ju. Kështu e dini gjithmonë saktë sa shkon për reklama dhe sa për punën tonë.",
+        "Pas takimit falas merrni një propozim me çmim të saktë. Pa kontrata të gjata: shumica e bashkëpunimeve vazhdojnë muaj pas muaji.",
+      ],
+    },
+    proof: {
+      title: "Puna jonë",
+      intro: "Publikojmë vetëm punë të vërtetë, me lejen e klientëve. Studimet e plota të rasteve të marketingut po përgatiten; ndërkohë këtu mund të shihni si punojmë dhe çfarë po ndërtojmë.",
+      items: [
+        {
+          label: "Agjentë AI",
+          title: "Client Researcher Agent",
+          text: "Agjenti AI që gjen klientë të rinj për bizneset, i studion dhe përgatit mesazhe personale. Po ndërtohet tani dhe do të jetë i disponueshëm në këtë faqe.",
+          path: "/work/ai-agents",
+        },
+        {
+          label: "Influencer marketing",
+          title: "Si punojmë me influencerët",
+          text: "Procesi i plotë i fushatave me influencerë shqiptarë: përzgjedhja, brief-i, publikimi dhe matja e shitjeve.",
+          path: "/work/content-creation",
+        },
+        {
+          label: "English",
+          title: "Digital marketing projects",
+          text: "Faqja në anglisht e shërbimit të marketingut, ku do të publikohen studimet e rasteve sapo të jenë gati.",
+          path: "/work/marketing",
+          lang: "en",
+        },
+      ],
+    },
     processTitle: "Si punojmë dhe sa zgjat",
     process: [
       {
@@ -126,6 +218,10 @@ export const localServicesSq: Record<"marketing" | "influencer", LocalService> =
       {
         q: "Kush e menaxhon llogarinë e reklamave?",
         a: "Llogaria e reklamave mbetet në emrin e biznesit tuaj. Ne marrim akses për ta menaxhuar, kështu që të dhënat dhe historiku mbeten gjithmonë tuajat.",
+      },
+      {
+        q: "Si të zgjedh një agjensi marketingu në Tiranë?",
+        a: "Pyesni tre gjëra: kush e zotëron llogarinë e reklamave, çfarë raporti merrni çdo muaj dhe si matet një kontakt. Një agjenci e mirë ju jep akses të plotë, raporte të qarta dhe nuk premton shifra para se të njohë biznesin tuaj.",
       },
       {
         q: "Sa shpejt shihen rezultatet?",
