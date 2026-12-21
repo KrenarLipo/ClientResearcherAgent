@@ -19,7 +19,7 @@ let transport: Transporter | undefined;
 
 function getTransport() {
   const user = process.env.GMAIL_USER;
-  const pass = process.env.GMAIL_APP_PASSWORD;
+  const pass = process.env.GMAIL_APP_PASSWORD?.replace(/\s/g, ""); // Google shows it with spaces
   if (!user || !pass) return undefined;
   transport ??= nodemailer.createTransport({ service: "gmail", auth: { user, pass } });
   return transport;
