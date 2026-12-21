@@ -12,6 +12,30 @@ import { getDb, schema } from "@/db";
 import { emailHtml, sendEmail } from "@/lib/email";
 import { startFreePlan } from "@/lib/billing";
 
+// Tells the site inbox (GMAIL_USER, the super-admin) about each new sign-up.
+// The confirmation link itself only goes to the person who registered.
+async function notifyAdminOfSignup(user: { id: string; name: string; email: string } & Record<string, unknown>) {
+  const admin = process.env.GMAIL_USER;
+  if (!admin || user.email.toLowerCase() === admin.toLowerCase()) return;
+  const field = (v: unknown) => (typeof v === "string" && v.trim() ? v : "—");
+  const lines = [
+    `New sign-up: ${user.name} (${user.email}).`,
+    `A confirmation link has been sent to ${user.email}. Their free month is active once they confirm.`,
+    `Business: ${field(user.businessName)} · code ${field(user.businessCode)}`,
+    `Phone: ${field(user.phone)} · Address: ${field(user.businessAddress)}`,
+  ];
+  try {
+    await sendEmail({
+      to: admin,
+      subject: `New sign-up: ${user.name}`,
+      text: lines.join("\n\n"),
+      html: emailHtml(lines, { label: "Open in super-admin", url: `${baseURL()}/admin/users/${user.id}` }),
+    });
+  } catch (err) {
+    console.error("Sign-up notification failed:", err); // never block the sign-up itself
+  }
+}
+
 function baseURL() {
   if (process.env.BETTER_AUTH_URL) return process.env.BETTER_AUTH_URL;
   if (process.env.VERCEL_ENV === "production") return "https://aliceblade.com";
@@ -57,6 +81,7 @@ function createAuth() {
     },
     emailVerification: {
       sendOnSignUp: true,
+      sendOnSignIn: true, // logging in before confirming sends a fresh link
       autoSignInAfterVerification: true,
       expiresIn: 60 * 60 * 24,
       sendVerificationEmail: async ({ user, url }) => {
@@ -77,6 +102,7 @@ function createAuth() {
           // Every new account starts with the free first-month plan.
           after: async (user) => {
             await startFreePlan(user.id);
+            await notifyAdminOfSignup(user);
           },
         },
       },

@@ -43,7 +43,11 @@ export function LoginForm() {
       <FormError message={error} />
       {unverified && (
         <p className="text-sm text-ink/60">
-          Sent to {unverified}. Check your spam folder if you don&apos;t see it.
+          Sent to {unverified}. Check your spam folder if you don&apos;t see it, or{" "}
+          <Link href={`/check-email?email=${encodeURIComponent(unverified)}`} className="underline underline-offset-4 hover:text-ink">
+            send it again
+          </Link>
+          .
         </p>
       )}
       <button type="submit" disabled={pending} className="btn-primary disabled:opacity-60">

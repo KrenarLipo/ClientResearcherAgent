@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AuthCard } from "@/components/app/Form";
+import { ResendButton } from "./ResendButton";
 
 export const metadata: Metadata = { title: "Check your email" };
 
@@ -15,6 +16,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ e
       <Link href="/login" className="link-arrow mt-8">
         Go to log in <span aria-hidden="true">→</span>
       </Link>
+      <ResendButton email={email} />
     </AuthCard>
   );
 }
