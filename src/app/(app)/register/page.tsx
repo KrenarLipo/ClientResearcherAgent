@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
-import { getSession } from "@/lib/auth";
+import { getSession, type SessionUser } from "@/lib/auth";
 import { AuthCard } from "@/components/app/Form";
+import { SignedInCard } from "@/components/app/SignedInCard";
 import { RegisterForm } from "./RegisterForm";
 
 export const metadata: Metadata = { title: "Create your account" };
 
 export default async function Page() {
-  if (await getSession().catch(() => null)) redirect("/dashboard");
+  const session = await getSession().catch(() => null);
+  const user = session?.user as SessionUser | undefined;
+  if (user?.emailVerified) return <SignedInCard user={user} />;
   return (
     <AuthCard
       title="Start your free month"

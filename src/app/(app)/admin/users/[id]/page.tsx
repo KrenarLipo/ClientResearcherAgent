@@ -6,12 +6,15 @@ import { getDb, schema } from "@/db";
 import { currentPlan, effectiveStatus, getSubscriptions, methodLabel, planLabel, usdCents } from "@/lib/billing";
 import { activatePending, cancelSubscription, grantPlan, sendReminder } from "../../actions";
 import { inputClass } from "@/components/app/Form";
+import { requireAdmin } from "@/lib/auth";
+import { AccountActions } from "./AccountActions";
 
 export const metadata: Metadata = { title: "User" };
 
 const fmt = (d: Date | null | undefined) => (d ? d.toLocaleDateString("en-GB", { dateStyle: "medium" }) : "—");
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
+  const admin = await requireAdmin();
   const { id } = await params;
   const [user] = await getDb().select().from(schema.users).where(eq(schema.users.id, id));
   if (!user) notFound();
@@ -32,7 +35,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 
   return (
     <>
-      <Link href="/admin" className="text-sm text-ink/60 hover:text-ink">
+      <Link href="/admin/users" className="text-sm text-ink/60 hover:text-ink">
         ← All users
       </Link>
       <h1 className="mt-4 font-serif text-4xl">{user.name}</h1>
@@ -40,7 +43,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         {plan ? `${planLabel[plan.plan]} until ${fmt(plan.endsAt)}` : "No active plan"}
       </p>
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_1.2fr]">
+      <div className="mt-8 grid gap-6 xl:grid-cols-[1.3fr_1fr]">
         <section className="border border-line bg-paper p-6">
           <h2 className="eyebrow text-stone">Details</h2>
           <dl className="mt-4 divide-y divide-line text-sm">
@@ -54,12 +57,24 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         </section>
 
         <section className="border border-line bg-paper p-6">
+          <h2 className="eyebrow text-stone">Account</h2>
+          <div className="mt-4">
+            <AccountActions
+              userId={user.id}
+              email={user.email}
+              verified={user.emailVerified}
+              canDelete={user.id !== admin.id && user.role !== "super_admin"}
+            />
+          </div>
+        </section>
+
+        <section className="border border-line bg-paper p-6 xl:col-span-2">
           <h2 className="eyebrow text-stone">Give or extend a plan</h2>
           <p className="mt-2 text-sm text-ink/60">
             For VIP/custom deals, cash paid in advance or a goodwill extension. It starts when the current period of the same plan
             ends.
           </p>
-          <form action={grantPlan} className="mt-5 grid gap-4 sm:grid-cols-2">
+          <form action={grantPlan} className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <input type="hidden" name="userId" value={user.id} />
             <label className="text-sm">
               Plan
@@ -86,11 +101,11 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
               Amount paid (USD)
               <input name="amountUsd" type="number" min={0} step="0.01" defaultValue={0} className={inputClass} />
             </label>
-            <label className="text-sm sm:col-span-2">
+            <label className="text-sm sm:col-span-2 xl:col-span-3">
               Notes
               <input name="notes" maxLength={500} placeholder="e.g. custom plan: 500 leads/month" className={inputClass} />
             </label>
-            <button className="btn-primary sm:col-span-2">Activate plan</button>
+            <button className="btn-primary self-end sm:col-span-2 xl:col-span-1">Activate plan</button>
           </form>
         </section>
       </div>

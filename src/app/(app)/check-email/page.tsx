@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AuthCard } from "@/components/app/Form";
-import { ResendButton } from "./ResendButton";
+import { ResendButton } from "@/components/app/ResendButton";
 
 export const metadata: Metadata = { title: "Check your email" };
 

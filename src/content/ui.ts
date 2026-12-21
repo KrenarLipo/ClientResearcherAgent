@@ -34,6 +34,9 @@ const en = {
   common: {
     contact: "Contact",
     bookCall: "Book a free call",
+    logIn: "Log in",
+    signUp: "Sign up",
+    myAccount: "My account",
     email: "Email",
     phone: "Phone",
     home: "Home",
@@ -223,6 +226,9 @@ const sq: Ui = {
   common: {
     contact: "Kontakt",
     bookCall: "Rezervo takim falas",
+    logIn: "Hyr",
+    signUp: "Regjistrohu",
+    myAccount: "Llogaria ime",
     email: "Email",
     phone: "Telefon",
     home: "Kryefaqja",

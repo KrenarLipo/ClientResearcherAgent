@@ -27,7 +27,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const plan = currentPlan(subs);
 
   return (
-    <div className="container-x py-12 md:py-16">
+    <div>
       <p className="eyebrow text-copper">Plan &amp; billing</p>
       <h1 className="mt-3 font-serif text-4xl md:text-5xl">
         {plan ? `${planLabel[plan.plan]} plan` : "No active plan"}

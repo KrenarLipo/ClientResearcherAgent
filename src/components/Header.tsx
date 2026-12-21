@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
+import { AccountLinks } from "./AccountLinks";
 import { site } from "@/content/site";
 import { ui } from "@/content/ui";
 import { localePath, switchLocalePath, type Locale } from "@/i18n";
@@ -57,7 +58,7 @@ export function Header({ locale }: { locale: Locale }) {
         <div className="container-x flex items-center justify-between">
           <Logo tone="light" href={localePath(locale, "/")} label={t.common.logoLabel} />
 
-          <nav className="hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-8" aria-label={t.common.mainNav}>
+          <nav className="hidden items-center gap-3 whitespace-nowrap lg:flex xl:gap-6 2xl:gap-8" aria-label={t.common.mainNav}>
             {nav.map((item) => {
               const active = pathname === item.href;
               return (
@@ -81,6 +82,7 @@ export function Header({ locale }: { locale: Locale }) {
             >
               {t.common.switchLabel}
             </a>
+            <AccountLinks t={t.common} variant="desktop" />
             <Link href={localePath(locale, "/contact")} className="btn-primary px-5! py-2.5!">
               {t.common.contact}
             </Link>
@@ -149,7 +151,8 @@ export function Header({ locale }: { locale: Locale }) {
             })}
           </ul>
 
-          <div className="mt-auto pt-10">
+          <div className="mt-auto grid gap-3 pt-10">
+            <AccountLinks t={t.common} variant="mobile" onNavigate={close} />
             <Link href={localePath(locale, "/contact")} onClick={close} className="btn-primary w-full">
               {t.common.bookCall}
             </Link>
