@@ -24,9 +24,13 @@ const en = {
     { label: "About", path: "/about" },
   ],
   /** Extra footer links that are not in the main menu. */
-  footerExtra: [] as { label: string; path: string }[],
+  footerExtra: [{ label: "Digital marketing agency in Tirana", path: "/work/marketing" }] as { label: string; path: string }[],
   /** Sentence with a link to the local marketing page (Albanian only). */
-  marketingLink: null as { before: string; anchor: string; after: string } | null,
+  marketingLink: {
+    before: "Looking for a ",
+    anchor: "digital marketing agency in Tirana",
+    after: " that handles social media, ads and reporting? See what's included, what you get in the first 30 days and how pricing works.",
+  } as { before: string; anchor: string; after: string } | null,
   common: {
     contact: "Contact",
     bookCall: "Book a free call",

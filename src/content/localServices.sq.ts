@@ -7,6 +7,7 @@
 // "influencer marketing", "influencer shqiptare". No invented results or clients.
 
 import type { Faq } from "./faq";
+import type { AudienceData, First30Data, PricingData, ProofData } from "@/components/ServiceSections";
 
 export type LocalService = {
   /** Shared (English) path; the Albanian address comes from localePath(). */
@@ -25,10 +26,10 @@ export type LocalService = {
   includesTitle: string;
   includes: { title: string; text: string; example?: string }[];
   /** Optional extra sections (used by the marketing page). */
-  audience?: { title: string; items: { title: string; text: string }[] };
-  first30?: { title: string; intro: string; items: { time: string; title: string; text: string }[] };
-  pricing?: { title: string; paragraphs: string[] };
-  proof?: { title: string; intro: string; items: { label: string; title: string; text: string; path: string; lang?: "en" }[] };
+  audience?: AudienceData;
+  first30?: First30Data;
+  pricing?: PricingData;
+  proof?: ProofData;
   processTitle: string;
   process: { title: string; time: string; text: string }[];
   resultsTitle: string;
